@@ -3145,3 +3145,70 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* ---- START, idle call-to-action: the start sequence plays on its own ----
+   Every 3s while nobody is touching it: the five lights come on one by one, go out together,
+   and the white streak runs across the button — "lights out, away we go". No glow added. */
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-lights i {
+  animation: idle-lamp 3s linear 2.6s infinite;
+}
+
+
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-lights i:nth-child(2) { animation-name: idle-lamp-2; }
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-lights i:nth-child(3) { animation-name: idle-lamp-3; }
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-lights i:nth-child(4) { animation-name: idle-lamp-4; }
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-lights i:nth-child(5) { animation-name: idle-lamp-5; }
+
+@keyframes idle-lamp {
+  0%, 49.9% { background: radial-gradient(circle at 38% 32%, #ffb3ab 0, #ff2a1f 30%, #d10500 65%, #8a0300 100%); box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 40, 30, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+  50%, 100% { background: radial-gradient(circle at 50% 40%, #2c2e33, #141518 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -2px 3px rgba(0, 0, 0, 0.6); }
+}
+@keyframes idle-lamp-2 {
+  0%, 6.6%, 50%, 100% { background: radial-gradient(circle at 50% 40%, #2c2e33, #141518 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -2px 3px rgba(0, 0, 0, 0.6); }
+  6.7%, 49.9% { background: radial-gradient(circle at 38% 32%, #ffb3ab 0, #ff2a1f 30%, #d10500 65%, #8a0300 100%); box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 40, 30, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+}
+@keyframes idle-lamp-3 {
+  0%, 13.2%, 50%, 100% { background: radial-gradient(circle at 50% 40%, #2c2e33, #141518 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -2px 3px rgba(0, 0, 0, 0.6); }
+  13.3%, 49.9% { background: radial-gradient(circle at 38% 32%, #ffb3ab 0, #ff2a1f 30%, #d10500 65%, #8a0300 100%); box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 40, 30, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+}
+@keyframes idle-lamp-4 {
+  0%, 19.9%, 50%, 100% { background: radial-gradient(circle at 50% 40%, #2c2e33, #141518 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -2px 3px rgba(0, 0, 0, 0.6); }
+  20%, 49.9% { background: radial-gradient(circle at 38% 32%, #ffb3ab 0, #ff2a1f 30%, #d10500 65%, #8a0300 100%); box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 40, 30, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+}
+@keyframes idle-lamp-5 {
+  0%, 26.6%, 50%, 100% { background: radial-gradient(circle at 50% 40%, #2c2e33, #141518 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -2px 3px rgba(0, 0, 0, 0.6); }
+  26.7%, 49.9% { background: radial-gradient(circle at 38% 32%, #ffb3ab 0, #ff2a1f 30%, #d10500 65%, #8a0300 100%); box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 40, 30, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+}
+
+/* lights out → the streak sweeps the button (same streak as hover) */
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-start::before,
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-start::after {
+  animation: idle-flash 3s cubic-bezier(0.5, 0, 0.3, 1) 2.6s infinite;
+}
+
+.hero-card:not(:hover):not(:focus-within):not(.is-starting) .hero-start::after {
+  animation-delay: 2.66s;
+}
+
+@keyframes idle-flash {
+  0%, 50% {
+    transform: translateX(calc(-80 * var(--u))) skewX(-24deg);
+    opacity: 0;
+  }
+  50.1% {
+    transform: translateX(calc(-80 * var(--u))) skewX(-24deg);
+    opacity: 1;
+  }
+  76%, 100% {
+    transform: translateX(calc(330 * var(--u))) skewX(-24deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card .hero-lights i,
+  .hero-card .hero-start::before,
+  .hero-card .hero-start::after {
+    animation: none !important;
+  }
+}
