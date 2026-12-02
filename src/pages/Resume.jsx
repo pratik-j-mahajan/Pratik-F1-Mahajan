@@ -13,7 +13,7 @@ const PDF = '/resume.pdf'
 const FILE_NAME = 'Pratik-Mahajan-Resume.pdf'
 const PAGES = [
   { src: '/resume/page-1.webp', w: 1488, h: 2104 },
-  { src: '/resume/page-2.webp', w: 1488, h: 600 },
+  { src: '/resume/page-2.webp', w: 1488, h: 614 },
 ]
 
 const DownloadIcon = () => (

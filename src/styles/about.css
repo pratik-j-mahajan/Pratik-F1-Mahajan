@@ -1786,3 +1786,73 @@
 .gate-holder::after {
   display: none;
 }
+
+/* ---------- Top bar: same layout and metrics as the other section pages (.cw-nav) ---------- */
+.about-bar {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 clamp(20px, 5vw, 72px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.5s ease;
+}
+
+.about-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.about-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+}
+
+.about-brand img {
+  width: 58px;
+  height: auto;
+}
+
+.about-brand span {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  font-family: 'Titillium Web', 'Poppins', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-bar .theme-toggle {
+  position: static;
+}
+
+.about .gate-wrap {
+  inset: 72px 0 0;
+}
+
+@media (max-width: 760px) {
+  .about-brand img {
+    width: 48px;
+  }
+  .about-brand span {
+    padding-left: 10px;
+    font-size: 12px;
+  }
+  /* icons only, so Back · F1 · About fit beside it */
+  .about-bar .theme-opt {
+    padding: 6px 9px;
+    font-size: 0;
+    gap: 0;
+  }
+}

@@ -28,6 +28,7 @@ export default function Navbar() {
       </Link>
       {home && (
         <nav className="navbar-links" aria-label="Main">
+          <Link to="/case-study">Case Studies</Link>
           <Link to="/about">About</Link>
           <Link to="/resume">Resume</Link>
           <Link to="/contact">Contact</Link>

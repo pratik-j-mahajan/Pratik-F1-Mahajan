@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigationType } from 'react-router-dom'
+import { useNavigationType } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import BackButton from '../components/BackButton.jsx'
 import PassGate from '../components/about/PassGate.jsx'
@@ -97,21 +97,17 @@ export default function About() {
   return (
     <div className={`about ${dark ? 'theme-dark' : 'theme-light'}${entered ? ` bar-${bar}` : ''}`}>
       {entered && <span className="ab-shade" aria-hidden="true" />}
-      {entered ? (
-        <>
-          <ThemeToggle dark={dark} onToggle={() => setTheme(dark ? 'light' : 'dark')} />
-          <BackButton className="about-back" />
-        </>
-      ) : (
-        // the scan screen sits under the same dark bar as the other section pages
-        <header className="navbar navbar--page about-nav">
-          <BackButton className="navbar-back" />
-          <Link to="/" className="navbar-logo" aria-label="Home">
-            <img src="/images/f1-logo-red.svg" alt="F1" />
-          </Link>
-          <ThemeToggle bar dark={dark} onToggle={() => setTheme(dark ? 'light' : 'dark')} />
-        </header>
-      )}
+      {/* same bar as every section page: Back · F1 · section name, extras on the right */}
+      <header className="about-bar">
+        <div className="about-bar-left">
+          <BackButton />
+          <span className="about-brand">
+            <img src="/images/f1-logo-red.svg" alt="" />
+            <span>About</span>
+          </span>
+        </div>
+        <ThemeToggle dark={dark} onToggle={() => setTheme(dark ? 'light' : 'dark')} />
+      </header>
 
       <AnimatePresence>
         {!entered && (
