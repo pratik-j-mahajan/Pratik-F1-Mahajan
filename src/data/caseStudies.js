@@ -17,38 +17,8 @@ export const BEHANCE_PROFILE = 'https://www.behance.net/' // ← your Behance pr
 
 const caseStudies = [
   {
-    slug: 'united-upi',
-    index: '01',
-    name: 'United UPI',
-    category: 'Fintech · UX case study',
-    oneLiner: 'One view of spending across every UPI app.',
-    headline: 'Digital India pays widely. But tracks partially.',
-    role: 'UX designer',
-    timeline: '10 weeks',
-    year: '2026',
-    cover: '/images/cases/united-upi.webp',
-    accent: '#ff6a1a',
-    streak: '66%',
-    focus: '54% 45%',
-    behance: 'https://pratik-j-mahajan.github.io/UNITED-UPI---Case-Study/',
-    link: 'https://pratik-j-mahajan.github.io/UNITED-UPI---Case-Study/', // the card's "View case study" opens this directly
-    problem:
-      'Payments are spread across PhonePe, Google Pay, BHIM and more. Nobody has a clear picture of what they spent, what they owe or which cashback is about to expire.',
-    approach: {
-      intro: 'Designed around three everyday jobs.',
-      decisions: [
-        { title: 'See everything', body: 'Clear visibility of money spent across all UPI apps, in one timeline.' },
-        { title: 'Split across apps', body: 'Easy, seamless bill splitting — whichever app your friends use.' },
-        { title: 'Never miss cashback', body: 'Timely cashback awareness before it expires.' },
-      ],
-    },
-    screens: [],
-    outcome:
-      'A single place to see, split and track money across every UPI app — built on real payment behaviour in India.',
-  },
-  {
     slug: 'my-things',
-    index: '02',
+    index: '01',
     name: 'My Things',
     category: 'Mobile app · Product design',
     oneLiner: 'A simple way to remember everything you own.',
@@ -75,6 +45,36 @@ const caseStudies = [
     screens: [],
     outcome:
       'A focused, low-effort way to catalogue belongings and find them again — designed end to end, from first capture to reminders.',
+  },
+  {
+    slug: 'united-upi',
+    index: '02',
+    name: 'United UPI',
+    category: 'Fintech · UX case study',
+    oneLiner: 'One view of spending across every UPI app.',
+    headline: 'Digital India pays widely. But tracks partially.',
+    role: 'UX designer',
+    timeline: '10 weeks',
+    year: '2026',
+    cover: '/images/cases/united-upi.webp',
+    accent: '#ff6a1a',
+    streak: '66%',
+    focus: '54% 45%',
+    behance: 'https://pratik-j-mahajan.github.io/UNITED-UPI---Case-Study/',
+    link: 'https://pratik-j-mahajan.github.io/UNITED-UPI---Case-Study/', // the card's "View case study" opens this directly
+    problem:
+      'Payments are spread across PhonePe, Google Pay, BHIM and more. Nobody has a clear picture of what they spent, what they owe or which cashback is about to expire.',
+    approach: {
+      intro: 'Designed around three everyday jobs.',
+      decisions: [
+        { title: 'See everything', body: 'Clear visibility of money spent across all UPI apps, in one timeline.' },
+        { title: 'Split across apps', body: 'Easy, seamless bill splitting — whichever app your friends use.' },
+        { title: 'Never miss cashback', body: 'Timely cashback awareness before it expires.' },
+      ],
+    },
+    screens: [],
+    outcome:
+      'A single place to see, split and track money across every UPI app — built on real payment behaviour in India.',
   },
   {
     // placeholder card: no page yet — its button leads to the 404 page
