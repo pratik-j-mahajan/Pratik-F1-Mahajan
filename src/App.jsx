@@ -42,7 +42,14 @@ const NotFound = lazy(pages.notFound)
 function usePrefetchPages() {
   useEffect(() => {
     const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200))
-    const id = idle(() => Object.values(pages).forEach((load) => load().catch(() => {})))
+    const id = idle(() => {
+      Object.values(pages).forEach((load) => load().catch(() => {}))
+      // the About pass photo too, decoded ahead, so the ID card appears with its photo at once
+      const photo = new Image()
+      photo.decoding = 'async'
+      photo.src = '/images/about/pratik-id.webp'
+      photo.decode?.().catch(() => {})
+    })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
   }, [])
 }

@@ -680,6 +680,13 @@
   stroke-linecap: butt;
 }
 
+/* the strap's shadow: an offset, wider, see-through copy (no blur filter) */
+.ribbon-shadow {
+  stroke: rgba(0, 0, 0, 0.09);
+  stroke-width: 70;
+  transform: translateY(8px);
+}
+
 /* matte red strap, white text */
 .ribbon-edge {
   stroke: #b10818;

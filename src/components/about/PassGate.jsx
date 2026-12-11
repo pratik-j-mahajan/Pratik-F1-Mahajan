@@ -30,7 +30,8 @@ const NOTES = [
   { side: 'right', top: 24, text: 'Lucky 06.', sub: 'Chosen by vibes, approved by nobody.' },
   { side: 'right', top: 93, text: 'Scan me.', sub: 'Faster than my Slack replies.' },
 ]
-const LANYARD_TEXT = 'VIP PASS ✦ PADDOCK CLUB ✦ '.repeat(8)
+// enough to fill the strap on a tall screen; more only adds text layout work every frame
+const LANYARD_TEXT = 'VIP PASS ✦ PADDOCK CLUB ✦ '.repeat(4)
 
 export default function PassGate({ onGranted }) {
   const rootRef = useRef(null)
@@ -84,7 +85,8 @@ export default function PassGate({ onGranted }) {
   useEffect(() => {
     const r = rest()
     x.jump(r.x)
-    y.jump(-400)
+    // a short drop, so the pass is in view straight away instead of falling the whole screen
+    y.jump(r.y - 120)
     targetX.set(r.x)
     targetY.set(r.y)
   }, [])
@@ -184,12 +186,10 @@ export default function PassGate({ onGranted }) {
     >
       {/* ---------- lanyard ---------- */}
       <svg className="gate-lanyard" width={size.w} height={size.h} aria-hidden="true">
-        <defs>
-          <filter id="ribbon-shadow" x="-30%" y="-10%" width="160%" height="120%">
-            <feDropShadow dx="0" dy="8" stdDeviation="8" floodOpacity="0.25" />
-          </filter>
-        </defs>
-        <g filter="url(#ribbon-shadow)">
+        {/* soft shadow as an offset, wider, see-through copy of the strap: an SVG blur filter
+            here was re-blurred over the whole screen on every frame while the pass swings */}
+        <motion.path d={ribbon} className="ribbon-shadow" />
+        <g>
           <motion.path d={ribbon} id="ribbon" className="ribbon-edge" />
           <motion.path d={ribbon} className="ribbon-face" />
           <text className="ribbon-text" dy="4">
