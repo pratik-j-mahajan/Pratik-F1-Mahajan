@@ -1,0 +1,53 @@
+/* Content page — newspaper motion, on the page root (.np):
+   the printed rules draw in, and the charts grow while the figures count up (Content.jsx).
+   Sections and posts get .is-in when they scroll into view, so it plays where the reader is. */
+
+:root { --np-ease: cubic-bezier(0.2, 0.7, 0.2, 1); --np-paper: #f8f6f0; }
+
+/* ---------- rules draw in: a paper-coloured mask sits on each printed rule and slides away */
+.np :is(.gt-dl, .gt-by, .gt-story, .gtf-fold, .gtf-hd, .gtf-post, .gtf-end) { position: relative; }
+.np :is(.gt-dl, .gt-by, .gtf-fold, .gtf-end, .gtf-post)::after,
+.np :is(.gt-by, .gtf-fold, .gtf-hd)::before {
+  content: ''; position: absolute; left: -2px; right: -2px; top: -2px; height: 2px; background: var(--np-paper); pointer-events: none;
+  transform-origin: right; z-index: 1;
+}
+.np .gtf-fold::after { top: -4px; height: 4px; }
+.np :is(.gt-by, .gtf-fold, .gtf-hd)::before { top: auto; bottom: -2px; }
+/* vertical rules: column lines grow downwards */
+.np :is(.gt-story, .gtf-post)::before {
+  content: ''; position: absolute; top: -2px; bottom: -2px; left: -2px; width: 2px; background: var(--np-paper); pointer-events: none;
+  transform-origin: bottom; z-index: 1;
+}
+.np .gt-story::before { left: auto; right: -2px; }
+.np .gt-rule2 { transform: scaleX(0); transform-origin: left; }
+
+@keyframes np-unX { to { transform: scaleX(0); } }
+@keyframes np-unY { to { transform: scaleY(0); } }
+@keyframes np-drawX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.np .is-in .gt-rule2 { animation: np-drawX 0.8s var(--np-ease) 0.05s both; }
+.np .is-in .gt-dl::after,
+.np .is-in .gt-by::before,
+.np .is-in .gt-by::after,
+.np .is-in:is(.gtf-fold, .gtf-end, .gtf-post)::after,
+.np .is-in:is(.gtf-fold, .gtf-hd)::before { animation: np-unX 0.8s var(--np-ease) both; }
+.np .is-in .gt-by::before, .np .is-in .gt-by::after { animation-delay: 0.35s; }
+.np .is-in.gtf-hd::before { animation-delay: 0.15s; }
+.np .is-in .gt-story::before,
+.np .is-in.gtf-post::before { animation: np-unY 0.9s var(--np-ease) 0.3s both; }
+
+/* ---------- figures count up, bars grow */
+@keyframes np-growY { from { transform: scaleY(0); } }
+@keyframes np-growX { from { transform: scaleX(0); } }
+.np .gt-chart i { transform-origin: bottom; }
+.np .gt-track i { transform-origin: left; }
+.np .gt:not(.is-in) :is(.gt-chart i, .gt-track i) { transform: scale(0); }
+.np .is-in .gt-chart i { animation: np-growY 0.7s var(--np-ease) both; animation-delay: calc(var(--i, 0) * 0.03s + 0.2s); }
+.np .is-in .gt-track i { animation: np-growX 0.8s var(--np-ease) 0.2s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .np [class], .np [class]::before, .np [class]::after { animation: none !important; transition: none !important; }
+  .np .gt-rule2 { transform: none; }
+  .np :is(.gt-dl, .gt-by, .gt-story, .gtf-fold, .gtf-hd, .gtf-post, .gtf-end)::before,
+  .np :is(.gt-dl, .gt-by, .gt-story, .gtf-fold, .gtf-hd, .gtf-post, .gtf-end)::after { display: none; }
+  .np :is(.gt-chart i, .gt-track i) { transform: none !important; }
+}
