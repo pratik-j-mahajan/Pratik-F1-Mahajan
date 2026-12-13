@@ -340,10 +340,10 @@ function Feed() {
 
         <div className="gtf-end">
           <p>
-            Showing {list.length} of {total} posts. The rest are on LinkedIn.
+            Showing {list.length} of {total} posts.
           </p>
-          <a className="gt-follow gtf-all" href={LINKEDIN_PROFILE} target="_blank" rel="noreferrer">
-            <b aria-hidden="true">in</b>See all posts on LinkedIn
+          <a className="gtf-more" href={`${LINKEDIN_PROFILE}recent-activity/all/`} target="_blank" rel="noreferrer">
+            Continued on LinkedIn — the other {total - list.length} posts <span aria-hidden="true">›</span>
           </a>
         </div>
       </div>

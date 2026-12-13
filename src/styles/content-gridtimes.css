@@ -111,7 +111,7 @@
 
 /* ---------------------------------------------------------------- posts: page 2 of The Grid Times */
 .gtf { --muted: #62625c; background: #f8f6f0; color: var(--gt-ink); --gt-ink: #141412; --gt-soft: rgba(20, 20, 18, 0.15); --gt-mute: #55554f; --gt-in: #0a66c2; --gt-serif: 'Fraunces', Georgia, serif; --gt-text: 'Newsreader', Georgia, serif; }
-.gtf-paper { max-width: 1296px; margin: 0 auto; padding: 12px var(--pad) 64px; }
+.gtf-paper { max-width: 1296px; margin: 0 auto; padding: 12px var(--pad) 40px; }
 .gtf-fold { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-top: 3px solid var(--gt-ink); border-bottom: 1px solid var(--gt-ink); white-space: nowrap; }
 .gtf-fold span:last-child { margin-left: auto; }
 .gtf-kerb + .gtf-fold { border-top: 0; }
@@ -141,9 +141,12 @@
 .gtf-dek { font: 400 15px/1.5 var(--gt-text); color: #3c3c37; }
 .gtf-meta { display: flex; gap: 14px; font: 700 11px var(--timing); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .gtf-meta b { font: 600 15px var(--gt-serif); letter-spacing: 0; color: var(--gt-ink); }
-.gtf-end { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--gt-ink); }
+.gtf-end { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--gt-ink); }
 .gtf-end p { font: italic 15px var(--gt-text); color: var(--gt-mute); }
-.gtf-all { margin-top: 0; padding: 0 24px; }
+.gtf-more { font: italic 500 17px var(--gt-serif); color: var(--gt-ink); text-decoration: underline; text-decoration-color: var(--gt-soft); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
+.gtf-more:hover { text-decoration-color: currentColor; }
+.gtf-more span { color: var(--red); }
+.gtf-more:focus-visible { outline: 2px solid var(--gt-in); outline-offset: 4px; }
 
 @media (max-width: 1080px) {
   .gtf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
