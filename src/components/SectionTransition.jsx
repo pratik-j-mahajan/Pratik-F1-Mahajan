@@ -8,14 +8,14 @@ import sections from '../data/sections.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const VOLUME = 0.25 // section videos play quietly (quarter volume), so they're never loud in an office
-// Videos play with sound, at a low volume. A visitor can mute them with the speaker button,
-// and that choice is remembered.
+// Videos start muted. A visitor can turn sound on with the speaker button (it then plays at a low
+// volume), and that choice is remembered.
 const SOUND_KEY = 'section-video-sound'
 const readMuted = () => {
   try {
-    return localStorage.getItem(SOUND_KEY) === 'off'
+    return localStorage.getItem(SOUND_KEY) !== 'on'
   } catch {
-    return false
+    return true
   }
 }
 
