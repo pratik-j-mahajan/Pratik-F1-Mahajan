@@ -12,7 +12,7 @@ export const profile = {
   avatar: '/images/instagram/avatar.webp',
   bio: 'Design thinker — user interfaces, user experience, industrial design and motion. Building in public with AI.',
   topics: ['Product design', 'UI/UX', 'Tech', 'AI'],
-  followers: '675',
+  followers: '646', // checked on the profile Dec 14, 2026
   following: '8',
   posts: '16',
   igBio: 'Design thinker | User Interfaces | User Experience | Industrial Design | Motion | linkedin 1.5M+ views',
@@ -77,3 +77,22 @@ export const latestPosts = [
   { id: 'De_KYhxooGl', title: 'AI gave him hair. Then workplace anxiety.', kind: 'reel' },
 ].map(post => ({ ...post, thumbnail: `/images/instagram/${post.id}.jpg` }))
 export const postUrl = (post) => `https://www.instagram.com/productwalaah/${post.kind || 'reel'}/${post.id}/`
+
+// The two newest posts on the profile, checked Dec 14, 2026 (public profile; view counts aren't public
+// when logged out, so none are shown). `purpose` says what each post is trying to do.
+export const nowPosts = [
+  {
+    id: 'Dg6iCBpTHuN',
+    date: '2026-12-13',
+    kind: 'Trend',
+    title: 'Japanese trend',
+    purpose: 'Rides a trending meme format, a job-application joke, to reach people outside the account.',
+  },
+  {
+    id: 'DgKi1F8o0If',
+    date: '2026-11-25',
+    kind: 'Packaging design',
+    title: 'Redesigning Lay’s',
+    purpose: 'A packaging redesign for Lay’s India’s Magic Masala, built around bold colour blocks and motifs from the flavour.',
+  },
+].map((p) => ({ ...p, thumbnail: `/images/instagram/${p.id}.webp`, url: `https://www.instagram.com/productwalaah/reel/${p.id}/` }))

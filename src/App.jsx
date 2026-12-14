@@ -24,6 +24,7 @@ const pages = {
   content: () => import('./pages/Content.jsx'),
   contact: () => import('./pages/Contact.jsx'),
   instagram: () => import('./pages/Instagram.jsx'),
+  instagramTimes: () => import('./pages/InstagramTimes.jsx'),
   resume: () => import('./pages/Resume.jsx'),
   notFound: () => import('./pages/NotFound.jsx'),
 }
@@ -36,6 +37,9 @@ const Projects = lazy(pages.projects)
 const Content = lazy(pages.content)
 const Contact = lazy(pages.contact)
 const Instagram = lazy(pages.instagram)
+// trial: /instagram?edition=times shows the Instagram edition of The Grid Times
+const InstagramTimes = lazy(pages.instagramTimes)
+const IG_EDITION = new URLSearchParams(window.location.search).get('edition')
 const Resume = lazy(pages.resume)
 const NotFound = lazy(pages.notFound)
 
@@ -138,7 +142,7 @@ export default function App() {
               <Route path="/projects" element={<Projects />} />
               <Route path="/content" element={<Content />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/instagram" element={<Instagram />} />
+              <Route path="/instagram" element={IG_EDITION === 'classic' ? <Instagram /> : <InstagramTimes />} />
               <Route path="/resume" element={<Resume />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
