@@ -353,8 +353,8 @@ function PortalA() {
                 // the Top reel tile plays a short muted loop (960px, ~0.7 MB); reduced motion gets the still frame
                 <video
                   className="igv-cover-img"
-                  src="/images/instagram/jantar-loop.mp4"
-                  poster="/images/instagram/jantar-loop-poster.webp"
+                  src="/images/instagram/daily-feed-loop.mp4"
+                  poster="/images/instagram/daily-feed-loop-poster.webp"
                   autoPlay={!REDUCED}
                   muted
                   loop
