@@ -10,7 +10,7 @@ const pad = (n) => String(n).padStart(2, '0')
 const VOLUME = 0.25 // section videos play quietly (quarter volume), so they're never loud in an office
 // Videos start muted. A visitor can turn sound on with the speaker button (it then plays at a low
 // volume), and that choice is remembered.
-const SOUND_KEY = 'section-video-sound'
+const SOUND_KEY = 'section-video-sound-v2' // v2: earlier saved choices reset, so everyone starts muted
 const readMuted = () => {
   try {
     return localStorage.getItem(SOUND_KEY) !== 'on'
