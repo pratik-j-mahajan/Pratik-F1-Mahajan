@@ -40,6 +40,7 @@ const TILES = new URLSearchParams(window.location.search).get('tiles') || 'fill'
 const NOW = new URLSearchParams(window.location.search).get('now') || 'd'
 // ?site=news: full news-portal trial (section bar, feature band, sidebar, footer). Default keeps the page as before with Top news in the middle: the news-portal build below the headline (section bar, top news, feature band, sidebar, footer)
 const SITE = new URLSearchParams(window.location.search).get('site') || ''
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const LEAD = new URLSearchParams(window.location.search).get('lead') || 'press'
 
 const KIND = { DfKSgvfI9SD: 'Games × AI', DfJZ2HeoxBR: 'Games × AI', De_KYhxooGl: 'Design jokes', DfFFddmiCqw: 'Design jokes' }
@@ -345,10 +346,25 @@ function PortalA() {
             </div>
           </article>
           {/* right side: the reels' original covers. ?tiles=fill (cover fills the tile) | blur (whole cover on a blurred copy) */}
-          {[[top, 'igp-wide', 'Top reel', `${compact(top.views)} views`], [hill, 'igp-small', 'New'], [byId('DfKSgvfI9SD'), 'igp-small', 'New']].map(([p, size, tag, sub]) => (
+          {[[{ ...top, title: 'Local designer makes AI look tasteful', href: profile.url }, 'igp-wide', 'The Daily Feed', 'Design desk · Motion · Tech'], [hill, 'igp-small', 'New'], [byId('DfKSgvfI9SD'), 'igp-small', 'New']].map(([p, size, tag, sub]) => (
             <a key={p.id} className={`igp-tile ${size} igv-cover`} data-tiles={TILES} href={p.href} target="_blank" rel="noreferrer">
               {TILES === 'blur' && <img className="igv-cover-bg" src={p.img} alt="" aria-hidden="true" />}
-              <img className="igv-cover-img" src={p.img} alt="" />
+              {p.id === top.id ? (
+                // the Top reel tile plays a short muted loop (960px, ~0.7 MB); reduced motion gets the still frame
+                <video
+                  className="igv-cover-img"
+                  src="/images/instagram/jantar-loop.mp4"
+                  poster="/images/instagram/jantar-loop-poster.webp"
+                  autoPlay={!REDUCED}
+                  muted
+                  loop
+                  playsInline
+                  preload={REDUCED ? 'none' : 'auto'}
+                  aria-hidden="true"
+                />
+              ) : (
+                <img className="igv-cover-img" src={p.img} alt="" />
+              )}
               <span className={`igp-tag${tag === 'New' ? ' is-new' : ''}`}>{tag}</span>
               <span className="igp-tile-t">
                 {p.title}

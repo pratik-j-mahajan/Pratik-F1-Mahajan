@@ -902,3 +902,7 @@
 
 /* lead photo a touch smaller so the head clears the top edge */
 .igp-lead[data-lead] .igv-lead-cut { height: 90%; }
+
+/* Top reel tile: the looping video fills the tile like the picture did */
+.igv video.igv-cover-img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.igp-tile:hover video.igv-cover-img { transform: none; }
