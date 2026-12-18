@@ -214,3 +214,45 @@
 @media (min-width: 761px) {
   :is(.gt-paper, .gtf-paper, .gtb-paper) { border-left: 1px solid rgba(20, 20, 18, 0.12); border-right: 1px solid rgba(20, 20, 18, 0.12); }
 }
+
+/* ---------- live details ---------- */
+/* headline odometer */
+.gt-count { display: inline-grid; font-variant-numeric: tabular-nums; }
+.gt-count > span { grid-area: 1 / 1; text-align: left; white-space: nowrap; }
+.gt-count-ghost { visibility: hidden; }
+.gt-count.is-done .gt-count-run { animation: gt-settle 0.6s ease-out; }
+@keyframes gt-settle { 0% { color: var(--red); } 100% { color: inherit; } }
+
+/* live-timing bar */
+.gt-tick > .gt-tick-p1 { position: relative; }
+.gt-tick-swap { display: flex; align-items: center; gap: 7px; min-width: 0; animation: gt-swap 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.gt-tick-p1 .gt-tick-swap > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@keyframes gt-swap {
+  0% { transform: translateY(70%); opacity: 0; background: rgba(155, 89, 255, 0.55); }
+  35% { transform: none; opacity: 1; }
+  100% { background: transparent; }
+}
+.gt-tick-lap { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--red); transform-origin: left; animation: gt-lap 5s linear both; }
+@keyframes gt-lap { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.gt-tick-stat { min-width: 19ch; }
+.gt-tick-clock b { font-variant-numeric: tabular-nums; font-style: normal; }
+
+/* dateline live dot */
+.gt-dl-live { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--red); vertical-align: 1px; animation: gt-blink 1.4s steps(2) infinite; }
+
+/* chart: this week pulses */
+.gt-chart i.is-now::after { content: ''; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.5); animation: gt-ping 2s ease-out infinite; }
+@keyframes gt-ping { 0% { box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.5); } 80%, 100% { box-shadow: 0 0 0 9px rgba(225, 6, 0, 0); } }
+
+/* follow button: the badge pings now and then */
+.gt-follow b { animation: gt-ping-in 4s ease-out infinite; }
+@keyframes gt-ping-in { 0%, 70% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); } 95%, 100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-tick-swap, .gt-tick-lap, .gt-dl-live, .gt-chart i.is-now::after, .gt-follow b, .gt-count.is-done .gt-count-run { animation: none; }
+  .gt-tick-lap { display: none; }
+}
+
+.gtb-clock b, .gt-count-run { font-variant-numeric: tabular-nums; }
+.gtb-clock b { font-weight: 800; color: var(--red); }
+.gtf-pg .gt-dl-live { width: 6px; height: 6px; background: #ff3b30; }

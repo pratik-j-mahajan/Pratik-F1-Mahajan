@@ -103,6 +103,81 @@ export default function Content() {
 const HEADLINE_FIGURE = '1.5'
 const num = (v) => parseFloat(v.replace(/[^\d.]/g, '')) * (/K/.test(v) ? 1e3 : 1)
 
+// the headline figure counts up from 0.0 to 1.5 million+ when the page opens (inside a box sized to
+// the final text, so the headline never reflows)
+const HEADLINE_TO = parseFloat(HEADLINE_FIGURE)
+function HeadlineCount() {
+  const [n, setN] = useState(() => (reduced() ? HEADLINE_TO : 0))
+  useEffect(() => {
+    if (reduced()) return
+    let raf
+    const t0 = performance.now() + 300
+    const step = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / 1800))
+      setN(HEADLINE_TO * (1 - (1 - k) ** 3))
+      if (k < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+  const done = n >= HEADLINE_TO
+  return (
+    <i className={`gt-count${done ? ' is-done' : ''}`} aria-hidden="true">
+      <span className="gt-count-ghost">{HEADLINE_FIGURE} million+</span>
+      <span className="gt-count-run">{(done ? HEADLINE_TO : Math.floor(n * 10) / 10).toFixed(1)} million+</span>
+    </i>
+  )
+}
+
+// the live-timing bar: a running Pune clock, the top three posts taking turns in the P slot, and the
+// season's real totals cycling through one cell. Each change flashes like a timing screen.
+const useTick = () => {
+  const [tick, setTick] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setTick((x) => x + 1), 1000)
+    return () => clearInterval(id)
+  }, [])
+  return tick
+}
+const puneTime = () =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date())
+
+function LiveCells({ peak, peakAt, t }) {
+  const tick = useTick()
+  const top = BY_REACTIONS.slice(0, 3)
+  const pi = Math.floor(tick / 5) % top.length
+  const stats = [
+    ['Impressions', `${HEADLINE_FIGURE}M+`],
+    ['Reactions', t.Reactions],
+    ['Comments', t.Comments],
+    ['Followers', t['New followers']],
+    ['Posts', t.Posts],
+  ]
+  const si = Math.floor((tick + 2) / 3) % stats.length
+  const [sk, sv] = stats[si]
+  return (
+    <>
+      <span className="gt-tick-p1">
+        <span key={`p${pi}`} className="gt-tick-swap">
+          <em>P{pi + 1}</em> <span>{top[pi].headline || top[pi].hook}</span>
+        </span>
+        <i key={`bar${pi}`} className="gt-tick-lap" aria-hidden="true" />
+      </span>
+      <span>
+        <em>Fastest week</em> <b>W{peakAt + 1}</b> <em>· {compact(peak)}</em>
+      </span>
+      <span className="gt-tick-stat">
+        <span key={sk} className="gt-tick-swap">
+          <em>{sk}</em> <b>{sv}</b>
+        </span>
+      </span>
+      <span className="gt-tick-clock">
+        <em>Pune</em> <b>{puneTime()}</b> <em>IST</em>
+      </span>
+    </>
+  )
+}
+
 function InBadge() {
   return <img className="gt-in" src="/images/content/linkedin-badge.svg" alt="" />
 }
@@ -126,7 +201,10 @@ function Hero() {
         <p className="gt-dl">
           <span>Vol. 01 · No. 06</span>
           <span>{today}</span>
-          <span>Pune edition</span>
+          <span>
+            <i className="gt-dl-live" aria-hidden="true" />
+            Pune edition · Live
+          </span>
         </p>
         <div className="gt-mast">
           <p className="gt-mast-name">
@@ -146,25 +224,14 @@ function Hero() {
             <InBadge />
             LinkedIn · Season 01
           </span>
-          <span className="gt-tick-p1">
-            <em>P1</em> <span>{BY_REACTIONS[0].headline || BY_REACTIONS[0].hook}</span>
-          </span>
-          <span>
-            <em>Fastest week</em> <b>W{peakAt + 1}</b> <em>· {compact(peak)}</em>
-          </span>
-          <span>
-            <em>Impressions</em> <b>{HEADLINE_FIGURE}M+</b>
-          </span>
-          <span>
-            <em>Followers</em> <b>{t['New followers']}</b>
-          </span>
+          <LiveCells peak={peak} peakAt={peakAt} t={t} />
         </p>
         <div className="gt-rule2" />
 
         <article className="gt-front">
           <div className="gt-story">
-            <h1 id="gt-title">
-              {author.name} crosses <i>{HEADLINE_FIGURE} million</i> impressions on LinkedIn
+            <h1 id="gt-title" aria-label={`${author.name} crosses ${HEADLINE_FIGURE} million impressions on LinkedIn`}>
+              {author.name} crosses <HeadlineCount /> impressions on LinkedIn
             </h1>
             <p className="gt-deck">The Pune product designer’s short posts on everyday UX problems keep climbing — and he is only getting started.</p>
             <p className="gt-by gt-lbl">
@@ -243,7 +310,7 @@ function Hero() {
               </div>
               <div className="gt-chart" role="img" aria-label={`Weekly impressions in season 01, peak ${compact(peak)} in week ${peakAt + 1}`}>
                 {season.weekly.map((w, i) => (
-                  <i key={i} className={i === peakAt ? 'is-peak' : ''} style={{ height: `${Math.max(2, (w / peak) * 100)}%`, '--i': i }}>
+                  <i key={i} className={`${i === peakAt ? 'is-peak' : ''}${i === season.weekly.length - 1 ? ' is-now' : ''}`} style={{ height: `${Math.max(2, (w / peak) * 100)}%`, '--i': i }}>
                     {i === peakAt && <em>{compact(peak)}</em>}
                   </i>
                 ))}
@@ -288,7 +355,10 @@ function Feed() {
       <div className="gtf-paper">
         <div className="gt-kerb gtf-kerb" aria-hidden="true" />
         <p className="gtf-fold gt-lbl">
-          <span className="gtf-pg">Lap 2</span>
+          <span className="gtf-pg">
+            <i className="gt-dl-live" aria-hidden="true" />
+            Lap 2
+          </span>
           <span className="gt-li">
             <InBadge />
             Continued · The feed
@@ -354,6 +424,19 @@ function Feed() {
 /* ------------------------------------------------------------------ 04 · follow */
 
 // the chequered flag: a full-width black finish panel, like the stats bar under the hero
+// the season's race clock: time since the first post, ticking every second
+function SeasonClock() {
+  const tick = useTick()
+  const ms = Date.now() - new Date(`${season.startedOn}T00:00:00+05:30`)
+  const d = Math.floor(ms / 864e5)
+  const hms = new Date(ms % 864e5).toISOString().slice(11, 19)
+  return (
+    <span className="gtb-clock" data-tick={tick}>
+      Race time <b>{d}d {hms}</b>
+    </span>
+  )
+}
+
 function BackPage() {
   const followers = season.totals.find((t) => t.label === 'New followers')?.value
   return (
@@ -365,6 +448,7 @@ function BackPage() {
             <InBadge />
             Season 01 · still running
           </span>
+          <SeasonClock />
           <span>The Grid Times</span>
         </p>
 
