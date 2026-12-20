@@ -1,0 +1,134 @@
+/* About, improved (ProfileNew.jsx). Same design as profile.css / profile2.css, scoped under .pn. */
+.pn .prx-intro { box-sizing: border-box; min-height: 100svh; padding: 92px var(--pad) 36px; }
+.pn .prx-title { margin-top: 20px; font-size: clamp(36px, min(5.2vw, 8.8svh), 76px); }
+.pn .prx-intro .abx-photo-wrap { width: min(100%, 460px, 58svh); }
+
+/* the portrait melts into its blurred backdrop instead of sitting in a visible box */
+.pn .prx-intro .abx-photo-clip img {
+  border-radius: 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 12%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) intersect, linear-gradient(transparent, #000 12%, #000 90%, transparent);
+}
+
+/* ---------- skills & tools ---------- */
+.pn-skills { padding: clamp(40px, 5vw, 64px) var(--pad) 0; }
+.pn-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pn-card { position: relative; height: 430px; padding: 26px 24px; overflow: hidden; border: 1px solid var(--hair); border-radius: 20px; background: var(--surface); }
+.pn-card h3 { margin: 0; font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+.pn-card p { max-width: 200px; margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
+.pn-card img { position: absolute; left: 50%; height: auto; translate: -50% 0; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.pn-card--mt img { bottom: 0; width: 91%; max-width: 270px; }
+.pn-card--lays img { top: 166px; width: 72%; max-width: 196px; }
+.pn-card--blinkit img { top: 160px; width: 67%; max-width: 184px; }
+.pn-card--upi img { left: 59%; bottom: -34px; width: 105%; max-width: 288px; }
+@media (hover: hover) {
+  .pn-card:hover img { transform: translateY(-8px); }
+  .pn-card--mt:hover img { transform: scale(1.03); transform-origin: 50% 100%; }
+}
+
+.pn-tools { margin-top: 14px; border: 1px solid var(--hair); border-radius: 20px; background: var(--surface); }
+.pn-tools > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; padding: 20px 28px; }
+.pn-tools > div + div { border-top: 1px solid var(--hair); }
+.pn-tools h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.pn-tools ul { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.pn-tools li { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 8px; border: 1px solid var(--hair-strong); border-radius: 99px; background: var(--bg); font-size: 14.5px; font-weight: 500; white-space: nowrap; color: var(--ink); }
+/* white tile in both themes, so the black logos never vanish on dark */
+.pn-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
+.pn-mark svg, .pn-mark img { display: block; width: 18px; height: 18px; object-fit: contain; }
+
+/* ---------- at a glance + ticket ---------- */
+.pn-two { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px); padding: clamp(56px, 7vw, 96px) var(--pad) 0; }
+.pn .pn-glance .prx-kicker { margin-bottom: 14px; }
+.pn .prx-facts { gap: 14px; }
+.pn .prx-facts li { gap: 0; padding: clamp(14px, 2.2svh, 22px) 22px; }
+.pn .prx-fact-v { margin-top: 6px; font: 700 clamp(28px, min(3.2vw, 5.4svh), 44px)/1.05 'Titillium Web', var(--font); letter-spacing: -0.02em; white-space: nowrap; }
+.pn .prx-fact-s { margin-top: 4px; }
+
+.pn .tk-sec { display: flex; flex: 1; flex-direction: column; padding: 0; border-top: 0; }
+.pn .tk-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.pn .tk-foot { margin-top: clamp(56px, 7vw, 96px); padding: 18px 0 22px; }
+
+/* ticket: nothing smaller than 11px */
+.pn .tk2-seat dt { font-size: 11px; letter-spacing: 0.1em; }
+.pn .tk2-tool { font-size: 12.5px; }
+.pn .tk2-fine { font-size: 11px; letter-spacing: 0.04em; color: var(--muted-t); }
+.pn .tk2-code span, .pn .tk2-holo i { font-size: 11px; }
+.pn .tk2-cap { font-size: 12px; letter-spacing: 0.14em; }
+.pn .tk2-tool-badge { font-size: 9px; width: 21px; height: 21px; }
+.pn .tk2-cap, .pn .tk2-role, .pn .tk2-seat dt, .pn .tk2-code span, .pn .tk2-fine { color: #62656e; }
+
+@media (max-width: 960px) {
+  .pn .prx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .pn .prx-intro { display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 80px var(--pad) 22px; }
+  .pn .prx-photo { order: -1; flex: 1; display: grid; place-items: center; width: 100%; min-height: 0; }
+  .pn .prx-intro .abx-photo-wrap { width: min(74vw, calc((100svh - 510px) * 0.8)); min-width: 130px; margin: 0 auto; }
+  .pn .prx-intro-copy { width: 100%; }
+  .pn .prx-title { margin-top: 10px; font-size: clamp(30px, min(9.4vw, 5svh), 46px); }
+  .pn .prx-lead { margin-top: 18px; font-size: 15px; line-height: 1.5; }
+  .pn .prx-actions { flex-wrap: nowrap; gap: 8px; margin-top: 16px; }
+  .pn .prx-btn { height: 46px; padding: 0 16px; font-size: 14px; }
+  .pn .prx-chips { margin-top: 14px; }
+  .pn .prx-chip { font-size: 12.5px; }
+}
+
+/* phones: the upright ticket, packed so facts + ticket share one screen */
+@media (max-width: 760px) {
+  .pn-two { gap: 28px; padding-top: 56px; }
+  .pn .pn-glance .prx-kicker { margin-bottom: 8px; font-size: 12px; }
+  .pn .prx-facts li { padding: 10px 14px; border-radius: 14px; }
+  .pn .prx-fact-k { font-size: 11px; letter-spacing: 0.08em; }
+  .pn .prx-fact-v { margin-top: 2px; font-size: 27px; }
+  .pn .prx-fact-s { margin-top: 2px; font-size: 12px; line-height: 1.35; }
+  .pn .tk2-main { gap: 14px; }
+  .pn .tk2-band { height: 42px; }
+  .pn .tk2-seat, .pn .tk2-fine, .pn .tk2-holder .tk2-cap, .pn .tk2-stub .tk2-cap { display: none; }
+  .pn .tk2-name { margin-top: 0; }
+  /* logos only here; the names stay in the list for screen readers */
+  .pn .tk2-tools ul { display: flex; justify-content: space-between; gap: 2px; margin-top: 8px; }
+  .pn .tk2-tool { gap: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; }
+  .pn .tk2-tool-icon { width: 29px; height: 29px; border-radius: 8px; }
+  .pn .tk2-tool-icon svg, .pn .tk2-tool-icon img { width: 17px; height: 17px; }
+  .pn .tk2-tool-badge { width: 29px; height: 29px; font-size: 12px; }
+  .pn .tk2-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding-top: 10px; padding-bottom: 12px; }
+  .pn .tk2-zones button { font-size: 12px; letter-spacing: 0.08em; }
+  .pn .tk2-stub { gap: 12px; padding: 16px 18px; }
+  .pn .tk2-stub-title { font-size: 21px; }
+  .pn .tk2-code { margin-top: 0; }
+  .pn .tk2-barcode { height: 26px; }
+  .pn .tk2-code span { display: none; }
+  .pn .tk-foot { margin-top: 40px; padding: 14px 0 18px; }
+  .pn .tk-foot p, .pn .tk-foot button { display: none; }
+  .pn .tk-foot nav { width: 100%; justify-content: space-between; gap: 8px 12px; }
+}
+
+/* short phones: the photo gets small, so its name strip would spill off the side */
+@media (max-width: 860px) and (max-height: 740px) {
+  .pn .prx-intro .abx-lt { display: none; }
+  .pn .prx-btn { padding: 0 13px; }
+}
+
+@media (max-width: 560px) {
+  .pn .prx-intro .abx-lt { zoom: 0.86; }
+}
+
+/* phones: each skill is a wide card, words left, project right */
+@media (max-width: 600px) {
+  .pn-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pn-card { height: 196px; padding: 22px 20px; }
+  .pn-card h3 { max-width: 130px; font-size: 25px; line-height: 1.05; }
+  .pn-card p { max-width: 150px; font-size: 14px; }
+  .pn-card img { left: auto; right: 0; translate: none; }
+  .pn-card--mt img { right: 10px; width: 50%; }
+  .pn-card--lays img { top: 16px; right: 34px; width: 136px; rotate: 5deg; }
+  .pn-card--blinkit img { top: 22px; right: 34px; width: 134px; }
+  .pn-card--upi img { left: auto; top: 14px; right: -22px; bottom: auto; width: 208px; }
+  .pn-tools { margin-top: 10px; }
+  .pn-tools > div { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 16px; }
+  .pn-tools ul { gap: 7px; }
+  .pn-tools li { height: 40px; gap: 7px; padding: 0 13px 0 6px; font-size: 13px; }
+}

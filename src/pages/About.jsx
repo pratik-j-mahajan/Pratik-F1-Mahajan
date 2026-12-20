@@ -4,12 +4,23 @@ import { AnimatePresence, motion } from 'framer-motion'
 import BackButton from '../components/BackButton.jsx'
 import PassGate from '../components/about/PassGate.jsx'
 import Profile from '../components/about/profile/Profile.jsx'
+import ProfileNew from '../components/about/profile/ProfileNew.jsx'
 import { MoonIcon, SunIcon } from '../components/MapIcons.jsx'
 import '../styles/about.css'
 import '../styles/profile.css'
 import '../styles/profile2.css'
+import '../styles/profile3.css'
 
 const ease = [0.22, 1, 0.36, 1]
+
+// the redesigned profile is now the About page; ?about=old shows the previous one for this tab
+const isNew = () => {
+  try {
+    return sessionStorage.getItem('about-trial') !== 'old'
+  } catch {
+    return true
+  }
+}
 
 const THEME_KEY = 'about-theme'
 const readTheme = () => {
@@ -125,7 +136,7 @@ export default function About() {
       {entered && (
         <main className="ab">
           {/* the gate fades for 0.7s while the photo flies over — type follows once it's clear */}
-          <Profile from={photoFrom} delay={viaGate ? 0.4 : 0.1} />
+          {isNew() ? <ProfileNew from={photoFrom} delay={viaGate ? 0.4 : 0.1} /> : <Profile from={photoFrom} delay={viaGate ? 0.4 : 0.1} />}
         </main>
       )}
     </div>

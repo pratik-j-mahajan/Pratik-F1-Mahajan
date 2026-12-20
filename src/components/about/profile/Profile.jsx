@@ -45,7 +45,7 @@ export default function Profile({ from, delay = 0 }) {
 
 /* ------------------------------------------------------------------ intro */
 
-function RotatingWord() {
+export function RotatingWord() {
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
   useEffect(() => {
@@ -125,10 +125,10 @@ function Intro({ from, delay }) {
 
 /* ------------------------------------------------------------------ quick facts */
 
-function Facts() {
-  const items = [
+export function Facts({ items: given }) {
+  const items = given || [
     { k: 'Education', v: 'B.Tech, Computer Science', s: `${profile.education.school.replace(', Pune', '')} · ’${profile.education.batch.slice(2)}` },
-    { k: 'Based in', v: profile.base, s: 'Happy to work remote or on-site' },
+    { k: 'Based in', v: profile.base, s: 'Happy to work remote or on\u2011site' },
     { k: 'On LinkedIn', v: '1M+ impressions', s: 'UX breakdowns of everyday apps' },
     { k: 'Currently', v: 'Designing', s: profile.now },
   ]
@@ -152,7 +152,7 @@ function Facts() {
 
 /* ------------------------------------------------------------------ skills, spelled out (above the ticket) */
 
-function Skills() {
+export function Skills() {
   return (
     <section className="prx-sec prx-skills" aria-labelledby="prx-skills-title">
       <h2 id="prx-skills-title" className="prx-kicker">
@@ -194,7 +194,7 @@ function Skills() {
 
 /* ------------------------------------------------------------------ what I do (interactive) */
 
-function ToolMark({ tool }) {
+export function ToolMark({ tool }) {
   if (tool.logo) return <img src={tool.logo} alt="" />
   if (tool.badge)
     return (

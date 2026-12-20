@@ -11,6 +11,13 @@ import { initAnalytics } from './analytics.js'
 // no intro and no pass scan — for importing pages into Figma (html.to.design) or screenshots.
 export const CAPTURE = new URLSearchParams(window.location.search).has('capture')
 window.__capture = CAPTURE
+// trial: ?about=new shows the redesigned About profile for this tab, ?about=old goes back
+try {
+  const trial = new URLSearchParams(window.location.search).get('about')
+  if (trial) sessionStorage.setItem('about-trial', trial)
+} catch {
+  // storage blocked
+}
 if (CAPTURE) {
   try {
     // /about?capture&gate shows the ID-pass scan screen instead of skipping it
@@ -19,6 +26,14 @@ if (CAPTURE) {
       localStorage.removeItem('about-pass-seen')
     }
     else sessionStorage.setItem('about-pass', '1')
+  } catch {
+    // storage blocked
+  }
+} else if (import.meta.env.DEV && /[?&](about|top|mid)=/.test(window.location.search)) {
+  // local trial links (/about?about=new&top=3 …) open straight on that page, past the pass scan,
+  // instead of being sent home like a normal fresh visit. Dev only — the live site is unchanged.
+  try {
+    sessionStorage.setItem('about-pass', '1')
   } catch {
     // storage blocked
   }
