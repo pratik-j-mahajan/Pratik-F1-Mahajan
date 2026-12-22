@@ -1,0 +1,157 @@
+/* Live home START: the white pad from the ?home=r3 demo (F1 logo, START, A key, five start bars).
+   Hover: a quiet change of colour, white to carbon, no red wipe. The F1 logo stays red and the
+   five bars light one by one like the start gantry. 250 × 61 Figma units (--u). */
+
+.hero-card--pad {
+  animation: none;
+  filter: none;
+}
+.hero-card--pad:hover,
+.hero-card--pad:focus-within,
+.hero-card--pad.is-starting {
+  animation: none;
+  filter: none;
+}
+
+.hp {
+  --cap: calc(19.5 * var(--u));
+  --ink: #111114;
+  --ease-hp: cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  column-gap: calc(9 * var(--u));
+  row-gap: calc(6 * var(--u));
+  padding: calc(8 * var(--u)) calc(13 * var(--u)) calc(8 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 26px 44px -22px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0);
+  transition:
+    background-color 0.4s var(--ease-hp),
+    color 0.4s var(--ease-hp),
+    box-shadow 0.4s var(--ease-hp),
+    transform 0.4s var(--ease-hp);
+}
+.hp-logo img {
+  display: block;
+  height: var(--cap);
+}
+.hp-word {
+  font: italic 900 calc(var(--cap) / 0.7) / 0.78 Saira, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  text-transform: uppercase;
+}
+.hp-a {
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 700 calc(11 * var(--u)) / 1 'Titillium Web', sans-serif;
+  transition: background-color 0.4s var(--ease-hp), color 0.4s var(--ease-hp);
+}
+.hp-bars {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(4 * var(--u));
+}
+.hp-bars i {
+  height: calc(3 * var(--u));
+  border-radius: 2px;
+  background: #e6e1d9;
+  transition: background-color 0.3s ease;
+}
+
+/* hover / focus / running: white turns to carbon in one soft move */
+.hp:hover,
+.hp:focus-visible,
+.is-starting .hp {
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(calc(-2 * var(--u)));
+  box-shadow: 0 30px 48px -22px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.hp:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.hp:hover .hp-a,
+.hp:focus-visible .hp-a,
+.is-starting .hp-a {
+  background: #fff;
+  color: var(--ink);
+}
+.hp:hover .hp-bars i,
+.hp:focus-visible .hp-bars i {
+  background: rgba(255, 255, 255, 0.16);
+}
+.hp:hover .hp-bars i,
+.hp:focus-visible .hp-bars i {
+  animation: hp-lamp 0.3s ease forwards;
+  animation-delay: calc(0.15s + var(--i) * 120ms);
+}
+@keyframes hp-lamp {
+  to {
+    background: #e10600;
+  }
+}
+.hp:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+/* the real start: bars follow the lights as they come on */
+.is-starting .hp-bars i {
+  animation: none;
+  background: rgba(255, 255, 255, 0.16);
+}
+.is-starting .hp-bars i.on {
+  background: #e10600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp,
+  .hp-a {
+    transition-duration: 0.01s;
+  }
+  .hp:hover,
+  .hp:focus-visible {
+    transform: none;
+  }
+  .hp:hover .hp-bars i,
+  .hp:focus-visible .hp-bars i {
+    animation: none;
+    background: #e10600;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-card.hero-card--pad {
+    height: 72px;
+  }
+  .hp {
+    --cap: 24px;
+    padding: 11px 16px 11px 18px;
+    column-gap: 14px;
+    row-gap: 9px;
+    border-radius: 8px;
+  }
+  .hp-a {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .hp-bars {
+    gap: 5px;
+  }
+  .hp-bars i {
+    height: 3px;
+  }
+}

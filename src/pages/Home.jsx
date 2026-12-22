@@ -8,6 +8,7 @@ import AuraBackdrop from '../components/home/AuraBackdrop.jsx'
 import GarageBackdrop from '../components/home/GarageBackdrop.jsx'
 import HyperBackdrop from '../components/home/HyperBackdrop.jsx'
 import StyleBackdrop from '../components/home/StyleBackdrop.jsx'
+import '../styles/home-start.css'
 
 // which background the hero uses: 'hyper' (night tunnel at race speed — floors it on START),
 // 'aura' (glowing colour fields), 'garage' (pit garage drawn in code) or 'photo' (the
@@ -214,17 +215,13 @@ export default function Home() {
             ))}
           </motion.dl>
 
-          <motion.div className={`hero-card${race.running ? ' is-starting' : ''}`} {...rise(0.65)}>
-            {/* start lights: they come on while you hover, and run the real sequence when you start */}
-            <span className="hero-lights" aria-hidden="true">
-              {Array.from({ length: 5 }, (_, i) => (
-                <i key={i} style={{ '--i': i }} className={i < race.lit ? 'is-on' : undefined} />
-              ))}
-            </span>
+          <motion.div className={`hero-card hero-card--pad${race.running ? ' is-starting' : ''}`} {...rise(0.65)}>
+            {/* START: the white pad. Hover turns it carbon and the five start bars light one by one;
+                clicking runs the real start (five lights, lights out, go) */}
             <Link
               to="/map"
-              className="hero-start"
-              aria-label="Start — open the circuit map"
+              className="hp"
+              aria-label="Start: lights out, open the circuit map"
               onPointerEnter={() => warmMap('high')}
               onFocus={() => warmMap('high')}
               onClick={(e) => {
@@ -233,14 +230,17 @@ export default function Home() {
                 race.start()
               }}
             >
-              <span className="hero-card-bg" />
-              <img className="hero-card-logo" src="/images/f1-logo-white-v2.svg" alt="" />
-              <span className="hero-start-label">Start</span>
-              <span className="sr-only"> the portfolio tour</span>
-              <span className="hero-chevrons" aria-hidden="true">
-                <i />
-                <i />
-                <i />
+              <span className="hp-logo" aria-hidden="true">
+                <img src="/images/f1-logo-red.svg" alt="" />
+              </span>
+              <span className="hp-word">Start</span>
+              <span className="hp-a" aria-hidden="true">
+                A
+              </span>
+              <span className="hp-bars" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <i key={i} className={race.lit >= i ? 'on' : undefined} style={{ '--i': i }} />
+                ))}
               </span>
             </Link>
             <p className="hero-key" aria-hidden="true">
