@@ -12,7 +12,7 @@ export const profile = {
   avatar: '/images/instagram/avatar.webp',
   bio: 'Design thinker — user interfaces, user experience, industrial design and motion. Building in public with AI.',
   topics: ['Product design', 'UI/UX', 'Tech', 'AI'],
-  followers: '646', // checked on the profile Dec 14, 2026
+  followers: '643', // checked on the profile Dec 26, 2026
   following: '8',
   posts: '16',
   igBio: 'Design thinker | User Interfaces | User Experience | Industrial Design | Motion | linkedin 1.5M+ views',
@@ -70,12 +70,20 @@ export const floorCompact = (n) =>
 
 // Latest non-pinned posts verified on the profile, Nov 1, 2026.
 // Engagement counts omitted until verified; missing values are not zero.
+// `loop`: a short muted web copy of the reel (public/images/instagram/<loop>.mp4),
+// made from the original video file; the card plays it on repeat. Reels without one show their cover.
 export const latestPosts = [
-  { id: 'DfKSgvfI9SD', title: 'Dr. Driving, reimagined with AI', kind: 'reel' },
-  { id: 'DfJZ2HeoxBR', title: 'Hill Climb Racing — same terrible driving', kind: 'reel' },
+  { id: 'DgC5FFeIHbP', title: 'Redesigning Lay’s Magic Masala', kind: 'reel', loop: 'lays-loop', cover: '/images/instagram/lays-loop-poster.webp' }, // Nov 22, 2026
+  { id: 'Df9r6QRT-8G', title: 'Redesigning Amul cheese', kind: 'reel', loop: 'amul-loop', cover: '/images/instagram/amul-loop-poster.webp' }, // Nov 20, 2026
+  { id: 'DfKSgvfI9SD', title: 'Dr. Driving, reimagined with AI', kind: 'reel', loop: 'drdriving-loop' },
+  { id: 'DfJZ2HeoxBR', title: 'Hill Climb Racing — same terrible driving', kind: 'reel', loop: 'hill-loop' },
   { id: 'DfFFddmiCqw', title: 'Same icons. Extra grain.', kind: 'p' },
-  { id: 'De_KYhxooGl', title: 'AI gave him hair. Then workplace anxiety.', kind: 'reel' },
-].map(post => ({ ...post, thumbnail: `/images/instagram/${post.id}.jpg` }))
+  { id: 'De_KYhxooGl', title: 'AI gave him hair. Then workplace anxiety.', kind: 'reel', loop: 'hair-loop' },
+].map((post) => ({
+  ...post,
+  thumbnail: post.cover || `/images/instagram/${post.id}.jpg`, // the reel's Instagram cover
+  video: post.loop ? `/images/instagram/${post.loop}.mp4` : '',
+}))
 export const postUrl = (post) => `https://www.instagram.com/productwalaah/${post.kind || 'reel'}/${post.id}/`
 
 // The two newest posts on the profile, checked Dec 14, 2026 (public profile; view counts aren't public

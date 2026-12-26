@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile, insights, reels, latestPosts, nowPosts, featured, reelUrl, postUrl, compact, floorCompact } from '../data/instagram.js'
 import { author } from '../data/content.js'
 import BackButton from '../components/BackButton.jsx'
@@ -43,12 +43,12 @@ const SITE = new URLSearchParams(window.location.search).get('site') || ''
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const LEAD = new URLSearchParams(window.location.search).get('lead') || 'press'
 
-const KIND = { DfKSgvfI9SD: 'Games × AI', DfJZ2HeoxBR: 'Games × AI', De_KYhxooGl: 'Design jokes', DfFFddmiCqw: 'Design jokes' }
+const KIND = { DgC5FFeIHbP: 'Packaging design', 'Df9r6QRT-8G': 'Packaging design', DfKSgvfI9SD: 'Games × AI', DfJZ2HeoxBR: 'Games × AI', De_KYhxooGl: 'Design jokes', DfFFddmiCqw: 'Design jokes' }
 const BY_VIEWS = [...reels].sort((a, b) => b.views - a.views)
 const TOP = BY_VIEWS[0]
 // one list for the whole page: newest posts (counts not verified yet), then the reels by views
 const ITEMS = [
-  ...latestPosts.map((p) => ({ id: p.id, title: p.title, kind: KIND[p.id] || 'Reel', img: p.thumbnail, href: postUrl(p), isNew: true })),
+  ...latestPosts.map((p) => ({ id: p.id, title: p.title, kind: KIND[p.id] || 'Reel', img: p.thumbnail, video: p.video, href: postUrl(p), isNew: true })),
   ...BY_VIEWS.map((r, i) => ({ ...r, kind: 'A game I shipped', img: `/images/instagram/${r.id}.webp`, href: reelUrl(r.id), pos: i + 1 })),
 ]
 const KINDS = ['All', ...new Set(ITEMS.map((p) => p.kind))]
@@ -289,6 +289,25 @@ function FollowBox({ dark }) {
   )
 }
 
+// a reel card's video: muted, on repeat, loaded and played only while the card is on screen.
+// Reduced motion keeps the still poster.
+function ReelLoop({ src, poster, className }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || REDUCED) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (v.preload === 'none') v.preload = 'auto'
+        v.play().catch(() => {})
+      } else v.pause()
+    }, { rootMargin: '200px 0px' })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />
+}
+
 /* ------------------------------------------------------------------ UI A · the portal */
 function PortalA() {
   const latest = ITEMS.filter((p) => p.isNew)
@@ -362,6 +381,8 @@ function PortalA() {
                   preload={REDUCED ? 'none' : 'auto'}
                   aria-hidden="true"
                 />
+              ) : p.video ? (
+                <ReelLoop className="igv-cover-img" src={p.video} poster={p.img} />
               ) : (
                 <img className="igv-cover-img" src={p.img} alt="" />
               )}
@@ -405,7 +426,7 @@ function PortalA() {
             {latest.map((p) => (
               <a key={p.id} className="igv-card" href={p.href} target="_blank" rel="noreferrer">
                 <span className="igv-card-ph">
-                  <img src={p.img} alt="" loading="lazy" decoding="async" />
+                  {p.video ? <ReelLoop src={p.video} poster={p.img} /> : <img src={p.img} alt="" loading="lazy" decoding="async" />}
                 </span>
                 <span className="igv-k">{p.kind}</span>
                 <span className="igv-t">{p.title}</span>
@@ -428,7 +449,7 @@ function PortalA() {
             ))}
           </dl>
           <div className="igv-end">
-            <p>Followers checked Dec 14, 2026. The rest of the reels are on Instagram.</p>
+            <p>Followers checked Dec 26, 2026. The rest of the reels are on Instagram.</p>
             <a className="igv-btn" href={profile.url} target="_blank" rel="noreferrer">
               <IgBadge />
               Follow @{profile.handle}
