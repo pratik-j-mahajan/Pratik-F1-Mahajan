@@ -1,6 +1,6 @@
 /*
-  Content page — the LinkedIn season. EVERYTHING below except the 1M+ / 3-month headline is
-  placeholder: replace with your real numbers from LinkedIn analytics, and paste each post's URL.
+  Content page — the LinkedIn season. Each post's impressions, reactions and comments were
+  checked on LinkedIn on Dec 26, 2026; refresh them from LinkedIn analytics now and then.
 
   `weekly`   impressions per week since you started (one number per week, oldest first).
              The chart's total line is the running sum, so the last total should match `impressions`.
@@ -28,7 +28,7 @@ export const author = {
 
 export const season = {
   startedOn: '2026-06-29', // first post
-  impressions: 1000000, // shown as 1,000,000+
+  impressions: 2000000, // shown as 2,000,000+ (LinkedIn profile: 2M+ views, Dec 26, 2026)
   totals: [
     { label: 'Posts', value: '38' },
     { label: 'Reactions', value: '21.4K' },
@@ -39,6 +39,38 @@ export const season = {
 }
 
 export const posts = [
+  {
+    id: 'whatsapp-message-deleted',
+    embed: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7539558820260413440',
+    embedHeight: 1232,
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7539558820260413440/',
+    date: '2026-12-18',
+    topic: 'UX concept',
+    format: 'image',
+    thumb: '',
+    hook: '“This message was deleted.” The loudest message on WhatsApp. The delete button was built to make a message disappear. Instead, it makes it impossible to ignore.',
+    headline: '“This message was deleted” is the loudest message on WhatsApp',
+    dek: 'The delete button was built to hide a message. It leaves a note that everyone reads.',
+    impressions: 42656,
+    reactions: 57,
+    comments: 20,
+  },
+  {
+    id: 'whatsapp-typing',
+    embed: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7538478519400656896',
+    embedHeight: 1158,
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7538478519400656896/',
+    date: '2026-12-15',
+    topic: 'UX concept',
+    format: 'image',
+    thumb: '',
+    hook: 'You can switch off blue ticks. You can’t switch off “typing…” So at 12:09 AM, someone is just sitting there, watching.',
+    headline: 'You can switch off blue ticks. You can’t switch off “typing…”',
+    dek: 'The app shows you’re struggling exactly when the message is hardest to write.',
+    impressions: 43138,
+    reactions: 57,
+    comments: 14,
+  },
   {
     id: 'google-maps-landmarks',
     // paste LinkedIn's "Embed this post" iframe src here; the page shows the real post
@@ -53,8 +85,8 @@ export const posts = [
     hook: '“Bhaiya, mandir se left, phir petrol pump ke baad right.” How Google Maps learned to give directions the Indian way.',
     headline: 'How Google Maps learned to give directions the Indian way',
     dek: '“Mandir se left, phir petrol pump ke baad right.” Landmarks beat street names.',
-    impressions: 0,
-    reactions: 68,
+    impressions: 33940,
+    reactions: 71,
     comments: 13,
   },
   {
@@ -70,7 +102,7 @@ export const posts = [
     hook: 'AI was supposed to save me time. ChatGPT, Claude, Gemini, Perplexity… this isn’t a tool problem — it’s a switching problem.',
     headline: 'AI was meant to save time. The real problem is switching',
     dek: 'ChatGPT, Claude, Gemini, Perplexity — picking the tool has become the task.',
-    impressions: 0,
+    impressions: 8170,
     reactions: 55,
     comments: 25,
   },
@@ -87,7 +119,7 @@ export const posts = [
     hook: 'This Figma plugin turns one shape into a hundred 🔥 Meet Blend — it copies an object along a path in one click.',
     headline: 'This Figma plugin turns one shape into a hundred',
     dek: 'Meet Blend: it copies an object along a path in one click.',
-    impressions: 0,
+    impressions: 24102,
     reactions: 130,
     comments: 9,
   },
@@ -104,7 +136,7 @@ export const posts = [
     hook: 'Blinkit could save a thousand calls a day — with one extra step: “Who will receive this order?”',
     headline: 'Blinkit could save a thousand calls a day with one extra step',
     dek: '“Who will receive this order?” — one question before checkout.',
-    impressions: 0,
+    impressions: 24273,
     reactions: 68,
     comments: 18,
   },
@@ -120,7 +152,7 @@ export const posts = [
     hook: 'PLEASEEEE go back to Canva 😭🙏 Not every flyer needs to look like it was designed by ChatGPT at 2 AM.',
     headline: 'Not every flyer needs to look made by ChatGPT at 2 AM',
     dek: 'Please, go back to Canva.',
-    impressions: 0,
+    impressions: 1420,
     reactions: 29,
     comments: 3,
   },
@@ -136,7 +168,7 @@ export const posts = [
     hook: 'WhatsApp has a group chat problem nobody’s fixed — the “where are we meeting” thread always gets buried.',
     headline: 'WhatsApp has a group chat problem nobody has fixed',
     dek: '“Let’s meet at 6 PM near MG Road” gets buried under 40 messages. A pinned plan card would fix it.',
-    impressions: 0,
+    impressions: 56774,
     reactions: 131,
     comments: 75,
   },
@@ -152,7 +184,7 @@ export const posts = [
     hook: 'Instagram just redesigned its brand for 3 billion people. Not 3 million. Billion.',
     headline: 'Instagram redesigned its brand for 3 billion people',
     dek: 'Not 3 million. Billion.',
-    impressions: 0,
+    impressions: 6095,
     reactions: 29,
     comments: 7,
   },
@@ -168,7 +200,7 @@ export const posts = [
     hook: 'Is WhatsApp missing this one feature? A way back to where you were, after scrolling 500 messages deep.',
     headline: 'Is WhatsApp missing a way back to where you were?',
     dek: 'You scroll 500 messages deep to find one memory. One tap should take you back.',
-    impressions: 0,
+    impressions: 13412,
     reactions: 76,
     comments: 14,
   },

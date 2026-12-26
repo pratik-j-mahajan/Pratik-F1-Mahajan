@@ -25,7 +25,7 @@ const postUrl = (p) => p.url || LINKEDIN_PROFILE
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// tick a printed figure ("21.4K", "+6.8K", "1.5M+", "131") up from zero, then put the exact text back
+// tick a printed figure ("21.4K", "+6.8K", "2M+", "131") up from zero, then put the exact text back
 function countUp(el) {
   const final = (el.dataset.final ??= el.textContent)
   const m = final.match(/^([^\d]*)([\d.]+)(.*)$/)
@@ -100,11 +100,11 @@ export default function Content() {
 /* ------------------------------------------------------------------ hero: The Grid Times, LinkedIn edition */
 
 // the headline figure (season.impressions is the first 3 months; the headline carries the latest total)
-const HEADLINE_FIGURE = '1.5'
+const HEADLINE_FIGURE = '2' // LinkedIn profile: 2M+ views, checked Dec 26, 2026
 const num = (v) => parseFloat(v.replace(/[^\d.]/g, '')) * (/K/.test(v) ? 1e3 : 1)
 
-// the headline figure counts up from 0.0 to 1.5 million+ when the page opens (inside a box sized to
-// the final text, so the headline never reflows)
+// the headline figure counts up from 0.0 to 2 million+ when the page opens (the box is sized to the
+// widest count, "0.0 million+", while it runs, then settles on the final figure)
 const HEADLINE_TO = parseFloat(HEADLINE_FIGURE)
 function HeadlineCount() {
   const [n, setN] = useState(() => (reduced() ? HEADLINE_TO : 0))
@@ -123,8 +123,8 @@ function HeadlineCount() {
   const done = n >= HEADLINE_TO
   return (
     <i className={`gt-count${done ? ' is-done' : ''}`} aria-hidden="true">
-      <span className="gt-count-ghost">{HEADLINE_FIGURE} million+</span>
-      <span className="gt-count-run">{(done ? HEADLINE_TO : Math.floor(n * 10) / 10).toFixed(1)} million+</span>
+      <span className="gt-count-ghost">{done ? HEADLINE_FIGURE : HEADLINE_TO.toFixed(1)} million+</span>
+      <span className="gt-count-run">{done ? HEADLINE_FIGURE : (Math.floor(n * 10) / 10).toFixed(1)} million+</span>
     </i>
   )
 }
