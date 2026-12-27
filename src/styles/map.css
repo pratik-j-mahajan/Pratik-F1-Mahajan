@@ -277,9 +277,12 @@
   display: flex;
   align-items: center;
   gap: calc(5 * var(--u));
-  font-family: 'Jost', var(--font);
-  font-size: calc(14 * var(--u));
-  font-weight: 500;
+  /* small labels use the About page's Titillium caps */
+  font-family: 'Titillium Web', var(--font);
+  font-size: calc(12 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   line-height: 0.97;
 }
 
@@ -291,9 +294,10 @@
 .profile-number {
   left: calc(203 * var(--u));
   top: calc(6 * var(--u));
-  font-family: 'Jost', var(--font);
+  /* numbers and titles use the About page's Saira */
+  font-family: 'Saira', var(--font);
   font-size: calc(70 * var(--u));
-  font-weight: 400;
+  font-weight: 900;
   line-height: 0.97;
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
@@ -323,8 +327,9 @@
 .profile-name {
   left: calc(23 * var(--u));
   top: calc(246 * var(--u));
-  font-size: calc(24 * var(--u));
-  font-weight: 600;
+  font-family: 'Saira', var(--font);
+  font-size: calc(26 * var(--u));
+  font-weight: 900;
   line-height: 0.97;
   white-space: nowrap;
 }
@@ -491,6 +496,8 @@
 }
 
 .map-info-label {
+  font-family: 'Titillium Web', var(--font);
+  font-weight: 700;
   font-size: calc(9 * var(--u));
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -499,8 +506,9 @@
 
 .map-info-title {
   margin-top: calc(3 * var(--u));
-  font-size: calc(14 * var(--u));
-  font-weight: 600;
+  font-family: 'Saira', var(--font);
+  font-size: calc(15 * var(--u));
+  font-weight: 800;
   line-height: 1.1;
 }
 
@@ -549,17 +557,19 @@
 .section-card-title {
   max-width: 100%;
   /* 30px in the design; a long name gets smaller so it always fits on one line */
-  font-size: min(calc(30 * var(--u)), (100cqi - 24 * var(--u)) / (var(--chars, 8) * 0.56));
-  font-weight: 500;
+  font-family: 'Saira', var(--font);
+  font-size: min(calc(30 * var(--u)), (100cqi - 24 * var(--u)) / (var(--chars, 8) * 0.6));
+  font-weight: 800;
   line-height: 1.15;
   white-space: nowrap;
 }
 
 .section-card-turn {
-  font-family: 'Quantico', var(--font);
+  font-family: 'Titillium Web', var(--font);
   font-size: calc(10 * var(--u));
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -746,7 +756,8 @@
 }
 
 .list-num {
-  font-family: var(--font-display);
+  font-family: 'Saira', var(--font);
+  font-weight: 900;
   font-size: calc(34 * var(--u));
   line-height: 1;
   color: transparent;
