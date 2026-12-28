@@ -1,0 +1,891 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap');
+
+/* ?home=r1 … r4 — four directions taken from real references, on the cinematic red stage.
+   r1 Visor (landonorris.com) · r2 Behind the name (Pinterest, charlesleclerc.com)
+   r3 Game menu (EA F1 22 menus) · r4 Vertical name (Pinterest driver posters) */
+
+@property --r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.rf {
+  --f-ui: 'Titillium Web', sans-serif;
+}
+.rf-06 {
+  padding: 4px 7px 3px;
+  background: #fff;
+  color: #c40500;
+  font: italic 900 12px/1 Saira, sans-serif;
+  letter-spacing: 0.02em;
+}
+.rf-head {
+  z-index: 5;
+}
+.rf .ty-status {
+  font-family: Poppins, sans-serif;
+}
+.rf-role {
+  margin: 0 0 10px;
+  font: 800 clamp(20px, 2.9vh, 26px) / 1 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.rf-line {
+  max-width: 34ch;
+  margin: 0;
+  font: 500 clamp(15px, 2vh, 17px) / 1.45 Poppins, sans-serif;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
+}
+.rf-go {
+  z-index: 6;
+}
+
+/* =====================================================================
+   1 · VISOR — the helmet shows through a soft window wherever you point
+   ===================================================================== */
+.rf--1 .rf-driver {
+  height: 99%;
+  --r: 1400px;
+  --mx: 50%;
+  --my: 24%;
+  transition: --r 0.9s var(--snap);
+}
+.rf--1 .rf-driver.look-1 {
+  --r: 0px;
+}
+.rf--1 .rf-driver.look-1.is-xray {
+  --r: 112px;
+  transition: --r 0.45s var(--ease);
+}
+/* undo the fade-out the other stages use: here the mask does the work */
+.rf--1 .rf-driver .rf-visor,
+.rf--1 .rf-driver.look-1 .rf-visor {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+  -webkit-mask: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 55%, transparent 100%);
+  mask: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 55%, transparent 100%);
+}
+.rf-hint {
+  position: absolute;
+  left: 50%;
+  top: clamp(14px, 2.6vh, 24px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  translate: -50% 0;
+  font: 700 10.5px/1 var(--f-ui);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  animation: st-fade 0.6s 2.6s both;
+}
+.rf-hint-ring {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+@media (hover: none) {
+  .rf-hint {
+    display: none;
+  }
+}
+.rf-l,
+.rf-r {
+  position: absolute;
+  top: 24%;
+  z-index: 3;
+}
+.rf-l {
+  left: var(--edge);
+  width: clamp(250px, 21vw, 310px);
+}
+.rf-r {
+  right: var(--edge);
+  width: clamp(240px, 19vw, 280px);
+}
+.rf-l > *,
+.rf-r > * {
+  animation: st-up 0.8s var(--ease) both;
+}
+.rf-l > :nth-child(2),
+.rf-r > :nth-child(2) {
+  animation-delay: 1.1s;
+}
+.rf-l > :nth-child(1),
+.rf-r > :nth-child(1) {
+  animation-delay: 1s;
+}
+.rf-say {
+  margin: 0;
+  font: italic 400 clamp(24px, 3.5vh, 31px) / 1.16 'Bodoni Moda', serif;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.rf-cards {
+  display: grid;
+  gap: 10px;
+}
+.rf-card {
+  padding: 16px 18px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(40, 0, 0, 0.18);
+}
+.rf-card .ty-lbl {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.rf-card .ty-lbl .st-mono {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.rf-card .lx-tools {
+  margin: 0;
+}
+.rf-name {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--low);
+  z-index: 4;
+}
+.rf-name h1 {
+  display: grid;
+  margin: 0;
+}
+.rf--1 .rf-first,
+.rf--1 .rf-last {
+  display: block;
+  clip-path: inset(-30% 100% -30% 0);
+  animation: rf-wipe 1s var(--snap) forwards;
+}
+.rf--1 .rf-first {
+  margin: 0 0 -0.1em 0.04em;
+  font: italic 400 min(5.6vw, 9.6vh) / 1 'Bodoni Moda', serif;
+  animation-delay: 0.7s;
+}
+.rf--1 .rf-last {
+  font: 800 min(7.4vw, 12.8vh) / 0.9 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  animation-delay: 0.85s;
+}
+@keyframes rf-wipe {
+  to {
+    clip-path: inset(-30% -4% -30% 0);
+  }
+}
+
+/* hold to launch */
+.hb {
+  display: grid;
+  width: clamp(300px, 23vw, 340px);
+  padding: 16px 18px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #0e0e11;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.9);
+  transition: transform 0.16s ease-out;
+}
+.hb.is-hold {
+  transform: scale(0.97);
+}
+.hb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hb-top small {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c40500;
+}
+.hb-lights {
+  display: flex;
+  gap: 6px;
+}
+.hb-lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ddd8d0;
+  transition: background 0.08s;
+}
+.hb.is-hold .hb-lights i {
+  background: #ff1a0a;
+  transition-delay: calc(var(--i) * 170ms);
+}
+.hb.is-running .hb-lights i {
+  background: #ddd8d0;
+  transition-delay: 0s;
+}
+.hb.is-running .hb-lights i.on {
+  background: #ff1a0a;
+}
+.hb b {
+  margin: 10px 0 12px;
+  font: italic 900 clamp(42px, 6.2vh, 54px) / 0.86 Saira, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.hb-rev {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #ebe7e0;
+}
+.hb-rev i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2ee66b 0 45%, #ff1a0a 45% 80%, #4b8dff 80%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.25s ease-out;
+}
+.hb:hover .hb-rev i {
+  transform: scaleX(0.06);
+}
+.hb.is-hold .hb-rev i,
+.hb.is-running .hb-rev i {
+  transform: none;
+  transition: transform 1s linear;
+}
+.hb-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font: 600 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(14, 14, 17, 0.55);
+}
+.rf .hb-foot kbd {
+  height: 20px;
+  min-width: 0;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  border-color: rgba(14, 14, 17, 0.3);
+}
+.hb:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+/* =====================================================================
+   2 · BEHIND THE NAME — the surname stands behind him, he signs over it
+   ===================================================================== */
+.rf-big {
+  position: absolute;
+  left: 50%;
+  top: calc(clamp(40px, 6.4vh, 60px) + 8px);
+  z-index: -1;
+  margin: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  font: 400 min(20vw, 35vh) / 0.86 Anton, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  color: #fff;
+  clip-path: inset(0 0 100% 0);
+  animation: rf-rise 1.1s 0.35s var(--snap) forwards;
+}
+@keyframes rf-rise {
+  to {
+    clip-path: inset(0 0 -2% 0);
+  }
+}
+.rf--2 .lx-driver {
+  height: 92%;
+}
+/* the light wrap stays, so he still sits in the room in front of the white letters */
+.rf-sign {
+  position: absolute;
+  left: calc(var(--edge) + 1vw);
+  top: calc(clamp(40px, 6.4vh, 60px) + min(20vw, 35vh) * 0.66);
+  z-index: 4;
+  margin: 0;
+  font: 400 min(10vw, 17vh) / 1 'Mrs Saint Delafield', cursive;
+  color: #fff;
+  rotate: -7deg;
+  text-shadow: 0 6px 24px rgba(60, 0, 0, 0.45);
+  clip-path: inset(-40% 100% -40% -10%);
+  animation: ty-sign 1.4s 1.25s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+.rf-low {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--low);
+  z-index: 4;
+  display: grid;
+  gap: 4px;
+  width: clamp(300px, 27vw, 380px);
+}
+.rf-low > * {
+  animation: st-up 0.8s 1.5s var(--ease) both;
+}
+.rf-low .rf-line {
+  margin-bottom: 14px;
+}
+.rf-low .ty-status {
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+.rf-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+.rf-low .st-mono {
+  font-size: 12px;
+}
+
+/* =====================================================================
+   3 · GAME MENU — the screen grammar of the F1 games
+   ===================================================================== */
+.rf--3 {
+  --legend: 50px;
+  --low: calc(var(--legend) + clamp(22px, 3.6vh, 36px));
+}
+.rf-crumb {
+  position: absolute;
+  left: var(--edge);
+  top: clamp(18px, 3vh, 28px);
+  z-index: 5;
+  animation: st-in 0.7s 0.5s var(--ease) both;
+}
+.rf-crumb p {
+  margin: 0;
+  text-transform: uppercase;
+}
+.rf-crumb-tag {
+  display: inline-block;
+  padding: 5px 16px 4px 10px;
+  background: #fff;
+  color: #c40500;
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.rf-crumb-title {
+  padding: 9px 34px 9px 12px;
+  background: rgba(10, 0, 0, 0.72);
+  font: 700 clamp(17px, 2.4vh, 21px) / 1 'Titillium Web', sans-serif;
+  letter-spacing: 0.06em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  border-left: 3px solid #ff1a0a;
+}
+.rf-season {
+  position: absolute;
+  right: var(--edge);
+  top: clamp(22px, 3.4vh, 32px);
+  z-index: 5;
+}
+.rf-sheet {
+  position: absolute;
+  right: var(--edge);
+  top: 16%;
+  z-index: 3;
+  width: clamp(290px, 23vw, 330px);
+  background: rgba(14, 0, 0, 0.62);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  animation: st-in 0.8s 1s var(--ease) both;
+}
+.rf-sheet-h {
+  margin: 0;
+  padding: 12px 16px 10px;
+  border-top: 3px solid #ff1a0a;
+  background: rgba(255, 255, 255, 0.06);
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.rf-sheet dl {
+  margin: 0;
+  padding: 4px 16px 10px;
+}
+.rf-sheet dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rf-sheet dl > div:last-child {
+  border-bottom: 0;
+}
+.rf-sheet dt {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.rf-sheet dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 15px/1.2 'Titillium Web', sans-serif;
+  text-align: right;
+}
+.rf-sheet dd.st-mono {
+  font: 500 13px/1 'Roboto Mono', monospace;
+}
+.rf-sheet .lx-tools {
+  gap: 10px;
+  margin: 0;
+}
+.rf-sheet .lx-tools img {
+  width: 16px;
+  height: 16px;
+}
+.rf-gname {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--low);
+  z-index: 4;
+}
+.rf-gname h1 {
+  display: grid;
+  margin: 0 0 14px;
+  transform: skewX(-8deg);
+  transform-origin: 0 100%;
+}
+.rf-gtag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation: st-fade 0.6s 0.95s both;
+}
+.rf-gtag b {
+  padding: 5px 8px 4px;
+  background: #fff;
+  color: #c40500;
+  font: italic 900 13px/1 Saira, sans-serif;
+}
+.rf--3 .rf-first,
+.rf--3 .rf-last {
+  display: block;
+  text-transform: uppercase;
+  clip-path: inset(0 100% 0 0);
+  animation: lx-wipe 0.9s var(--snap) forwards;
+}
+.rf--3 .rf-first {
+  font: 600 min(2.6vw, 4.4vh) / 1.1 'Titillium Web', sans-serif;
+  letter-spacing: 0.32em;
+  animation-delay: 0.7s;
+}
+.rf--3 .rf-last {
+  font: 900 min(7vw, 12vh) / 0.9 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.01em;
+  animation-delay: 0.82s;
+}
+.rf--3 .rf-gname .rf-line {
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 600;
+  font-size: clamp(16px, 2.2vh, 19px);
+  animation: st-up 0.8s 1.2s var(--ease) both;
+}
+.rf-legend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--legend);
+  padding: 0 var(--edge);
+  background: rgba(8, 0, 0, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  animation: st-fade 0.6s 1.3s both;
+}
+.rf-legend-who {
+  margin: 0;
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.rf-legend-keys {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.rf-legend-keys > * {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 13px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rf-legend-keys > span {
+  cursor: default;
+}
+.rf .rf-legend kbd {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #0e0e11;
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  opacity: 1;
+}
+.rf-legend-keys a:hover,
+.rf-legend-keys button:hover {
+  color: #ffb3a8;
+}
+.rf-legend-keys :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.rf-go--3 {
+  bottom: var(--low);
+}
+
+/* the selected tile */
+.g5 {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: clamp(350px, 27vw, 390px);
+  padding: 16px 20px 16px 24px;
+  border: 0;
+  background: rgba(14, 0, 0, 0.7);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  box-shadow: inset 4px 0 0 #ff1a0a;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.25s var(--ease);
+}
+.g5:hover,
+.g5:focus-visible,
+.g5.is-running {
+  background: #fff;
+  color: #0e0e11;
+  box-shadow: inset 10px 0 0 #ff1a0a;
+}
+.g5:active {
+  transform: scale(0.98);
+}
+.g5-text {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+}
+.g5-text small {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.g5-text b {
+  font: italic 900 clamp(30px, 4.4vh, 38px) / 0.9 Saira, sans-serif;
+  font-variation-settings: 'wdth' 106;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.g5-lights {
+  display: grid;
+  grid-template-columns: repeat(5, 9px);
+  gap: 5px;
+}
+.g5-lights i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 0.08s;
+}
+.g5:hover .g5-lights i,
+.g5:focus-visible .g5-lights i {
+  background: #ff1a0a;
+  transition-delay: calc(var(--i) * 110ms);
+}
+.g5.is-running .g5-lights i {
+  background: #ddd8d0;
+  transition-delay: 0s;
+}
+.g5.is-running .g5-lights i.on {
+  background: #ff1a0a;
+}
+
+/* =====================================================================
+   4 · VERTICAL — the surname runs up the left edge, full height
+   ===================================================================== */
+.rf-head--4 {
+  left: calc(var(--edge) + var(--vw));
+}
+.rf--4 {
+  --vw: calc((100svh - var(--st-nav)) * 0.16);
+}
+.rf-vert {
+  margin: 0;
+}
+.rf-vlast {
+  position: absolute;
+  left: calc(var(--edge) - 0.06em);
+  bottom: var(--low);
+  z-index: 4;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font: 800 calc((100svh - var(--st-nav)) * 0.2) / 0.8 Saira, sans-serif;
+  font-variation-settings: 'wdth' 100;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  clip-path: inset(100% 0 0 0);
+  animation: rf-up 1.1s 0.6s var(--snap) forwards;
+}
+@keyframes rf-up {
+  to {
+    clip-path: inset(-4% -10% -4% -10%);
+  }
+}
+.rf-vfirst {
+  position: absolute;
+  left: calc(var(--edge) + var(--vw));
+  bottom: var(--low);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 clamp(22px, 3.4vh, 30px) / 1 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  animation: st-fade 0.7s 1.1s both;
+}
+.rf-vfirst b {
+  padding: 5px 8px 4px;
+  background: #fff;
+  color: #c40500;
+  font: italic 900 0.5em/1 Saira, sans-serif;
+  letter-spacing: 0.02em;
+}
+.rf-l--4 {
+  top: auto;
+  bottom: calc(var(--low) + clamp(56px, 8vh, 76px));
+  left: calc(var(--edge) + var(--vw));
+}
+.rf-l--4 .rf-role {
+  font-size: clamp(24px, 3.6vh, 32px);
+}
+.rf--4 .rf-r4 {
+  top: 24%;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  .rf-l,
+  .rf-r,
+  .rf-sheet,
+  .rf-season,
+  .rf-legend-who,
+  .rf-r4,
+  .rf-head .ty-lbl {
+    display: none;
+  }
+  .rf--1 .rf-name,
+  .rf-gname {
+    bottom: 160px;
+  }
+  .rf--1 .rf-first {
+    font-size: 34px;
+  }
+  .rf--1 .rf-last,
+  .rf--3 .rf-last {
+    font-size: 44px;
+  }
+  .rf--3 .rf-first {
+    font-size: 16px;
+  }
+  .rf-gname .rf-line {
+    display: none;
+  }
+  .hb,
+  .g5 {
+    width: 100%;
+  }
+  .hb {
+    padding: 12px 14px;
+  }
+  .hb b {
+    font-size: 36px;
+    margin: 6px 0 8px;
+  }
+  .hb-foot {
+    display: none;
+  }
+  .rf-big {
+    top: 6%;
+    font-size: 25vw;
+  }
+  .rf-sign {
+    top: calc(6% + 25vw * 0.6);
+    font-size: 70px;
+  }
+  .rf-low {
+    bottom: 140px;
+    width: auto;
+    right: var(--edge);
+  }
+  .rf-low .rf-line {
+    display: none;
+  }
+  .rf--3 {
+    --legend: 44px;
+  }
+  .rf-legend {
+    justify-content: center;
+  }
+  .rf-legend-keys {
+    gap: 16px;
+  }
+  .rf-legend-keys > span {
+    display: none;
+  }
+  .rf-go--3 {
+    bottom: calc(var(--legend) + 12px);
+  }
+  .rf--3 .rf-gname {
+    bottom: calc(var(--legend) + 120px);
+  }
+  .rf--4 {
+    --vw: 84px;
+  }
+  .rf-vlast {
+    font-size: 92px;
+    bottom: 168px;
+  }
+  .rf-vfirst {
+    bottom: 168px;
+    font-size: 18px;
+  }
+  .rf-l--4 {
+    display: block;
+    top: 20px;
+    bottom: auto;
+    left: var(--edge);
+    right: var(--edge);
+    width: auto;
+  }
+  .rf-l--4 .rf-role {
+    display: none;
+  }
+  .rf .lx-driver {
+    height: 64%;
+    bottom: 110px;
+  }
+}
+
+/* Game menu (?home=r3, the main demo): the same bright red as the original home, with dark red
+   falling in softly from both sides. The upgraded copies (.mx) keep their own background. */
+.rf--3:not(.mx) .lx-bg {
+  background:
+    linear-gradient(90deg, rgba(92, 0, 0, 0.62) 0%, rgba(110, 0, 0, 0.26) 14%, rgba(110, 0, 0, 0) 30%, rgba(110, 0, 0, 0) 70%, rgba(110, 0, 0, 0.26) 86%, rgba(92, 0, 0, 0.62) 100%),
+    radial-gradient(80% 100% at 50% 30%, #ee1406 0%, #dd0d04 34%, #cb0a05 64%, #b80804 100%);
+}
+.rf--3:not(.mx) .lx-vignette {
+  opacity: 0.45;
+}
+.rf--3:not(.mx) .lx-fade {
+  height: 36%;
+  background: linear-gradient(180deg, transparent 0%, rgba(70, 0, 0, 0.35) 45%, rgba(40, 0, 0, 0.72) 100%);
+}
+.rf--3:not(.mx) .lx-num {
+  color: rgba(90, 0, 0, 0.18);
+}
+@media (max-width: 700px) {
+  .rf--3:not(.mx) .lx-bg {
+    background:
+      linear-gradient(90deg, rgba(92, 0, 0, 0.5) 0%, rgba(110, 0, 0, 0) 28%, rgba(110, 0, 0, 0) 72%, rgba(92, 0, 0, 0.5) 100%),
+      radial-gradient(100% 80% at 50% 30%, #ee1406 0%, #dd0d04 34%, #cb0a05 64%, #b80804 100%);
+  }
+  .rf--3:not(.mx) .lx-fade {
+    height: 48%;
+  }
+}
+
+/* main demo: the driver info panel, narrower (was clamp(290px, 23vw, 330px)) */
+.rf--3:not(.mx) .rf-sheet {
+  width: clamp(256px, 19vw, 274px);
+}
+.rf--3:not(.mx) .rf-sheet dl > div {
+  gap: 12px;
+}
+
+/* main demo: easier to read — label on top, bigger value under it (taller, same width) */
+.rf--3:not(.mx) .rf-sheet-h {
+  padding: 13px 16px 11px;
+  font-size: 12px;
+}
+.rf--3:not(.mx) .rf-sheet dl {
+  padding: 2px 16px 6px;
+}
+.rf--3:not(.mx) .rf-sheet dl > div {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  min-height: 0;
+  padding: 11px 0 12px;
+}
+.rf--3:not(.mx) .rf-sheet dt {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.rf--3:not(.mx) .rf-sheet dd {
+  font-size: 17px;
+  line-height: 1.15;
+  text-align: left;
+  color: #fff;
+}
+.rf--3:not(.mx) .rf-sheet dd.st-mono {
+  font-size: 16px;
+}
+.rf--3:not(.mx) .rf-sheet .lx-tools {
+  gap: 16px;
+}
+.rf--3:not(.mx) .rf-sheet .lx-tools img {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+}

@@ -1,0 +1,164 @@
+/* Trial START pads for g7, picked with ?home=g7&start=1…6. Each keeps one quiet loop going so the pad
+   keeps catching the eye, and has its own hover. Built on the live pad (home-start.css): on hover the
+   pad stays white and a carbon layer (::before) comes in by its own move, under the logo, word and A key.
+   1 lights out · 2 press A · 3 lap trace · 4 engine rev · 5 chevrons · 6 target lock */
+
+@property --lock { syntax: '<length>'; inherits: true; initial-value: 9px; }
+
+.lv-start[class*='lv-start--s'] {
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-base: #e6e1d9;
+  --fx-red: #e10600;
+}
+.lv-start[class*='lv-start--s'] .hp { isolation: isolate; }
+.lv-start[class*='lv-start--s'] .hp:hover,
+.lv-start[class*='lv-start--s'] .hp:focus-visible { background: #fff; }
+.lv-start[class*='lv-start--s'] .hp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #111114;
+}
+.lv-start[class*='lv-start--s'] .hp-a { position: relative; }
+
+/* 1 — lights out: the five bars light one by one, hold, then go out together and the word launches */
+.lv-start--s1 .hp::before { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); transition: clip-path 0.6s var(--fx-ease); }
+.lv-start--s1 .hp:hover::before,
+.lv-start--s1 .hp:focus-visible::before { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); }
+.lv-start--s1 .hp-bars i:nth-child(1) { animation: fx-l1 3.6s steps(1) infinite; }
+.lv-start--s1 .hp-bars i:nth-child(2) { animation: fx-l2 3.6s steps(1) infinite; }
+.lv-start--s1 .hp-bars i:nth-child(3) { animation: fx-l3 3.6s steps(1) infinite; }
+.lv-start--s1 .hp-bars i:nth-child(4) { animation: fx-l4 3.6s steps(1) infinite; }
+.lv-start--s1 .hp-bars i:nth-child(5) { animation: fx-l5 3.6s steps(1) infinite; }
+@keyframes fx-l1 { 0% { background: var(--fx-base); } 10%, 61% { background: var(--fx-red); } 62%, 100% { background: var(--fx-base); } }
+@keyframes fx-l2 { 0% { background: var(--fx-base); } 17%, 61% { background: var(--fx-red); } 62%, 100% { background: var(--fx-base); } }
+@keyframes fx-l3 { 0% { background: var(--fx-base); } 24%, 61% { background: var(--fx-red); } 62%, 100% { background: var(--fx-base); } }
+@keyframes fx-l4 { 0% { background: var(--fx-base); } 31%, 61% { background: var(--fx-red); } 62%, 100% { background: var(--fx-base); } }
+@keyframes fx-l5 { 0% { background: var(--fx-base); } 38%, 61% { background: var(--fx-red); } 62%, 100% { background: var(--fx-base); } }
+.lv-start--s1 .hp-word { animation: fx-launch 3.6s var(--fx-ease) infinite; }
+@keyframes fx-launch { 0%, 61% { translate: 0 0; } 65% { translate: calc(3 * var(--u)) 0; } 84%, 100% { translate: 0 0; } }
+.lv-start--s1 .hp:hover .hp-word,
+.lv-start--s1 .hp:focus-visible .hp-word { animation: none; }
+
+/* 2 — press A: the A key gives a small press and sends out two soft rings, like a game prompt;
+   on hover the carbon grows out of the A key */
+.lv-start--s2 .hp-a { animation: fx-press 2.2s var(--fx-ease) infinite; }
+.lv-start--s2 .hp-a::before,
+.lv-start--s2 .hp-a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #111114;
+  opacity: 0;
+  animation: fx-ring 2.2s var(--fx-ease) infinite;
+}
+.lv-start--s2 .hp-a::after { animation-delay: 0.32s; }
+@keyframes fx-press { 0%, 100% { scale: 1; } 6% { scale: 0.88; } 16% { scale: 1; } }
+@keyframes fx-ring { 0% { scale: 1; opacity: 0.5; } 60%, 100% { scale: 2.1; opacity: 0; } }
+.lv-start--s2 .hp::before { clip-path: circle(0 at calc(100% - 28px) 31px); transition: clip-path 0.65s var(--fx-ease); }
+.lv-start--s2 .hp:hover::before,
+.lv-start--s2 .hp:focus-visible::before { clip-path: circle(160% at calc(100% - 28px) 31px); }
+.lv-start--s2 .hp:hover .hp-a,
+.lv-start--s2 .hp:focus-visible .hp-a,
+.lv-start--s2 .hp:hover .hp-a::before,
+.lv-start--s2 .hp:focus-visible .hp-a::before,
+.lv-start--s2 .hp:hover .hp-a::after,
+.lv-start--s2 .hp:focus-visible .hp-a::after { animation: none; }
+
+/* 3 — lap trace: a red line with a faint tail laps the pad's edge; on hover it closes into a full outline */
+.hp-lap { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; z-index: 2; }
+.hp-lap rect { fill: none; stroke: var(--fx-red); stroke-width: 2; vector-effect: non-scaling-stroke; animation: fx-lap 3s linear infinite; }
+.hp-lap .tail { stroke-dasharray: 26 74; opacity: 0.22; }
+.hp-lap .head { stroke-dasharray: 9 91; transition: stroke-dasharray 0.6s var(--fx-ease); }
+@keyframes fx-lap { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.lv-start--s3 .hp::before { opacity: 0; transition: opacity 0.45s var(--fx-ease); }
+.lv-start--s3 .hp:hover::before,
+.lv-start--s3 .hp:focus-visible::before { opacity: 1; }
+.lv-start--s3 .lv-pad:has(.hp:hover) .hp-lap rect,
+.lv-start--s3 .lv-pad:has(.hp:focus-visible) .hp-lap rect { animation-play-state: paused; }
+.lv-start--s3 .lv-pad:has(.hp:hover) .head,
+.lv-start--s3 .lv-pad:has(.hp:focus-visible) .head { stroke-dasharray: 100 0; }
+.lv-start--s3 .lv-pad:has(.hp:hover) .tail,
+.lv-start--s3 .lv-pad:has(.hp:focus-visible) .tail { opacity: 0; transition: opacity 0.3s; }
+
+/* 4 — engine rev: the bars blip like a rev counter at idle; on hover they sweep to the redline */
+.lv-start--s4 .hp-bars {
+  height: calc(3 * var(--u));
+  background: linear-gradient(var(--fx-red), var(--fx-red)) 0 0 / 16% 100% no-repeat, var(--fx-base);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 3px), transparent calc(20% - 3px) 20%);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 3px), transparent calc(20% - 3px) 20%);
+  animation: fx-rev 2.6s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+.lv-start--s4 .hp-bars i { display: none; }
+@keyframes fx-rev {
+  0%, 100% { background-size: 14% 100%, auto; }
+  12% { background-size: 56% 100%, auto; }
+  24% { background-size: 28% 100%, auto; }
+  38% { background-size: 76% 100%, auto; }
+  54% { background-size: 20% 100%, auto; }
+  68% { background-size: 14% 100%, auto; }
+}
+.lv-start--s4 .hp::before { opacity: 0; transition: opacity 0.45s var(--fx-ease); }
+.lv-start--s4 .hp:hover::before,
+.lv-start--s4 .hp:focus-visible::before { opacity: 1; }
+.lv-start--s4 .hp:hover .hp-bars,
+.lv-start--s4 .hp:focus-visible .hp-bars {
+  animation: none;
+  background-size: 100% 100%, auto;
+  background-color: rgba(255, 255, 255, 0.16);
+  transition: background-size 0.8s var(--fx-ease);
+}
+
+/* 5 — chevrons: the five bars become arrows that light in a chase, pointing the way */
+.lv-start--s5 .hp-bars { gap: calc(3 * var(--u)); }
+.lv-start--s5 .hp-bars i {
+  height: calc(6 * var(--u));
+  border-radius: 0;
+  clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%, 18% 50%);
+  animation: fx-chase 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.14s);
+}
+@keyframes fx-chase { 0%, 100% { background: var(--fx-base); } 20%, 34% { background: var(--fx-red); } 56% { background: var(--fx-base); } }
+.lv-start--s5 .hp::before { clip-path: inset(0 100% 0 0); transition: clip-path 0.55s var(--fx-ease); }
+.lv-start--s5 .hp:hover::before,
+.lv-start--s5 .hp:focus-visible::before { clip-path: inset(0 0 0 0); }
+.lv-start--s5 .hp:hover .hp-bars i,
+.lv-start--s5 .hp:focus-visible .hp-bars i { animation: fx-chase-d 0.65s ease-in-out infinite; animation-delay: calc(var(--i) * 0.07s); }
+@keyframes fx-chase-d { 0%, 100% { background: rgba(255, 255, 255, 0.16); } 20%, 34% { background: var(--fx-red); } 56% { background: rgba(255, 255, 255, 0.16); } }
+
+/* 6 — target lock: four corner brackets breathe around the pad, like a game's selection;
+   on hover they snap in and turn red, and the carbon fills from below */
+.hp-lock { position: absolute; inset: calc(-1 * var(--lock)); pointer-events: none; animation: fx-lock 1.9s ease-in-out infinite alternate; }
+.hp-lock i { position: absolute; width: 12px; height: 12px; border: 0 solid #111114; transition: border-color 0.3s var(--fx-ease); }
+.hp-lock i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; }
+.hp-lock i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0; }
+.hp-lock i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
+.hp-lock i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+@keyframes fx-lock { from { --lock: 11px; } to { --lock: 6px; } }
+.lv-start--s6 .lv-pad:has(.hp:hover) .hp-lock,
+.lv-start--s6 .lv-pad:has(.hp:focus-visible) .hp-lock { animation: none; --lock: 3px; transition: --lock 0.35s var(--fx-ease); }
+.lv-start--s6 .lv-pad:has(.hp:hover) .hp-lock i,
+.lv-start--s6 .lv-pad:has(.hp:focus-visible) .hp-lock i { border-color: var(--fx-red); }
+.lv-start--s6 .hp::before { clip-path: inset(100% 0 0 0); transition: clip-path 0.55s var(--fx-ease); }
+.lv-start--s6 .hp:hover::before,
+.lv-start--s6 .hp:focus-visible::before { clip-path: inset(0 0 0 0); }
+
+/* the real start (lights running): no idle loops, the pad goes carbon */
+.lv-start[class*='lv-start--s'].is-starting .hp *,
+.lv-start[class*='lv-start--s'].is-starting .hp::before,
+.lv-start[class*='lv-start--s'].is-starting .hp-lap rect,
+.lv-start[class*='lv-start--s'].is-starting .hp-lock { animation: none; }
+.lv-start[class*='lv-start--s'].is-starting .hp::before { clip-path: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-start[class*='lv-start--s'] .hp *,
+  .lv-start[class*='lv-start--s'] .hp-a::before,
+  .lv-start[class*='lv-start--s'] .hp-a::after,
+  .hp-lap rect,
+  .hp-lock { animation: none !important; }
+  .lv-start[class*='lv-start--s'] .hp::before { transition: none; }
+  .hp-lap .tail { opacity: 0; }
+}

@@ -704,6 +704,27 @@ button {
   margin-top: calc(-73 * var(--u));
 }
 
+/* name in Saira Black at 60% width (same face as the ?home=new demo) */
+.hero-name {
+  font-family: 'Saira', sans-serif;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 60;
+  font-stretch: 60%;
+  text-transform: uppercase;
+  font-size: calc(132 * var(--u));
+  top: calc(468 * var(--u));
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+}
+/* sporty: a forward lean like race-car lettering */
+.hero-name span { transform: skewX(-9deg); transform-origin: left bottom; }
+@media (max-width: 760px) {
+  .hero-name { font-size: 16.5vw; top: auto; line-height: 0.9; }
+}
+.hero-name span + span {
+  margin-top: 0;
+}
+
 .hero-card {
   right: calc(75 * var(--u));
   top: calc(654 * var(--u));
@@ -3211,4 +3232,28 @@ html.lenis body {
   .hero-card .hero-start::after {
     animation: none !important;
   }
+}
+
+/* trial intros (?intro=a / ?intro=b): everything is drawn on one canvas */
+.intro-cut canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.intro-cut.is-out {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* small phones: a slightly smaller logo and tighter links, so the logo never touches "Case Studies" */
+@media (max-width: 380px) {
+  .navbar--home .navbar-logo img { width: 76px; height: 21px; }
+  .navbar--home .navbar-logo { top: 18px; }
+  .navbar-links { gap: 12px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .navbar--home .navbar-logo { left: 14px; top: 20px; }
+  .navbar--home .navbar-logo img { width: 58px; height: 16px; }
+  .navbar-links { right: 12px; gap: 9px; font-size: 10.5px; }
 }

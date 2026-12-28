@@ -50,7 +50,7 @@ export default function Contact() {
       label: 'LinkedIn',
       value: 'in/pratik-j-mahajan',
       href: links.linkedin,
-      quip: 'A million impressions found me there. You’re welcome to be one more.',
+      quip: 'Two million impressions found me there. You’re welcome to be one more.',
       external: true,
     },
     links.instagram && {

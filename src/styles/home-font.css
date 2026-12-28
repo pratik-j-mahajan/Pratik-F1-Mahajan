@@ -1,0 +1,43 @@
+/* ?home=font only (html.hf): the live home in ONE upright font.
+   Titillium Web for the nav, the F1 strip, labels, role, pitch, timing and numbers; nothing slanted.
+   START keeps its own font (Saira italic) untouched, and the name gets Big Shoulders Display. */
+
+html.hf nav *:not(.hp-word):not(.hero-number),
+html.hf header *:not(.hp-word):not(.hero-number),
+html.hf .home *:not(.hp-word):not(.hero-number) {
+  font-family: 'Titillium Web', system-ui, sans-serif;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+/* nothing tilted */
+html.hf .live-tag { transform: none; }
+html.hf .home .hero-name span { transform: none; }
+
+/* role and pitch: same face, hierarchy by weight */
+html.hf .home .hero-title { font-weight: 600; letter-spacing: -0.01em; }
+html.hf .home .hero-pitch { font-weight: 400; }
+html.hf .home .hero-pitch b,
+html.hf .home .hero-pitch strong { font-weight: 700; }
+html.hf .home .hero-rec { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* the name: Saira, upright, at the live size and in the live place (only the slant is gone) */
+html.hf .home .hero-name,
+html.hf .home .hero-name span {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 100; /* option 1: full width */
+}
+
+/* START keeps its original slant (its italic is drawn by the browser, so it needs synthesis on) */
+html.hf .home .hp,
+html.hf .home .hp-word { font-synthesis: weight style; }
+
+
+/* the name: a touch smaller than live (128u) and 75px lower (~69u at 1440x900) */
+@media (min-width: 761px) {
+  html.hf .home .hero-name { font-size: calc(120 * var(--u)); top: calc(524 * var(--u)); }
+}
+@media (max-width: 760px) {
+  html.hf .home .hero-name { font-size: 17vw; }
+}

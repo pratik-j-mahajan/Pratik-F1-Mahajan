@@ -1,0 +1,448 @@
+/* Trial home (?home=name) — "Signature campaign" (Design Skill 2). Loaded only by HomeName.jsx.
+   Kept: red stage + driver photo, centred. PM mark with a cut: the cut runs through the name and
+   slices the giant red-on-red PM behind the driver. "What I do" settings panel, slanted CTA. */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,600..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+
+.home--name {
+  --ka-cream: #f6e7da;
+  --ka-gut: calc(40 * var(--u));
+}
+
+/* only the red stage and the driver remain from the main home */
+.home--name .hero-hud,
+.home--name .hero-trace,
+.home--name .hero-trace-label,
+.home--name .hero-number {
+  display: none;
+}
+
+/* ---------- behind the driver ---------- */
+.ka-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* a soft key light behind the head */
+.ka-light {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 70%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 120, 100, 0.42), rgba(255, 60, 50, 0.12) 55%, transparent 75%);
+}
+
+.ka-first-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(150 * var(--u));
+  display: flex;
+  justify-content: center;
+}
+
+.ka-first {
+  display: inline-block;
+  color: var(--ka-cream);
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  line-height: 0.74;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* the cut: a thin line through the name, like the line through the PM mark */
+.ka-first {
+  position: relative;
+}
+
+.ka-first::after {
+  content: '';
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  top: calc(50% - 0.0175em);
+  height: max(4px, 0.035em);
+  background: #c80e0c;
+}
+
+/* the giant PM behind the driver, red on red, sliced open where the name runs */
+.ka-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ka-mark svg {
+  width: 86%;
+  margin-top: 6%;
+}
+
+.ka-mark--top {
+  -webkit-mask: linear-gradient(#000 var(--cut-top, 0), transparent var(--cut-top, 0));
+  mask: linear-gradient(#000 var(--cut-top, 0), transparent var(--cut-top, 0));
+}
+
+.ka-mark--bottom {
+  -webkit-mask: linear-gradient(transparent var(--cut-bottom, 0), #000 var(--cut-bottom, 0));
+  mask: linear-gradient(transparent var(--cut-bottom, 0), #000 var(--cut-bottom, 0));
+  transform: translateX(calc(84 * var(--u)));
+}
+
+/* ---------- in front of the driver ---------- */
+/* edges fall into shadow: the eye goes to the centre */
+.ka-vignette {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent 72%, rgba(10, 0, 2, 0.45));
+}
+
+.ka-top {
+  position: absolute;
+  z-index: 6;
+  top: calc(30 * var(--u));
+  margin: 0;
+  color: #fff;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: calc(12 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.ka-top--l {
+  left: var(--ka-gut);
+}
+
+.ka-top--r {
+  right: var(--ka-gut);
+}
+
+/* PM lockup, top left */
+.ka-lockup {
+  position: absolute;
+  z-index: 6;
+  left: var(--ka-gut);
+  top: calc(24 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.ka-lockup-mark {
+  display: block;
+  width: 50px;
+}
+
+.ka-lockup p {
+  margin: 0;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.ka-lockup b,
+.ka-lockup span {
+  display: block;
+  font-weight: 500;
+}
+
+.ka-lockup span {
+  opacity: 0.85;
+}
+
+/* "What I do" settings panel */
+.ka-panel {
+  --p-fg: #09090b;
+  --p-muted: #71717a;
+  --p-line: #e4e4e7;
+  --p-soft: #f4f4f5;
+  position: absolute;
+  z-index: 6;
+  left: var(--ka-gut);
+  bottom: calc(40 * var(--u));
+  width: 380px;
+  padding: 6px;
+  background: #fff;
+  color: var(--p-fg);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.06), 0 24px 48px -16px rgba(40, 0, 0, 0.5);
+  font-family: 'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ka-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 10px;
+}
+
+.ka-panel-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ka-panel-head span {
+  font-size: 12px;
+  color: var(--p-muted);
+}
+
+.ka-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ka-row + .ka-row {
+  border-top: 1px solid var(--p-line);
+  border-radius: 0;
+}
+
+.ka-row:hover {
+  background: var(--p-soft);
+}
+
+.ka-row:focus-visible {
+  outline: 2px solid var(--p-fg);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.ka-row-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--p-soft);
+}
+
+.ka-row-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ka-row-text {
+  flex: 1;
+}
+
+.ka-row-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ka-row-note {
+  display: block;
+  font-size: 12.5px;
+  color: var(--p-muted);
+}
+
+.ka-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--p-fg);
+  transition: background-color 0.2s ease;
+}
+
+.ka-switch::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(16px);
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ka-row[aria-checked='false'] .ka-switch {
+  background: #d4d4d8;
+}
+
+.ka-row[aria-checked='false'] .ka-switch::after {
+  transform: translateX(0);
+}
+
+.ka-meter {
+  padding: 12px 12px 14px;
+  border-top: 1px solid var(--p-line);
+}
+
+.ka-meter-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ka-meter-label output {
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ka-meter-track {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--p-line);
+}
+
+.ka-meter-track span {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--p-fg);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* slanted CTA, same 10° as the mark */
+.ka-cta-wrap {
+  position: absolute;
+  z-index: 6;
+  right: calc(48 * var(--u));
+  bottom: calc(40 * var(--u));
+}
+
+.ka-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 30px;
+  background: var(--ka-cream);
+  color: #9c070b;
+  transform: skewX(-10deg);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ka-cta > span {
+  display: flex;
+  gap: 12px;
+  transform: skewX(10deg);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ka-cta:hover {
+  background: #160304;
+  color: #fff;
+}
+
+.ka-cta:active {
+  transform: skewX(-10deg) scale(0.97);
+}
+
+.ka-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ka-switch,
+  .ka-switch::after,
+  .ka-meter-track span,
+  .ka-cta {
+    transition: none;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .home--name {
+    --ka-gut: 14px;
+  }
+  .ka-first-wrap {
+    top: 300px;
+  }
+  .ka-mark svg {
+    width: 175%;
+    margin-top: -6%;
+  }
+  .ka-mark--bottom {
+    transform: translateX(26px);
+  }
+  .ka-top {
+    top: 12px;
+    font-size: 9px;
+  }
+  .ka-lockup {
+    top: 8px;
+    gap: 10px;
+  }
+  .ka-lockup-mark {
+    width: 34px;
+  }
+  .ka-lockup p {
+    font-size: 9px;
+  }
+  .ka-panel {
+    right: var(--ka-gut);
+    top: 54px;
+    bottom: auto;
+    width: auto;
+    padding: 4px;
+  }
+  .ka-panel-head {
+    padding: 8px 10px 6px;
+  }
+  .ka-row {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  .ka-row-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .ka-row-note {
+    display: none;
+  }
+  .ka-meter {
+    padding: 8px 10px 10px;
+  }
+  .ka-meter-label {
+    margin-bottom: 8px;
+  }
+  .ka-cta-wrap {
+    left: var(--ka-gut);
+    right: var(--ka-gut);
+    bottom: 16px;
+  }
+}

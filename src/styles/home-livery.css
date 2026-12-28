@@ -1,0 +1,777 @@
+/*
+  Livery-poster trial homes (?home=l1, ?home=l2).
+  Desktop/tablet: a 1440 × 808 artboard scaled to fit under the site header (--k).
+  Phone: the same pieces re-flow in vw.
+*/
+.hero.lv {
+  --navy: #1c2a5b;
+  --red: #d8142f;
+  --ink: #15161b;
+  --ink-2: #5c5e66;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--ink);
+  font-family: 'Titillium Web', sans-serif;
+  /* a white sweep: bright behind the car, a soft grey floor below it */
+  background:
+    radial-gradient(ellipse 60% 34% at 50% 80%, #fff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #fbfbfb 0%, #f6f6f6 62%, #ececed 100%);
+}
+.lv * { box-sizing: border-box; margin: 0; }
+.lv-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 808px;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+}
+.lv-art > * { position: absolute; }
+
+/* glossy studio: a polished wall that brightens toward a lit horizon, then a lacquered floor
+   that mirrors the car (the reflection itself is drawn in 3D) and fades back to soft grey */
+.lv--l1 { --floor: 662px; }
+.lv--l2 { --floor: 622px; }
+.lv-gloss {
+  left: -50%;
+  width: 200%;
+  top: -200px;
+  height: calc(808px + 400px);
+  pointer-events: none;
+  background:
+    /* the horizon: a thin bright seam where wall meets floor */
+    linear-gradient(180deg, transparent calc(200px + var(--floor) - 3px), rgba(255, 255, 255, 0.95) calc(200px + var(--floor)), transparent calc(200px + var(--floor) + 10px)),
+    /* a soft pool of light on the floor under the car */
+    radial-gradient(ellipse 30% 9% at 50% calc(200px + var(--floor) + 40px), rgba(255, 255, 255, 0.9), transparent 70%),
+    /* a wide sheen on the wall behind the name */
+    radial-gradient(ellipse 34% 46% at 50% calc(200px + var(--floor) - 260px), rgba(255, 255, 255, 0.85), transparent 72%),
+    /* wall, then floor */
+    linear-gradient(180deg,
+      #e9e9ec 0,
+      #f5f5f7 calc(200px + var(--floor) * 0.55),
+      #fbfbfc calc(200px + var(--floor) - 2px),
+      #d9d9dd calc(200px + var(--floor) + 1px),
+      #eaeaed calc(200px + var(--floor) + 70px),
+      #f3f3f5 100%);
+}
+
+/* small centred line where the reference had its logo lock-up */
+.lv-kick {
+  left: 0;
+  right: 0;
+  top: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  font: 700 13px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.lv-kick i { width: 1px; height: 22px; background: rgba(21, 22, 27, 0.25); }
+
+.lv-name {
+  left: 0;
+  right: 0;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+/* l1: tall condensed navy capitals, the car crossing their lower third */
+.lv--l1 .lv-name {
+  top: 96px;
+  font: 700 372px/1 'Antonio', 'Saira', sans-serif;
+  /* drawn taller than the face, like the poster's stretched capitals */
+  transform: scaleY(1.32);
+  transform-origin: 50% 0;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+/* l2: heavy red mixed-case, the car's nose and wheels over its lower half */
+.lv--l2 .lv-name {
+  top: 96px;
+  font: 800 404px/1 Saira, sans-serif;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+.lv-tag {
+  left: 0;
+  right: 0;
+  top: 742px;
+  text-align: center;
+  font: 600 15px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lv-car { left: 0; width: 1440px; }
+.lv--l1 .lv-car { top: 300px; height: 470px; }
+.lv--l2 .lv-car { top: 236px; height: 520px; }
+.lv-car { user-select: none; }
+.lv-car > img, .lv-3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lv-3d { opacity: 0; }
+.lv-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.lv-car.is-live .lv-3d { opacity: 1; }
+.lv-car.is-live > img { visibility: hidden; }
+
+.lv-credit {
+  left: 40px;
+  bottom: 26px;
+  font: 400 11px/1 'Titillium Web', sans-serif;
+  color: #9a9ba1;
+}
+
+/* START: the site's white pad, given a light edge and a soft shadow for the white studio */
+.lv-start { right: 64px; bottom: 54px; width: 262px; }
+.lv--l1 .lv-start { right: auto; left: calc(50% - 131px); bottom: 34px; }
+.lv-pad {
+  --u: 1.125px; /* the pad is drawn in the artboard's own pixels */
+  position: relative;
+  height: 72px;
+}
+.lv .hp { box-shadow: 0 0 0 1px rgba(21, 22, 27, 0.1), 0 18px 34px -20px rgba(21, 22, 27, 0.45); }
+.lv-key {
+  margin-top: 10px !important;
+  text-align: center;
+  font: 600 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.lv--l1 .lv-key { display: none; }
+.lv-key kbd { font: inherit; padding: 3px 6px; border: 1px solid rgba(21, 22, 27, 0.2); border-radius: 4px; }
+
+/* entrance: the name rises into place, then the car arrives from the right */
+.lv-name, .lv-kick, .lv-tag, .lv-start, .lv-credit { opacity: 0; translate: 0 18px; }
+.lv.is-in .lv-name, .lv.is-in .lv-kick, .lv.is-in .lv-tag, .lv.is-in .lv-start, .lv.is-in .lv-credit {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.6s var(--ease), translate 0.8s var(--ease);
+}
+.lv.is-in .lv-name { transition-delay: 0.05s; }
+.lv.is-in .lv-tag, .lv.is-in .lv-start { transition-delay: 0.45s; }
+.lv.is-in .lv-credit { transition-delay: 0.6s; }
+.lv-car { opacity: 0; translate: 7% 0; }
+.lv-car.is-ready { opacity: 1; translate: 0 0; transition: opacity 0.6s var(--ease) 0.05s, translate 0.9s var(--ease) 0.05s; }
+
+@media (max-width: 760px) {
+  .lv-art { left: 0; top: 0; width: 100%; height: 100%; transform: none; }
+  .lv--l1 { --floor: calc(33% + 100vw * 470 / 1440 * 0.77); }
+  .lv--l2 { --floor: calc(32% + 100vw * 520 / 1440 * 0.74); }
+  .lv-gloss { top: 0; height: 100%; left: 0; width: 100%; background:
+    linear-gradient(180deg, transparent calc(var(--floor) - 2px), rgba(255,255,255,.95) var(--floor), transparent calc(var(--floor) + 6px)),
+    radial-gradient(ellipse 60% 5% at 50% calc(var(--floor) + 20px), rgba(255,255,255,.9), transparent 70%),
+    linear-gradient(180deg, #ececef 0, #f8f8f9 calc(var(--floor) - 2px), #dcdce0 calc(var(--floor) + 1px), #eeeef0 calc(var(--floor) + 60px), #f4f4f6 100%); }
+  .lv-kick { top: 21%; gap: 10px; font-size: 10px; letter-spacing: 0.24em; }
+  .lv-kick i { height: 16px; }
+  .lv--l1 .lv-name { top: 27%; font-size: 26vw; }
+  .lv--l2 .lv-name { top: 26%; font-size: 31vw; }
+  .lv-car { width: 100%; }
+  /* same shape as the desktop canvas, so the whole car fits the width */
+  .lv--l1 .lv-car { top: 33%; height: calc(100vw * 470 / 1440); }
+  .lv--l2 .lv-car { top: 32%; height: calc(100vw * 520 / 1440); }
+  .lv-tag { top: calc(32% + 100vw * 520 / 1440 + 12px); font-size: 11px; letter-spacing: 0.4em; }
+  .lv-credit { left: 16px; right: 16px; bottom: 10px; font-size: 9px; text-align: center; }
+  .lv-start, .lv--l1 .lv-start { left: 16px; right: 16px; bottom: 34px; width: auto; }
+  .lv-pad { --u: calc(100vw / 330); height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-name, .lv-kick, .lv-tag, .lv-start, .lv-credit, .lv-car { translate: none; }
+  .lv.is-in .lv-name, .lv.is-in .lv-kick, .lv.is-in .lv-tag, .lv.is-in .lv-start, .lv.is-in .lv-credit,
+  .lv-car.is-ready { transition: opacity 0.3s ease; translate: none; }
+}
+
+/* ---------- ?home=l1a / l1b / l1c: l1 with the driver in front ---------- */
+/* the artboard sits on the bottom edge, so the driver photo is always cropped by the frame, never floating */
+.lv--drv .lv-art { top: auto; bottom: 0; transform: translateX(-50%) scale(var(--k, 1)); transform-origin: 50% 100%; }
+.lv--drv { --floor: 639px; }
+.lv--l1b { --floor: 662px; }
+.lv--drv .lv-name {
+  font: 700 236px/1 'Antonio', 'Saira', sans-serif;
+  text-transform: uppercase;
+  color: var(--navy);
+  top: 100px;
+  transform: scaleY(1.32);
+  transform-origin: 0 0;
+  text-align: left;
+  left: 64px;
+  right: auto;
+}
+.lv--drv .lv-car { top: 300px; height: 470px; }
+.lv-drv { top: 120px; height: 790px; width: auto; filter: drop-shadow(0 24px 40px rgba(14, 20, 40, 0.22)); }
+.lv--l1a .lv-kick, .lv--l1c .lv-kick { justify-content: flex-start; left: 64px; right: auto; }
+
+/* l1a: driver select. Driver right, a selected-driver card and START bottom left */
+.lv--l1a .lv-drv { right: 24px; }
+.lv-card { left: 64px; bottom: 44px; }
+.lv-sel { display: flex; align-items: center; gap: 10px; font: 700 12px/1 'Titillium Web', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); }
+.lv-dot { width: 8px; height: 8px; border-radius: 50%; background: #1fbf5a; box-shadow: 0 0 0 4px rgba(31, 191, 90, 0.16); }
+.lv-who { margin-top: 12px !important; font: 700 34px/1 'Titillium Web', sans-serif; letter-spacing: -0.01em; color: var(--ink); }
+.lv-role { margin-top: 8px !important; font: 600 15px/1.2 'Titillium Web', sans-serif; color: var(--ink-2); }
+.lv--l1a .lv-start { left: 470px; right: auto; bottom: 40px; }
+
+/* l1b: launch poster. Name across, driver centred in front, number left, START right */
+.lv--l1b .lv-name { font-size: 372px; top: 96px; left: 0; right: 0; text-align: center; transform-origin: 50% 0; }
+.lv--l1b .lv-drv { top: 196px; height: 760px; left: calc(50% - 243px); }
+.lv-no { left: 64px; bottom: 44px; display: grid; gap: 8px; }
+.lv-no b { font: 700 58px/0.9 'Antonio', sans-serif; color: var(--navy); text-transform: uppercase; }
+.lv-no span { font: 700 12px/1 'Titillium Web', sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2); }
+.lv--l1b .lv-start { right: 64px; bottom: 40px; left: auto; }
+
+/* l1c: race day in the site's red. Driver left, name right, a broadcast name strap over the driver */
+.hero.lv--l1c { --navy: #7d0503; color: #fff; background: #b80703; }
+.lv--l1c .lv-kick { left: auto; right: 64px; color: rgba(255, 255, 255, 0.78); }
+.lv--l1c .lv-kick i { background: rgba(255, 255, 255, 0.35); }
+.lv--l1c .lv-name { left: auto; right: 64px; text-align: right; transform-origin: 100% 0; }
+.lv--l1c .lv-drv { left: 24px; filter: drop-shadow(0 24px 40px rgba(40, 0, 0, 0.4)); }
+.lv--l1c .lv-gloss {
+  background:
+    linear-gradient(180deg, transparent calc(200px + var(--floor) - 3px), rgba(255, 170, 150, 0.85) calc(200px + var(--floor)), transparent calc(200px + var(--floor) + 10px)),
+    radial-gradient(ellipse 30% 9% at 50% calc(200px + var(--floor) + 40px), rgba(255, 120, 100, 0.45), transparent 70%),
+    radial-gradient(ellipse 34% 46% at 50% calc(200px + var(--floor) - 260px), rgba(255, 90, 70, 0.4), transparent 72%),
+    linear-gradient(180deg, #a10500 0, #c20803 calc(200px + var(--floor) * 0.55), #d6110a calc(200px + var(--floor) - 2px), #8f0502 calc(200px + var(--floor) + 1px), #a50703 calc(200px + var(--floor) + 70px), #b00803 100%);
+}
+.lv-lt { left: 64px; bottom: 48px; filter: drop-shadow(0 14px 24px rgba(30, 0, 0, 0.35)); }
+.lv-lt-top { display: flex; height: 50px; }
+.lv-lt-top b { display: grid; place-items: center; padding: 0 16px; background: #15161b; color: #fff; font: 700 26px/1 'Titillium Web', sans-serif; }
+.lv-lt-top span { display: grid; place-items: center; padding: 0 22px; background: #fff; color: #15161b; font: 700 24px/1 'Titillium Web', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.lv-lt-sub { display: inline-block; padding: 9px 16px; background: #15161b; color: rgba(255, 255, 255, 0.85); font: 700 11px/1 'Titillium Web', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; }
+.lv--l1c .lv-start { right: 64px; bottom: 40px; }
+.lv--l1c .lv-key { color: rgba(255, 255, 255, 0.8); }
+.lv--l1c .lv-key kbd { border-color: rgba(255, 255, 255, 0.35); }
+.lv--l1c .lv-credit { color: rgba(255, 255, 255, 0.55); left: auto; right: 64px; bottom: 14px; }
+.lv--l1a .lv-credit, .lv--l1b .lv-credit { left: 64px; bottom: 14px; color: #8d8e95; }
+
+/* entrance: the driver rises into frame after the car */
+.lv-drv, .lv-card, .lv-no, .lv-lt { opacity: 0; translate: 0 26px; }
+.lv.is-in .lv-drv, .lv.is-in .lv-card, .lv.is-in .lv-no, .lv.is-in .lv-lt { opacity: 1; translate: 0 0; transition: opacity 0.6s var(--ease) 0.2s, translate 0.8s var(--ease) 0.2s; }
+.lv.is-in .lv-card, .lv.is-in .lv-no, .lv.is-in .lv-lt { transition-delay: 0.4s; }
+
+@media (max-width: 760px) {
+  .lv--drv .lv-art { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; transform: none; }
+  .lv.lv--drv { --floor: calc(15% + 130vw * 470 / 1440 * 0.73); }
+  .lv--drv .lv-kick, .lv--l1c .lv-kick { left: 0; right: 0; top: 3%; justify-content: center; gap: 10px; font-size: 10px; letter-spacing: 0.24em; }
+  .lv--drv .lv-kick i { height: 16px; }
+  .lv--drv .lv-name, .lv--l1b .lv-name, .lv--l1c .lv-name { left: 0; right: 0; top: 6%; text-align: center; font-size: 26vw; transform-origin: 50% 0; }
+  .lv--drv .lv-car { top: 15%; left: -15vw; width: 130vw; height: calc(130vw * 470 / 1440); }
+  .lv--l1a .lv-car { left: -7vw; }
+  .lv--l1c .lv-car { left: -23vw; }
+  .lv--l1b .lv-car { left: 0; width: 100%; top: 18%; height: calc(100vw * 470 / 1440); }
+  .lv.lv--l1b { --floor: calc(18% + 100vw * 470 / 1440 * 0.77); }
+  .lv--l1c .lv-gloss { background:
+    linear-gradient(180deg, transparent calc(var(--floor) - 2px), rgba(255,170,150,.85) var(--floor), transparent calc(var(--floor) + 6px)),
+    linear-gradient(180deg, #a10500 0, #d6110a calc(var(--floor) - 2px), #8f0502 calc(var(--floor) + 1px), #a50703 calc(var(--floor) + 60px), #b00803 100%); }
+  .lv--drv .lv-key { display: none; }
+  .lv-drv, .lv--l1a .lv-drv, .lv--l1c .lv-drv { top: 27%; left: -12vw; right: auto; width: 124vw; height: auto; }
+  .lv--l1b .lv-drv { left: 2vw; width: 96vw; }
+  .lv-card, .lv-no { display: none; }
+  .lv-lt { left: 16px; bottom: 132px; }
+  .lv-lt-top { height: 40px; }
+  .lv-lt-top b { font-size: 20px; padding: 0 12px; }
+  .lv-lt-top span { font-size: 18px; padding: 0 14px; }
+  .lv-lt-sub { font-size: 9px; padding: 7px 12px; }
+  .lv--drv .lv-start, .lv--l1a .lv-start, .lv--l1b .lv-start, .lv--l1c .lv-start { left: 16px; right: 16px; bottom: 34px; width: auto; }
+  .lv--drv .lv-credit, .lv--l1a .lv-credit, .lv--l1b .lv-credit, .lv--l1c .lv-credit { left: 16px; right: 16px; bottom: 10px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-drv, .lv-card, .lv-no, .lv-lt { translate: none; }
+  .lv.is-in .lv-drv, .lv.is-in .lv-card, .lv.is-in .lv-no, .lv.is-in .lv-lt { transition: opacity 0.3s ease; translate: none; }
+}
+
+/* ---------- ?home=d1 / d2 / d3: driver centred and in focus, name and car big behind ---------- */
+.lv--ctr { --floor: 662px; }
+.lv--ctr .lv-name { font-size: 372px; top: 96px; left: 0; right: 0; text-align: center; transform-origin: 50% 0; }
+.lv--ctr .lv-start { right: 64px; bottom: 40px; left: auto; }
+.lv--ctr .lv-credit { left: 64px; bottom: 14px; color: #8d8e95; }
+/* d1, d3: a focus pull, the name and car slightly soft so the eye goes to the face */
+.lv--d1 .lv-name, .lv--d3 .lv-name { filter: blur(1.6px); }
+.lv--d1 .lv-car > *, .lv--d3 .lv-car > * { filter: blur(1.4px); }
+/* d2: the name as a pale wall, the car a little bigger */
+.lv--d2 .lv-name { color: #c9cfdc; }
+
+.lv-drvbox { left: calc(50% - 344px); top: 150px; width: 688px; height: 860px; }
+.lv-drvbox img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lv-drvimg { filter: drop-shadow(0 26px 44px rgba(14, 20, 40, 0.26)); }
+.lv-slice { opacity: 0; }
+/* scan lines that flash with the tear */
+.lv-drvbox::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 255, 255, 0.4) 2px 3px);
+  /* only on the photo itself, never on the wall behind it */
+  -webkit-mask: url(/images/driver.webp) 0 0 / 100% 100% no-repeat; mask: url(/images/driver.webp) 0 0 / 100% 100% no-repeat; }
+.lv.is-glitch .lv-drvimg { animation: lv-shake 0.42s steps(1) both; }
+.lv.is-glitch .lv-slice--a { animation: lv-tear-a 0.42s steps(1) both; }
+.lv.is-glitch .lv-slice--b { animation: lv-tear-b 0.42s steps(1) both; }
+.lv.is-glitch .lv-drvbox::after { animation: lv-scan 0.42s steps(1) both; }
+@keyframes lv-shake {
+  0% { transform: none; }
+  8% { transform: translateX(-5px); filter: drop-shadow(-5px 0 0 rgba(255, 0, 72, 0.55)) drop-shadow(5px 0 0 rgba(0, 190, 255, 0.55)); }
+  18% { transform: translateX(3px) skewX(-1.5deg); }
+  30% { transform: none; filter: drop-shadow(0 26px 44px rgba(14, 20, 40, 0.26)); }
+  52% { transform: translateX(6px); filter: drop-shadow(-4px 0 0 rgba(255, 0, 72, 0.5)) drop-shadow(4px 0 0 rgba(0, 190, 255, 0.5)); }
+  62% { transform: translateX(-2px); }
+  74%, 100% { transform: none; filter: drop-shadow(0 26px 44px rgba(14, 20, 40, 0.26)); }
+}
+@keyframes lv-tear-a {
+  0% { opacity: 0; }
+  8% { opacity: 1; clip-path: inset(34% 0 56% 0); transform: translateX(18px); }
+  20% { clip-path: inset(46% 0 47% 0); transform: translateX(-12px); }
+  30% { opacity: 0; }
+  52% { opacity: 1; clip-path: inset(64% 0 24% 0); transform: translateX(-22px); }
+  66%, 100% { opacity: 0; }
+}
+@keyframes lv-tear-b {
+  0% { opacity: 0; }
+  14% { opacity: 1; clip-path: inset(14% 0 79% 0); transform: translateX(-14px); }
+  26% { opacity: 0; }
+  56% { opacity: 1; clip-path: inset(80% 0 10% 0); transform: translateX(16px); }
+  70%, 100% { opacity: 0; }
+}
+@keyframes lv-scan {
+  0% { opacity: 0; }
+  8% { opacity: 0.7; }
+  30% { opacity: 0; }
+  52% { opacity: 0.5; }
+  66%, 100% { opacity: 0; }
+}
+
+/* d3: a thin camera-feed frame around the driver; the signal bars drop when the picture tears */
+.lv-frame {
+  --c: rgba(21, 22, 27, 0.45);
+  left: calc(50% - 330px);
+  top: 128px;
+  width: 660px;
+  height: 560px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 24px 1.5px, linear-gradient(var(--c), var(--c)) 0 0 / 1.5px 24px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 24px 1.5px, linear-gradient(var(--c), var(--c)) 100% 0 / 1.5px 24px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 24px 1.5px, linear-gradient(var(--c), var(--c)) 0 100% / 1.5px 24px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 24px 1.5px, linear-gradient(var(--c), var(--c)) 100% 100% / 1.5px 24px;
+  background-repeat: no-repeat;
+}
+.lv-frame > span { position: absolute; top: 14px; display: flex; align-items: center; gap: 8px; font: 700 11px/1 'Titillium Web', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-2); }
+.lv-cam { left: 16px; }
+.lv-cam b { width: 7px; height: 7px; border-radius: 50%; background: #e10600; }
+.lv-sig { right: 16px; align-items: flex-end !important; gap: 3px !important; }
+.lv-sig i { width: 3px; background: var(--ink-2); }
+.lv-sig i:nth-child(1) { height: 4px; } .lv-sig i:nth-child(2) { height: 7px; } .lv-sig i:nth-child(3) { height: 10px; } .lv-sig i:nth-child(4) { height: 13px; }
+.lv.is-glitch .lv-sig i:nth-child(n + 2) { opacity: 0.15; }
+.lv.is-glitch .lv-cam b { opacity: 0.2; }
+
+/* entrance */
+.lv-drvbox, .lv-frame { opacity: 0; translate: 0 26px; }
+.lv.is-in .lv-drvbox, .lv.is-in .lv-frame { opacity: 1; translate: 0 0; transition: opacity 0.6s var(--ease) 0.2s, translate 0.8s var(--ease) 0.2s; }
+.lv.is-in .lv-frame { transition-delay: 0.4s; }
+
+@media (max-width: 760px) {
+  .lv--ctr .lv-name { left: 0; right: 0; top: 6%; font-size: 26vw; }
+  .lv--ctr .lv-car { left: 0; width: 100%; top: 18%; height: calc(100vw * 470 / 1440); }
+  .lv.lv--ctr { --floor: calc(18% + 100vw * 470 / 1440 * 0.77); }
+  .lv-drvbox { left: -12vw; top: 27%; width: 124vw; height: calc(124vw * 1402 / 1122); }
+  .lv-frame { left: 8vw; width: 84vw; top: 30%; height: 44%; }
+  .lv--ctr .lv-start { left: 16px; right: 16px; bottom: 34px; width: auto; }
+  .lv--ctr .lv-credit { left: 16px; right: 16px; bottom: 10px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-drvbox, .lv-frame { translate: none; }
+  .lv.is-in .lv-drvbox, .lv.is-in .lv-frame { transition: opacity 0.3s ease; translate: none; }
+}
+
+/* ---------- ?home=e1 / e2 / e3: no blur, the driver exactly as big and placed as on the live home ---------- */
+/* live home: 563 × 692 at top 74 in a 766 stage; here the same ratios in the 808 artboard */
+.lv--live .lv-drvbox { left: calc(50% - 291px); top: 78px; width: 594px; height: 730px; }
+.lv--live .lv-drvbox img { height: 101.74%; }
+.lv--live .lv-drvimg { filter: drop-shadow(1px -9px 58px rgba(14, 36, 51, 0.31)); }
+.lv--live .lv-drvbox::after { bottom: -1.74%; }
+/* the studio floor rises over his base, full width, no edges, so he stands in the room, not on top of it */
+.lv-ffloor {
+  left: -50%;
+  width: 200%;
+  top: 586px;
+  bottom: -2px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(234, 234, 237, 0) 0%, rgba(234, 234, 237, 0.5) 38%, rgba(237, 237, 240, 0.9) 72%, #efeff1 100%);
+}
+.lv--e2 .lv-name { color: #c9cfdc; }
+.lv--e3 { --floor: 622px; }
+.lv--e3 .lv-car { top: 236px; height: 520px; }
+
+@media (max-width: 760px) {
+  .lv--live .lv-drvbox { left: -5vw; width: 110vw; top: auto; bottom: 0; height: calc(110vw * 640 / 521); }
+  .lv-ffloor { left: 0; width: 100%; top: auto; height: 30%; bottom: 0; }
+  /* phone: the name and car sit lower, so his head is in front of the car, not under it */
+  .lv--live .lv-kick { top: 12%; }
+  .lv--live .lv-name { top: 18%; }
+  .lv--live .lv-car { top: 32%; }
+  .lv.lv--live { --floor: calc(32% + 100vw * 470 / 1440 * 0.77); }
+  .lv--e3 .lv-car { top: 30%; left: 0; width: 100%; height: calc(100vw * 520 / 1440); }
+  .lv.lv--e3 { --floor: calc(30% + 100vw * 520 / 1440 * 0.74); }
+}
+
+/* ---------- ?home=g1: e1, epic and a little game-like ---------- */
+.lv--epic { --px: 0; --py: 0; }
+/* depth: each layer drifts by a different amount with the pointer */
+.lv--epic .lv-name { transform: translate3d(calc(var(--px) * -6px), calc(var(--py) * -4px), 0) scaleY(1.32); top: 84px; }
+.lv--epic .lv-car { transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -5px), 0); }
+.lv--epic .lv-drvbox { transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 4px), 0); }
+/* the drifting layers get their own GPU layer, so a move never repaints the driver's big soft shadow */
+.lv--epic .lv-name, .lv--epic .lv-car, .lv--epic .lv-drvbox, .lv--duo .lv-pick { will-change: transform; }
+/* studio drama: brighter centre, darker edges, like a lens */
+.lv-vig {
+  left: -50%;
+  width: 200%;
+  top: -200px;
+  height: calc(808px + 400px);
+  pointer-events: none;
+  background: radial-gradient(ellipse 34% 52% at 50% 48%, rgba(255, 255, 255, 0) 55%, rgba(24, 28, 44, 0.16) 100%);
+}
+.lv--epic .lv-gloss {
+  background:
+    linear-gradient(180deg, transparent calc(200px + var(--floor) - 3px), rgba(255, 255, 255, 0.95) calc(200px + var(--floor)), transparent calc(200px + var(--floor) + 10px)),
+    radial-gradient(ellipse 30% 9% at 50% calc(200px + var(--floor) + 40px), rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(ellipse 22% 40% at 50% calc(200px + var(--floor) - 300px), rgba(255, 255, 255, 1), transparent 74%),
+    linear-gradient(180deg, #dcdde2 0, #eeeef1 calc(200px + var(--floor) * 0.55), #fbfbfc calc(200px + var(--floor) - 2px), #d6d6db calc(200px + var(--floor) + 1px), #e8e8eb calc(200px + var(--floor) + 70px), #f0f0f2 100%);
+}
+/* HUD: corner brackets on the frame, as on the live home */
+.lv-hud { inset: 22px; pointer-events: none; }
+.lv-hud i { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(21, 22, 27, 0.5); }
+.lv-hud i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
+.lv-hud i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
+.lv-hud i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
+.lv-hud i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
+.lv-mode, .lv-season { top: 52px; display: flex; align-items: center; gap: 12px; font: 700 12px/1 'Titillium Web', sans-serif; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-2); }
+.lv-mode { left: 64px; }
+.lv-mode b { color: var(--ink); }
+.lv-mode span { padding: 5px 8px; border: 1px solid rgba(21, 22, 27, 0.25); letter-spacing: 0.14em; }
+.lv-season { right: 64px; }
+/* the game name plate: number block and name block with cut corners */
+.lv-plate { left: 64px; bottom: 40px; filter: drop-shadow(0 16px 26px rgba(14, 20, 40, 0.28)); }
+.lv-plate-row { display: flex; height: 64px; }
+.lv-plate-no {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  background: var(--navy);
+  color: #fff;
+  font: 700 40px/1 'Antonio', sans-serif;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.lv-plate-nm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 30px 0 18px;
+  background: #fff;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.lv-plate-nm small { font: 700 11px/1 'Titillium Web', sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2); }
+.lv-plate-nm b { font: 700 32px/0.9 'Antonio', sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: var(--navy); }
+.lv-plate-sub { display: flex; align-items: center; gap: 10px; margin-top: 12px !important; font: 700 11px/1 'Titillium Web', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); }
+.lv--epic .lv-credit { left: auto; right: 64px; bottom: 12px; }
+
+/* entrance: HUD snaps in, then the plate slides in from the left like a game menu */
+.lv-hud, .lv-mode, .lv-season { opacity: 0; }
+.lv-hud { scale: 1.03; }
+.lv-plate { opacity: 0; translate: -28px 0; }
+.lv.is-in .lv-hud, .lv.is-in .lv-mode, .lv.is-in .lv-season { opacity: 1; scale: 1; transition: opacity 0.5s var(--ease) 0.1s, scale 0.7s var(--ease) 0.1s; }
+.lv.is-in .lv-plate { opacity: 1; translate: 0 0; transition: opacity 0.5s var(--ease) 0.45s, translate 0.7s var(--ease) 0.45s; }
+
+@media (max-width: 760px) {
+  .lv--epic .lv-name { top: 18%; }
+  .lv-hud { inset: 10px; }
+  .lv-hud i { width: 16px; height: 16px; }
+  .lv-mode, .lv-season { top: 12%; font-size: 9px; letter-spacing: 0.2em; gap: 8px; }
+  .lv-mode { left: 16px; }
+  .lv-season { right: 16px; }
+  .lv-mode span { padding: 3px 5px; }
+  .lv-plate { left: 16px; bottom: 132px; }
+  .lv-plate-row { height: 50px; }
+  .lv-plate-no { width: 56px; font-size: 30px; }
+  .lv-plate-nm b { font-size: 24px; }
+  .lv-plate-nm small { font-size: 9px; }
+  .lv-plate-sub { display: none; }
+  .lv--epic .lv-credit { left: 16px; right: 16px; bottom: 10px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-plate, .lv-hud { translate: none; scale: none; }
+  .lv.is-in .lv-plate, .lv.is-in .lv-hud { transition: opacity 0.3s ease; translate: none; scale: none; }
+}
+
+/* ---------- ?home=g2 / g3 / g4: g1 with more game feel ---------- */
+/* depth: the same pointer drift as g1 (the brackets ride with the driver) */
+.lv--duo .lv-pick { transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 4px), 0); }
+.lv--g2 .lv-key, .lv--g4 .lv-key { display: none; }
+
+/* g2 title screen: the pulsing prompt (worded for the device) and a button legend, bottom centre */
+.lv-attract { left: 0; right: 0; bottom: 34px; display: grid; justify-items: center; gap: 14px; pointer-events: none; }
+.lv-press { font: 700 13px/1 'Titillium Web', sans-serif; letter-spacing: 0.34em; text-transform: uppercase; color: var(--ink); }
+.lv-press kbd { font: inherit; letter-spacing: 0.12em; padding: 4px 8px; margin: 0 4px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.lv-press-m { display: none; }
+.lv.is-in .lv-press { animation: lv-pulse 2.2s ease-in-out 1.4s infinite; }
+@keyframes lv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+.lv-legend { display: flex; gap: 22px; font: 700 10.5px/1 'Titillium Web', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2); }
+.lv-legend span { display: flex; align-items: center; gap: 8px; }
+.lv-legend kbd { display: grid; place-items: center; min-width: 22px; height: 20px; padding: 0 5px; font: 700 10px/1 'Titillium Web', sans-serif; letter-spacing: 0.04em; color: #fff; background: var(--ink); border-radius: 4px; }
+.lv-ready { display: flex; align-items: center; gap: 8px; border-color: rgba(31, 191, 90, 0.45) !important; color: #138a40; }
+.lv-ready .lv-dot { width: 7px; height: 7px; }
+
+/* g3 garage: selection brackets that lock onto the driver, like a game's target lock */
+.lv-pick { left: calc(50% - 236px); top: 150px; width: 472px; height: 500px; pointer-events: none; }
+.lv-pick-tag { position: absolute; left: 0; top: -30px; display: flex; align-items: center; gap: 8px; font: 700 11px/1 'Titillium Web', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--navy); }
+.lv-pick i { position: absolute; width: 34px; height: 34px; border: 0 solid #ff1e12; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
+.lv-pick i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; }
+.lv-pick i:nth-child(2) { right: 0; top: 0; border-width: 4px 4px 0 0; }
+.lv-pick i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 4px 4px; }
+.lv-pick i:nth-child(4) { right: 0; bottom: 0; border-width: 0 4px 4px 0; }
+.lv-pick { opacity: 0; scale: 1.12; }
+.lv.is-in .lv-pick { opacity: 1; scale: 1; transition: opacity 0.25s ease 0.55s, scale 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) 0.55s; }
+/* pointing at START tightens the lock */
+.lv--g3:has(.hp:hover, .hp:focus-visible) .lv-pick { scale: 0.97; transition: scale 0.3s var(--ease); }
+
+/* g4 grid: the start-light gantry above the name */
+.lv-gantry { left: calc(50% - 150px); top: 40px; width: 300px; display: flex; gap: 10px; justify-content: center; }
+.lv-gantry span { display: grid; gap: 6px; padding: 7px 9px; background: #15161b; border-radius: 6px; box-shadow: 0 10px 18px -10px rgba(14, 20, 40, 0.5); }
+.lv-gantry i { width: 16px; height: 16px; border-radius: 50%; background: #5a2222; box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06); transition: background-color 0.12s ease, box-shadow 0.12s ease; }
+.lv-gantry span.on i,
+.lv--g4:has(.hp:hover, .hp:focus-visible) .lv-gantry:not(.is-run) i {
+  background: #ff1e12;
+  box-shadow: 0 0 0 1px rgba(255, 60, 40, 0.5), 0 0 12px 2px rgba(255, 30, 18, 0.55);
+}
+/* hovering START arms the lights one by one */
+.lv--g4:has(.hp:hover, .hp:focus-visible) .lv-gantry:not(.is-run) i { transition-delay: calc((var(--i) - 1) * 110ms); }
+.lv--g4 .lv-mode, .lv--g4 .lv-season { top: 52px; }
+
+@media (max-width: 760px) {
+  /* phone: START is the prompt; a line over the suit's logos would only add noise */
+  .lv-attract { display: none; }
+  .lv-pick { display: none; }
+  .lv-gantry { left: 0; right: 0; width: auto; top: 3%; gap: 6px; }
+  .lv-gantry span { padding: 5px 6px; gap: 4px; }
+  .lv-gantry i { width: 11px; height: 11px; }
+  .lv--g4 .lv-mode, .lv--g4 .lv-season { top: 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv.is-in .lv-press { animation: none; }
+  .lv-pick, .lv.is-in .lv-pick { scale: none; transition: opacity 0.3s ease; }
+}
+
+/* ---------- ?home=g7: garage, car parts = skills ---------- */
+/* the callouts ride with the car's pointer drift so the lines stay on their parts */
+.lv-parts { inset: 0; pointer-events: none; transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -5px), 0); will-change: transform; }
+.lv-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lv-ln path { fill: none; stroke: rgba(28, 42, 91, 0.55); stroke-width: 1.2; transition: stroke 0.2s ease, opacity 0.2s ease; }
+.lv-ring { fill: rgba(255, 255, 255, 0.35); stroke: rgba(255, 255, 255, 0.9); stroke-width: 1; transition: r 0.2s var(--ease), fill 0.2s ease; }
+.lv-pt { fill: var(--navy); stroke: #fff; stroke-width: 1.5; transition: fill 0.2s ease; }
+.lv-cos { list-style: none; margin: 0; padding: 0; }
+/* barely-there frost with four corner marks, like a game's target box */
+.lv-co {
+  --br: var(--navy);
+  position: absolute; padding: 10px 14px 11px; pointer-events: auto;
+  background:
+    linear-gradient(var(--br), var(--br)) 0 0 / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 0 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--br), var(--br)) 100% 0 / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 100% 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--br), var(--br)) 0 100% / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 0 100% / 1.5px 12px no-repeat,
+    linear-gradient(var(--br), var(--br)) 100% 100% / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 100% 100% / 1.5px 12px no-repeat,
+    rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  transition: opacity 0.2s ease;
+}
+.lv-co p { margin: 0; }
+.lv-co-k { display: flex; align-items: center; gap: 9px; font: 700 10px/1 'Titillium Web', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-2); }
+.lv-co-k span { color: #e10600; font: 700 12px/1 'Antonio', sans-serif; letter-spacing: 0; }
+.lv-co-s { margin-top: 5px !important; font: 700 19px/1 'Antonio', sans-serif; text-transform: uppercase; color: var(--navy); }
+.lv-co-l { margin-top: 3px !important; font: 400 12px/1.3 'Titillium Web', sans-serif; color: #2f323b; }
+/* pointing at a part locks it on: the corner marks turn red, the others step back */
+.lv-cos:has(.lv-co:hover) .lv-co:not(:hover) { opacity: 0.4; }
+.lv-co:hover { --br: #e10600; }
+.lv-parts:has(.lv-co:hover) .lv-ln path { opacity: 0.35; }
+.lv-parts:has(.lv-co--1:hover) .lv-ln--1 path, .lv-parts:has(.lv-co--2:hover) .lv-ln--2 path, .lv-parts:has(.lv-co--3:hover) .lv-ln--3 path,
+.lv-parts:has(.lv-co--4:hover) .lv-ln--4 path, .lv-parts:has(.lv-co--5:hover) .lv-ln--5 path { opacity: 1; stroke: var(--red); stroke-width: 1.6; }
+.lv-parts:has(.lv-co--1:hover) .lv-ln--1 .lv-ring, .lv-parts:has(.lv-co--2:hover) .lv-ln--2 .lv-ring, .lv-parts:has(.lv-co--3:hover) .lv-ln--3 .lv-ring,
+.lv-parts:has(.lv-co--4:hover) .lv-ln--4 .lv-ring, .lv-parts:has(.lv-co--5:hover) .lv-ln--5 .lv-ring { r: 16; fill: rgba(225, 6, 0, 0.16); stroke: rgba(225, 6, 0, 0.5); }
+.lv-parts:has(.lv-co--1:hover) .lv-ln--1 .lv-pt, .lv-parts:has(.lv-co--2:hover) .lv-ln--2 .lv-pt, .lv-parts:has(.lv-co--3:hover) .lv-ln--3 .lv-pt,
+.lv-parts:has(.lv-co--4:hover) .lv-ln--4 .lv-pt, .lv-parts:has(.lv-co--5:hover) .lv-ln--5 .lv-pt { fill: #e10600; }
+
+/* broadcast name banner */
+.lv-bn { left: 56px; bottom: 50px; filter: drop-shadow(0 22px 22px rgba(10, 12, 20, 0.28)); }
+.lv-bn p { margin: 0; }
+.lv-bn-row { display: flex; align-items: stretch; height: 76px; }
+.lv-bn-p, .lv-bn-no { display: grid; place-items: center; color: #fff; font: 700 34px/1 'Antonio', sans-serif; }
+.lv-bn-p { width: 64px; background: #e10600; }
+.lv-bn-no { width: 76px; background: var(--navy); font-size: 44px; }
+.lv-bn-nm { display: flex; align-items: center; gap: 10px; min-width: 330px; padding: 0 22px; background: #fff; font: 700 38px/1 'Antonio', sans-serif; text-transform: uppercase; color: var(--ink); }
+.lv-bn-nm small { font: 500 38px/1 'Antonio', sans-serif; color: var(--ink-2); }
+.lv-bn-fl { display: grid; place-items: center; padding: 0 16px; background: #fff; border-left: 1px solid #e6e7ea; }
+.lv-bn-sub { display: inline-flex; align-items: center; gap: 12px; height: 30px; padding: 0 14px; background: var(--ink); color: #fff; font: 700 10.5px/1 'Titillium Web', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
+
+/* entrance */
+.lv-parts { opacity: 0; }
+.lv-bn { opacity: 0; translate: -28px 0; }
+.lv.is-in .lv-parts { opacity: 1; transition: opacity 0.5s var(--ease) 0.55s; }
+.lv.is-in .lv-bn { opacity: 1; translate: 0 0; transition: opacity 0.5s var(--ease) 0.45s, translate 0.7s var(--ease) 0.45s; }
+
+@media (max-width: 760px) {
+  .lv-parts { display: none; }
+  .lv-bn { left: 16px; bottom: 132px; }
+  .lv-bn-row { height: 52px; }
+  .lv-bn-p { width: 44px; font-size: 24px; }
+  .lv-bn-no { width: 52px; font-size: 30px; }
+  .lv-bn-nm { min-width: 0; padding: 0 14px; font-size: 26px; gap: 7px; }
+  .lv-bn-nm small { font-size: 26px; }
+  .lv-bn-fl { padding: 0 10px; }
+  .lv-bn-fl img { width: 18px; height: 18px; }
+  .lv-bn-sub { height: 24px; font-size: 8.5px; letter-spacing: 0.16em; }
+}
+/* phone only: the five skills as small tags above the name banner */
+.lv-bn-skills { display: none; }
+@media (max-width: 760px) {
+  .lv-bn-skills { display: flex; flex-wrap: wrap; gap: 4px; width: min(358px, calc(100vw - 32px)); margin: 0 0 6px; padding: 0; list-style: none; }
+  .lv-bn-skills li { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; background: rgba(255, 255, 255, 0.9);
+    color: var(--ink); font: 700 8.5px/1 'Titillium Web', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+  .lv-bn-skills span { color: #e10600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-bn { translate: none; }
+  .lv-parts { transform: none; }
+}
+
+/* g7: the frame UI hugs the screen edges (tighter side margins, and no extra gap on wide screens) */
+@media (min-width: 761px) {
+  .lv--g7 .lv-hud { left: calc(18px - var(--gap)); right: calc(18px - var(--gap)); }
+  .lv--g7 .lv-mode { left: calc(50px - var(--gap)); }
+  .lv--g7 .lv-season { right: calc(50px - var(--gap)); }
+  .lv--g7 .lv-bn { left: calc(44px - var(--gap)); }
+  .lv--g7 .lv-start { right: calc(50px - var(--gap)); }
+}
+
+/* g7: no model credit on the landing itself */
+.lv--g7 .lv-credit { display: none; }
+
+/* g7: START keeps its size and place, with square corners */
+.lv--g7 .hp { border-radius: 0; }
+
+/* g7: the big name in the theme red */
+.lv--g7 .lv-name { color: #e10600; }
+/* g7: a touch bolder name (a fine stroke, with tighter tracking so the width stays the same), a little higher;
+   the driver a touch bigger, grown from his feet */
+.lv--g7 .lv-name { -webkit-text-stroke: 3px currentColor; paint-order: stroke fill; letter-spacing: calc(0.005em - 3px); }
+.lv--g7 .lv-drvbox { scale: 1.04; transform-origin: 50% 100%; }
+@media (min-width: 761px) { .lv--g7 .lv-name { top: 70px; } }
+@media (max-width: 760px) { .lv--g7 .lv-name { -webkit-text-stroke-width: 2px; letter-spacing: -2px; top: 16%; } }
+/* g7: the driver drifts a little less with the pointer (the name and car keep theirs) */
+.lv--g7.lv--epic .lv-drvbox { transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 2.5px), 0); }
+/* g7: the name glides a little more slowly behind the cursor (same distance); it falls back to the normal drift */
+.lv--g7.lv--epic .lv-name { transform: translate3d(calc(var(--nx, var(--px)) * -6px), calc(var(--ny, var(--py)) * -4px), 0) scaleY(1.32); }
+
+/* g7 background: a deep white garage (ceiling light panels and floor lines running back behind the driver),
+   softly out of focus, with the light gathering at the far end */
+.lv-garage { left: -720px; top: 0; width: 2880px; height: 808px; pointer-events: none; }
+.lv-garage img { display: block; width: 100%; height: 100%; filter: blur(0.8px); }
+.lv-garage::after { content: ''; position: absolute; left: 720px; top: 0; width: 1440px; height: 808px;
+  background: radial-gradient(ellipse 34% 46% at 50% 50%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%); }
+
+/* g7 side meters: a speed tape on the left edge, a brake trace on the right edge (decorative) */
+.lv-gauge { top: 236px; height: 340px; pointer-events: none; color: rgba(28, 42, 91, 0.55); }
+.lv-gauge--l { left: calc(16px - var(--gap)); width: 44px; }
+.lv-gauge--r { right: calc(10px - var(--gap)); width: 30px; text-align: right; }
+.lv-g-lab { display: block; font: 700 9px/1 'Titillium Web', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(28, 42, 91, 0.72); white-space: nowrap; }
+.lv-g-tick { position: absolute; left: 0; width: 6px; height: 1px; background: rgba(28, 42, 91, 0.4); }
+.lv-g-tick.is-major { width: 12px; }
+.lv-g-tick span { position: absolute; left: 16px; top: -5px; font: 600 9px/1 'Titillium Web', sans-serif; }
+.lv-g-now { position: absolute; left: -2px; padding: 4px 6px; background: var(--navy); color: #fff; font: 700 14px/1 'Antonio', sans-serif; }
+.lv-gauge--r .lv-g-tick { left: auto; right: 10px; width: 3px; background: rgba(28, 42, 91, 0.35); }
+.lv-gauge--r .lv-g-tick.is-major { width: 6px; }
+.lv-g-bar { position: absolute; right: 0; top: 22px; width: 6px; height: 270px; background: rgba(28, 42, 91, 0.1); }
+.lv-g-bar i { position: absolute; left: 0; right: 0; bottom: 0; background: #e10600; }
+.lv-g-val { position: absolute; right: 0; bottom: 0; font: 700 15px/1 'Antonio', sans-serif; color: #e10600; }
+.lv-gauge { opacity: 0; }
+.lv.is-in .lv-gauge { opacity: 1; transition: opacity 0.5s var(--ease) 0.6s; }
+@media (max-width: 760px) { .lv-gauge { display: none; } }
+
+/* g7 START, the key cap pad: the controller A is a real Enter key. One quiet loop keeps the eye on it:
+   the five bars light one by one like the start gantry, hold, go out together, and the Enter key gives a
+   small press as they go out. 4.2 s per loop; it stops on hover, on focus and once the start runs. */
+.hp-key {
+  display: grid;
+  place-items: center;
+  width: calc(25 * var(--u));
+  height: calc(21 * var(--u));
+  border: 1px solid #cfd0d4;
+  box-shadow: 0 2px 0 #cfd0d4;
+  color: #111114;
+  font: 700 calc(13 * var(--u)) / 1 'Titillium Web', sans-serif;
+  translate: 0 -1px;
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp-key { animation: lv-key-press 4.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite; }
+@keyframes lv-key-press {
+  0%, 57% { translate: 0 -1px; box-shadow: 0 2px 0 #cfd0d4; }
+  60% { translate: 0 1px; box-shadow: 0 0 0 #cfd0d4; }
+  68%, 100% { translate: 0 -1px; box-shadow: 0 2px 0 #cfd0d4; }
+}
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp-bars i { animation: lv-gantry-1 4.2s steps(1) 1.2s infinite; }
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp-bars i:nth-child(2) { animation-name: lv-gantry-2; }
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp-bars i:nth-child(3) { animation-name: lv-gantry-3; }
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp-bars i:nth-child(4) { animation-name: lv-gantry-4; }
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp-bars i:nth-child(5) { animation-name: lv-gantry-5; }
+@keyframes lv-gantry-1 { 0% { background: #e6e1d9; } 8%, 57% { background: #e10600; } 58%, 100% { background: #e6e1d9; } }
+@keyframes lv-gantry-2 { 0% { background: #e6e1d9; } 15%, 57% { background: #e10600; } 58%, 100% { background: #e6e1d9; } }
+@keyframes lv-gantry-3 { 0% { background: #e6e1d9; } 22%, 57% { background: #e10600; } 58%, 100% { background: #e6e1d9; } }
+@keyframes lv-gantry-4 { 0% { background: #e6e1d9; } 29%, 57% { background: #e10600; } 58%, 100% { background: #e6e1d9; } }
+@keyframes lv-gantry-5 { 0% { background: #e6e1d9; } 36%, 57% { background: #e10600; } 58%, 100% { background: #e6e1d9; } }
+/* hover and focus: the loop stops, the pad turns carbon (as before), the key turns white and the bars light in turn */
+.lv.lv--g7 .lv-start .hp:hover .hp-key, .lv.lv--g7 .lv-start .hp:focus-visible .hp-key, .lv.lv--g7 .is-starting .hp-key {
+  animation: none; color: #fff; border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp:hover .hp-bars i,
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp:focus-visible .hp-bars i {
+  background: rgba(255, 255, 255, 0.16); animation: hp-lamp 0.3s ease forwards; animation-delay: calc(0.12s + var(--i) * 90ms);
+}
+.lv.lv--g7.is-in .lv-start.is-starting .hp-bars i { animation: none; background: rgba(255, 255, 255, 0.16); }
+.lv.lv--g7.is-in .lv-start.is-starting .hp-bars i.on { background: #e10600; }
+/* the key is a touch wider than the A was, so the logo and word give up a little room on desktop */
+@media (min-width: 761px) { .lv--g7 .lv-start:not([class*='lv-start--s']) .hp { --cap: calc(18.2 * var(--u)); } }
+@media (max-width: 760px) { .hp-key { width: 36px; height: 30px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lv.lv--g7 .hp-key, .lv.lv--g7.is-in .lv-start .hp-bars i { animation: none !important; }
+}
+
+/* g7 START, stronger: thicker bars, and when the lights go out the pad gives a small kick and a red ring
+   leaves its edge, so the eye is pulled back to it every loop. Hover turns the pad theme red. */
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp-bars i { height: calc(4 * var(--u)); }
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .lv-pad::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border: 2px solid #e10600; opacity: 0;
+}
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .lv-pad::after { animation: lv-start-ring 4.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite; }
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp { animation: lv-start-kick 4.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite; }
+@keyframes lv-start-ring {
+  0%, 57% { inset: 0; opacity: 0; }
+  58% { inset: 0; opacity: 1; }
+  86%, 100% { inset: -16px; opacity: 0; }
+}
+@keyframes lv-start-kick { 0%, 57% { scale: 1; } 61% { scale: 1.035; } 72%, 100% { scale: 1; } }
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .lv-pad:has(.hp:hover)::after,
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .lv-pad:has(.hp:focus-visible)::after,
+.lv.lv--g7 .lv-start.is-starting .lv-pad::after { animation: none; }
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp:hover,
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp:focus-visible { animation: none; scale: 1; background: #e10600; color: #fff;
+  box-shadow: 0 0 0 1px rgba(150, 0, 0, 0.35), 0 22px 36px -20px rgba(60, 0, 0, 0.6); }
+.lv.lv--g7 .lv-start.is-starting .hp { animation: none; }
+/* on red: the F1 logo turns white, and the bars light white in turn */
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp-logo img { transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp:hover .hp-logo img,
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp:focus-visible .hp-logo img { filter: brightness(0) invert(1); }
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp:hover .hp-bars i,
+.lv.lv--g7.is-in .lv-start:not([class*='lv-start--s']) .hp:focus-visible .hp-bars i {
+  background: rgba(255, 255, 255, 0.3); animation: lv-lamp-w 0.3s ease forwards; animation-delay: calc(0.1s + var(--i) * 80ms);
+}
+@keyframes lv-lamp-w { to { background: #fff; } }
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp:hover .hp-key,
+.lv.lv--g7 .lv-start:not([class*='lv-start--s']) .hp:focus-visible .hp-key { border-color: rgba(255, 255, 255, 0.7); box-shadow: 0 2px 0 rgba(255, 255, 255, 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .lv.lv--g7 .lv-start .hp, .lv.lv--g7 .lv-start .lv-pad::after { animation: none !important; }
+}

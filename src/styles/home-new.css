@@ -1,0 +1,206 @@
+/* Trial home (?home=new). Loaded only by HomeNew.jsx.
+   Kept from the live home: the red stage, the faded 06, the driver, the floor and START.
+   Cleared: stream HUD, speed trace, chips, standings, onboard readout, spec, bottom name. */
+@import url('https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,500..900&display=swap');
+
+.home--new .hero-hud,
+.home--new .hero-trace,
+.home--new .hero-trace-label { display: none; }
+
+/* the name, big, behind the head and a little above it */
+.nh-name {
+  left: 0;
+  right: 0;
+  top: calc(44 * var(--u));
+  margin: 0;
+  text-align: center;
+  font-family: Saira, sans-serif;
+  font-weight: 900;
+  font-size: calc(205 * var(--u));
+  font-variation-settings: 'wdth' 60;
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* the 06 moves down, below the name, so the two never cross */
+.home--new .hero-number { top: calc(95 * var(--u)); }
+
+/* ---------- the white base with a bump for START ---------- */
+.home--new .hero-card { z-index: 3; }
+.nh-dock { z-index: 2; left: 0; right: 0; bottom: 0; height: calc(100 * var(--u)); pointer-events: none; }
+.nh-dock::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(50 * var(--u)); background: #fff; }
+.nh-bump { position: absolute; right: 0; bottom: 0; width: 20%; height: 100%; background: #fff; }
+.nh-curve { position: absolute; right: calc(20% - 1px); bottom: calc(50 * var(--u) - 1px); width: calc(80 * var(--u)); height: calc(50 * var(--u) + 1px); fill: #fff; }
+
+/* START rides on the bump; its left edge follows the same curve */
+.home--new .hero-card { top: auto; right: calc(28 * var(--u)); bottom: calc(18 * var(--u)); width: calc(310 * var(--u)); animation: none; filter: none; }
+.home--new .hero-start { clip-path: polygon(0.00% 100.00%, 2.87% 98.03%, 5.35% 92.59%, 7.51% 84.38%, 9.44% 74.07%, 11.21% 62.38%, 12.90% 50.00%, 14.59% 37.62%, 16.36% 25.93%, 18.29% 15.62%, 20.45% 7.41%, 22.93% 1.97%, 25.80% 0.00%, 100% 0%, 100% 100%); border-radius: 0 calc(6 * var(--u)) calc(6 * var(--u)) 0; }
+.home--new .hero-card-logo { left: calc(96 * var(--u)); } .home--new .hero-start-label { left: calc(181 * var(--u)); }
+.home--new .hero-card .hero-lights { display: none; }
+.home--new .hero-key { display: none; }
+/* the curved clip hides a normal outline, so focus draws a red ring around the shape instead */
+.home--new .hero-start:focus-visible { outline: none; }
+.home--new .hero-card:has(.hero-start:focus-visible) { filter: drop-shadow(2px 0 0 #e10600) drop-shadow(-2px 0 0 #e10600) drop-shadow(0 2px 0 #e10600) drop-shadow(0 -2px 0 #e10600); }
+
+/* ---------- 1 · lights-out intro ---------- */
+.nh-intro { position: absolute; z-index: 60; inset: 0; display: grid; place-items: center; background: #0b0b0d; animation: nh-out 0.25s linear 1.25s forwards; }
+@keyframes nh-out { to { opacity: 0; visibility: hidden; } }
+.nh-gantry { display: flex; gap: calc(18 * var(--u)); padding: calc(16 * var(--u)) calc(20 * var(--u)); border-radius: calc(10 * var(--u)); background: #151518; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.nh-gantry span { display: grid; gap: calc(10 * var(--u)); padding: calc(10 * var(--u)); border-radius: calc(8 * var(--u)); background: #0d0d0f; }
+.nh-gantry i { width: calc(42 * var(--u)); height: calc(42 * var(--u)); border-radius: 50%; background: radial-gradient(circle at 50% 40%, #2c2e33, #141518 70%); transition: background 0.08s, box-shadow 0.08s; }
+.nh-gantry .on i { background: radial-gradient(circle at 38% 32%, #ffb3ab 0, #ff2a1f 30%, #d10500 65%, #8a0300 100%); box-shadow: 0 0 calc(18 * var(--u)) rgba(255, 30, 20, 0.7); }
+
+/* ---------- 2 · live ticker in the white base ---------- */
+.nh-ticker { position: absolute; left: 0; bottom: 0; right: calc(20% + 96 * var(--u)); height: calc(50 * var(--u)); display: flex; align-items: center; color: #121214; }
+.nh-live { display: inline-flex; align-items: center; gap: calc(7 * var(--u)); height: 100%; padding: 0 calc(16 * var(--u)) 0 calc(72 * var(--u)); background: #e10600; color: #fff; font: 800 calc(13 * var(--u))/1 Saira, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 12 * var(--u)) 100%, 0 100%); padding-right: calc(26 * var(--u)); }
+.nh-live i { width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: #fff; animation: nh-blink 1.2s steps(2, jump-none) infinite; }
+@keyframes nh-blink { 50% { opacity: 0.25; } }
+.nh-roll { flex: 1; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); }
+.nh-track { display: flex; width: max-content; animation: nh-roll 38s linear infinite; }
+.nh-track span { display: inline-flex; align-items: center; white-space: nowrap; font: 800 calc(14 * var(--u))/1 Saira, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.nh-track b { margin: 0 calc(22 * var(--u)); color: #e10600; font-weight: 900; }
+.nh-dup { display: contents !important; }
+@keyframes nh-roll { to { transform: translateX(-50%); } }
+
+/* ---------- 3 · team radio ---------- */
+.nh-radio { z-index: 25; left: calc(50% + 170 * var(--u)); top: calc(225 * var(--u)); width: calc(250 * var(--u)); padding: calc(12 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)); border-radius: calc(10 * var(--u)); background: #0e0e10; color: #fff; box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.7); pointer-events: none; }
+.nh-radio p { margin: 0; }
+.nh-radio-top { display: flex; justify-content: space-between; align-items: center; font: 800 calc(11 * var(--u))/1 Saira, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.nh-wave { display: flex; align-items: center; gap: calc(3 * var(--u)); height: calc(16 * var(--u)); }
+.nh-wave i { width: calc(3 * var(--u)); height: 100%; border-radius: 2px; background: #22c55e; transform-origin: center; animation: nh-wave 0.9s ease-in-out calc(var(--i) * -0.11s) infinite alternate; }
+@keyframes nh-wave { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.nh-radio-who { margin-top: calc(10 * var(--u)) !important; font: 900 calc(20 * var(--u))/1 Saira, sans-serif; text-transform: uppercase; }
+.nh-radio-say { margin-top: calc(6 * var(--u)) !important; font-size: calc(15 * var(--u)); line-height: 1.35; color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- 4 · START: hover draws a black racing line along the base into START;
+   pressing it grows the bump into a dark screen (the intro's dark, so the visit opens and closes the same) */
+.nh-bump { overflow: hidden; transition: width 0.55s cubic-bezier(0.7, 0, 0.2, 1), height 0.55s cubic-bezier(0.7, 0, 0.2, 1), border-radius 0.55s; }
+.nh-bump::before, .nh-dock::after { content: ''; position: absolute; z-index: 1; height: 3px; background: #0e0e10; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.nh-dock::after { left: 0; right: calc(20% + 80 * var(--u) - 1px); bottom: calc(50 * var(--u) - 2px); }
+.nh-bump::before { left: 0; right: 0; top: 0; }
+.nh-bump::after { content: ''; position: absolute; inset: 0; background: #0b0b0d; opacity: 0; transition: opacity 0.2s; }
+.nh-curve { overflow: visible; }
+.nh-curve-line { fill: none; stroke: #0e0e10; stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.18s linear; }
+.hero-card:is(:hover, :focus-within, .is-starting) ~ .nh-dock::after { transform: scaleX(1); }
+.hero-card:is(:hover, :focus-within, .is-starting) ~ .nh-dock .nh-curve-line { stroke-dashoffset: 0; transition-delay: 0.26s; }
+.hero-card:is(:hover, :focus-within, .is-starting) ~ .nh-dock .nh-bump::before { transform: scaleX(1); transition-delay: 0.42s; }
+.hero-card.is-starting ~ .nh-dock .nh-bump { width: 100%; height: 100vh; border-top-left-radius: calc(80 * var(--u)); transition-delay: 0.08s; }
+.hero-card.is-starting ~ .nh-dock .nh-bump::after { opacity: 1; }
+.hero-card.is-starting ~ .nh-dock :is(.nh-curve, .nh-ticker), .hero-card.is-starting ~ .nh-dock::after, .hero-stage:has(.is-starting) :is(.nh-info, .nh-radio) { opacity: 0 !important; transition: opacity 0.2s; }
+
+/* ---------- the info, shared ---------- */
+.nh-info { left: calc(72 * var(--u)); bottom: calc(84 * var(--u)); color: #fff; }
+.nh-info :is(h1, p, dl, dd) { margin: 0; }
+.nh-role {
+  font-family: Saira, sans-serif;
+  font-size: calc(30 * var(--u));
+  font-weight: 900;
+  font-variation-settings: 'wdth' 100;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.nh-love { margin-top: calc(12 * var(--u)) !important; max-width: calc(320 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
+.nh-facts dt {
+  font-family: Saira, sans-serif;
+  font-size: calc(11 * var(--u));
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.nh-facts dd { margin-top: calc(6 * var(--u)) !important; font-size: calc(15 * var(--u)); font-weight: 500; line-height: 1.3; }
+
+/* the status: the live home's white tab with a green dot */
+.nh-open {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  height: calc(34 * var(--u));
+  padding: 0 calc(14 * var(--u)) 0 calc(12 * var(--u));
+  border-radius: 99px;
+  background: #fff;
+  color: #111214;
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+}
+.nh-open i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 calc(3 * var(--u)) rgba(34, 197, 94, 0.25); }
+
+/* who I am on the left, the facts on the right above START */
+.nh-phone { display: none; }
+.nh-info--2l { width: calc(340 * var(--u)); }
+.nh-info--2l .nh-open { margin-top: calc(20 * var(--u)); }
+.nh-info--2r { left: auto; right: calc(75 * var(--u)); bottom: calc(160 * var(--u)); width: calc(250 * var(--u)); text-align: right; }
+.nh-info--2r > div { padding: calc(14 * var(--u)) 0; border-top: 1px solid rgba(255, 255, 255, 0.28); }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .nh-dock { height: 128px; } .nh-dock::before { height: 128px; } .nh-dock::after { display: none; } .nh-curve { display: none; } .nh-bump { width: 0; }
+  .nh-ticker { left: 0; right: 0; bottom: auto; top: 0; height: 36px; } .nh-live { padding-left: 16px; font-size: 11px; } .nh-track span { font-size: 12px; }
+  .nh-radio { left: 12px; top: 37%; bottom: auto; width: 140px; padding: 9px 11px 10px; } .nh-radio-who { font-size: 14px; } .nh-radio-say { font-size: 12px; } .nh-radio-top { font-size: 8px; }
+  .nh-gantry i { width: 22px; height: 22px; }
+  .hero-card.is-starting ~ .nh-dock .nh-bump { width: 100%; }
+  .home--new .hero-number { top: 20%; }
+  .home--new .hero-card { left: 16px; right: 16px; bottom: 20px; width: auto; height: 56px; }
+  .home--new .hero-start { clip-path: none; border-radius: 6px; }
+  .home--new .hero-card-logo { left: 16px; } .home--new .hero-start-label { left: auto; }
+  .nh-name { top: calc(10 * var(--u)); font-size: 27vw; line-height: 0.82; font-variation-settings: 'wdth' 60; }
+  .nh-name span { display: block; }
+  .nh-info, .nh-info--2l, .nh-info--2r { left: 16px; right: 16px; width: auto; bottom: 142px; text-align: left; padding: 14px 16px 16px; border-radius: 14px; background: rgba(14, 8, 10, 0.8); }
+  .nh-info--2r { display: none; }
+  .nh-role { font-size: 22px; }
+  .nh-love { display: none; }
+  .nh-facts dd { font-size: 13px; }
+  .nh-facts dt { font-size: 10px; }
+  .nh-phone { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 !important; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  .nh-open { height: 30px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .home--new .hero-gloss, .nh-track, .nh-wave i, .nh-live i { animation: none; } .nh-bump { transition: none; } }
+
+/* ================================================================
+   Bottom bar + START, refined: a broadcast bar in warm white with a hairline, the live Pune
+   clock, a quieter ticker; START as one black plate — label, caption, and a red go-arrow —
+   with a red launch fill on hover.
+   ================================================================ */
+.home--new { --nh-paper: #f6f4f0; --nh-ink: #141416; }
+.nh-dock::before, .nh-bump { background: var(--nh-paper); }
+.nh-curve path:first-child { fill: var(--nh-paper); }
+.nh-dock::before { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+
+/* ticker */
+.nh-ticker { color: var(--nh-ink); }
+.nh-live { font-size: calc(12 * var(--u)); letter-spacing: 0.18em; }
+.nh-clock { display: inline-flex; align-items: baseline; gap: calc(7 * var(--u)); height: 100%; align-items: center; padding: 0 calc(18 * var(--u)) 0 calc(14 * var(--u)); border-right: 1px solid rgba(20, 20, 22, 0.12); white-space: nowrap; }
+.nh-clock b { font: 800 calc(11 * var(--u))/1 Saira, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(20, 20, 22, 0.5); }
+.nh-clock time { font: 800 calc(17 * var(--u))/1 Saira, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.nh-clock i { font: 700 calc(10 * var(--u))/1 Saira, sans-serif; font-style: normal; letter-spacing: 0.12em; color: rgba(20, 20, 22, 0.5); }
+.nh-roll { padding-left: calc(18 * var(--u)); }
+.nh-track span { font-size: calc(13 * var(--u)); font-weight: 700; letter-spacing: 0.12em; color: rgba(20, 20, 22, 0.86); }
+.nh-track b { display: inline-block; width: calc(6 * var(--u)); height: calc(6 * var(--u)); margin: 0 calc(20 * var(--u)); background: #e10600; transform: rotate(45deg); }
+
+@media (max-width: 760px) {
+  .nh-clock { display: none; }
+  .nh-live { font-size: 10px; }
+  .nh-track span { font-size: 11px; }
+  .nh-track b { width: 5px; height: 5px; margin: 0 12px; }
+  .nh-roll { padding-left: 10px; }
+}
+
+/* Bump fitted to START: the bump's curve is solved against the button's curve so the white
+   margin is an even ~10u on top and along the curve (was ~23u on top). All in u, not %, so the
+   fit holds at every screen size. One soft shadow lifts the base and bump as a single panel. */
+@media (min-width: 761px) {
+  .nh-dock { height: calc(89 * var(--u)); filter: drop-shadow(0 calc(-4 * var(--u)) calc(14 * var(--u)) rgba(40, 0, 0, 0.22)); }
+  .nh-bump { width: calc(268.5 * var(--u)); }
+  .nh-curve { right: calc(268.5 * var(--u) - 1px); bottom: calc(50 * var(--u) - 1px); width: calc(44 * var(--u)); height: calc(39 * var(--u) + 1px); }
+  .nh-dock::after { right: calc(312.5 * var(--u) - 1px); }
+  .nh-ticker { right: calc(356 * var(--u)); }
+  .home--new .hero-card { bottom: calc(18 * var(--u)); right: calc(28 * var(--u)); }
+}

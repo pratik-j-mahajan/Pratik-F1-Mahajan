@@ -1,0 +1,6 @@
+/* Trial home (?home=garage): the garage replaces the flat red; everything else is ?home=new. */
+.home--garage .hero-gloss { display: none; }
+.nh-garage { overflow: hidden; }
+.gs { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the 06 reads as paint on the red back wall */
+.home--garage .hero-number { opacity: 0.85; }

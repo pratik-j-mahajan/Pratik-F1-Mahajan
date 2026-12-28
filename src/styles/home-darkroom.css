@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Bodoni+Moda:ital,wght@1,400&family=Geist+Mono:wght@500&family=Geist:wght@400;600&display=swap');
+
+/* Trial home: Darkroom (?home=darkroom) */
+.dk {
+  --dk-red: #c40500;
+  --dk-deep: #8f0300;
+  --dk-cream: #f6e7da;
+  --dk-wine: #1a0405;
+  --dk-cta: #9c070b;
+  --dk-pad: 44px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--dk-red);
+  color: var(--dk-cream);
+  font-family: Geist, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.dk.is-fine,
+.dk.is-fine a,
+.dk.is-fine button {
+  cursor: none;
+}
+.dk *,
+.dk *::before,
+.dk *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.dk a {
+  color: inherit;
+  text-decoration: none;
+}
+.dk :focus-visible {
+  outline: 2px solid var(--dk-cream);
+  outline-offset: 4px;
+}
+.dk-mono {
+  font: 500 12px/1.5 'Geist Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.dk-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* nav */
+.dk-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px var(--dk-pad);
+}
+.dk-nav img {
+  display: block;
+  height: 18px;
+}
+.dk-nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+}
+.dk-nav ul a {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+}
+.dk-nav ul a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dk-nav ul a:hover::after,
+.dk-nav ul a:focus-visible::after {
+  transform: none;
+}
+
+/* name, behind the print */
+.dk-name {
+  position: absolute;
+  left: var(--dk-pad);
+  right: var(--dk-pad);
+  top: 13vh;
+  z-index: 2;
+  text-align: center;
+  font: 900 100px/0.82 'Big Shoulders Display', Anton, sans-serif;
+  text-transform: uppercase;
+  color: var(--dk-deep);
+}
+.dk-name-fit {
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: 0.005em;
+}
+.dk-ch {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.1s;
+  transition-delay: calc(var(--i) * 70ms + 0.2s);
+}
+.dk.is-ready .dk-ch {
+  opacity: 1;
+}
+
+/* the print */
+.dk-print {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  height: 90vh;
+  aspect-ratio: 1122 / 1402;
+  translate: -50% 0;
+}
+.dk-print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.dk-dots {
+  opacity: 0;
+  transition: opacity 1.4s ease 0.6s;
+}
+.dk.is-ready .dk-dots {
+  opacity: 1;
+}
+.dk-real {
+  -webkit-mask-image: radial-gradient(circle var(--rr, 0px) at var(--mx, 50%) var(--my, 30%), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--rr, 0px) at var(--mx, 50%) var(--my, 30%), #000 55%, transparent 100%);
+}
+.dk.is-developed .dk-real {
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: dk-develop 1.2s ease both;
+}
+@keyframes dk-develop {
+  from { opacity: 0; }
+}
+
+/* side details */
+.dk-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(13vh - 34px);
+  translate: -50% 0;
+  z-index: 4;
+  white-space: nowrap;
+}
+.dk-sig {
+  position: absolute;
+  left: var(--dk-pad);
+  top: 40vh;
+  z-index: 4;
+  font: italic 400 46px/1 'Bodoni Moda', Georgia, serif;
+}
+.dk-side {
+  position: absolute;
+  right: var(--dk-pad);
+  top: 40vh;
+  z-index: 4;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+  text-align: right;
+  font: 900 34px/1 'Big Shoulders Display', Anton, sans-serif;
+  text-transform: uppercase;
+}
+.dk-info {
+  position: absolute;
+  left: var(--dk-pad);
+  bottom: var(--dk-pad);
+  z-index: 4;
+  max-width: 330px;
+}
+.dk-info p {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.dk-info strong {
+  font-weight: 600;
+}
+.dk-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #2fd06a;
+  vertical-align: 1px;
+}
+.dk-up {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease 1.4s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s;
+}
+.dk.is-ready .dk-up {
+  opacity: 1;
+  transform: none;
+}
+.dk-dev {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  z-index: 6;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: var(--dk-cream);
+}
+.dk-dev:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* START */
+.dk-start {
+  position: absolute;
+  right: var(--dk-pad);
+  bottom: var(--dk-pad);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 264px;
+  height: 88px;
+  padding: 0 30px;
+  background: var(--dk-cream);
+  color: var(--dk-cta) !important;
+  font: 900 46px/1 'Big Shoulders Display', Anton, sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 8px 8px 0 var(--dk-wine);
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.dk-start svg {
+  width: 34px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dk-start:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 var(--dk-wine);
+}
+.dk-start:hover svg {
+  transform: translateX(6px);
+}
+.dk-start:active {
+  transform: translate(8px, 8px);
+  box-shadow: 0 0 0 var(--dk-wine);
+}
+
+/* custom cursor */
+.dk-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border: 1.5px solid var(--dk-cream);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: width 0.3s, height 0.3s, margin 0.3s, background-color 0.3s;
+}
+.dk-cursor.is-big {
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  background: rgba(246, 231, 218, 0.15);
+}
+.dk-cursor.is-link {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  background: var(--dk-cream);
+}
+.dk:not(.is-fine) .dk-cursor {
+  display: none;
+}
+
+/* phone */
+@media (max-width: 760px) {
+  .dk {
+    --dk-pad: 16px;
+  }
+  .dk-nav {
+    padding: 14px 16px;
+  }
+  .dk-nav img {
+    height: 14px;
+  }
+  .dk-nav ul {
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .dk-name {
+    top: 70px;
+  }
+  .dk-print {
+    height: min(52vh, 118vw);
+    bottom: 104px;
+  }
+  .dk-sig,
+  .dk-side,
+  .dk-hint,
+  .dk-dev {
+    display: none;
+  }
+  .dk-info {
+    top: calc(70px + 22vw);
+    bottom: auto;
+    right: 16px;
+    max-width: none;
+  }
+  .dk-start {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    height: 76px;
+    font-size: 40px;
+    box-shadow: 6px 6px 0 var(--dk-wine);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk *,
+  .dk *::before,
+  .dk *::after {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,822 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Teko:wght@400..700&family=Rajdhani:wght@500;600;700&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap');
+
+/* ?home=t1 … t4 — the cinematic stage (shared with ?home=select) with four different takes on
+   the name, the "what I do" copy and a START taken from a real F1-game moment. */
+
+.ty {
+  --side-w: clamp(260px, 21vw, 310px);
+  --f-disp: Saira, sans-serif;
+  --f-ui: 'Titillium Web', sans-serif;
+  --f-body: Poppins, sans-serif;
+}
+
+/* ---------- shared structure ---------- */
+.ty-lbl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font: 700 10.5px/1 var(--f-ui);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+.ty-lbl i {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+.ty-head .ty-lbl {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ty-side {
+  position: absolute;
+  top: 22%;
+  z-index: 3;
+  width: var(--side-w);
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+.ty-left {
+  left: var(--edge);
+}
+.ty-right {
+  right: var(--edge);
+}
+.ty-side > * {
+  animation: st-up 0.8s var(--ease) both;
+}
+.ty-side > :nth-child(1) { animation-delay: 1s; }
+.ty-side > :nth-child(2) { animation-delay: 1.06s; }
+.ty-side > :nth-child(3) { animation-delay: 1.12s; }
+.ty-side > :nth-child(4) { animation-delay: 1.18s; }
+.ty-side > :nth-child(5) { animation-delay: 1.24s; }
+.ty-side > :nth-child(6) { animation-delay: 1.3s; }
+.ty-right .ty-lbl ~ .ty-lbl {
+  margin-top: 24px;
+}
+
+.ty-what {
+  margin: 0;
+  font: 600 clamp(19px, 2.8vh, 24px) / 1.22 var(--f-body);
+  text-wrap: pretty;
+}
+.ty-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font: 700 10.5px/1.4 var(--f-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+.ty-sep {
+  width: 14px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.ty-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 500 14.5px/1.3 var(--f-body);
+}
+.ty-base {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font: 500 14px/1 var(--f-body);
+}
+.ty-base .st-mono {
+  margin-left: auto;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+
+.ty-name {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--low);
+  z-index: 3;
+}
+.ty-name h1 {
+  display: grid;
+  margin: 0;
+}
+.ty-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font: 700 10.5px/1 var(--f-ui);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  animation: st-fade 0.6s 0.95s both;
+}
+.ty-tag b {
+  padding: 4px 7px 3px;
+  background: #fff;
+  color: #c40500;
+  font: italic 900 12px/1 Saira, sans-serif;
+  letter-spacing: 0.02em;
+}
+.ty-first,
+.ty-last {
+  display: block;
+  text-transform: uppercase;
+  clip-path: inset(0 100% 0 0);
+  animation: lx-wipe 1s var(--snap) forwards;
+}
+.ty-first { animation-delay: 0.7s; }
+.ty-last { animation-delay: 0.85s; }
+
+.ty-switch {
+  top: clamp(12px, 2.4vh, 22px);
+  bottom: auto;
+}
+.ty-go {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--low);
+  z-index: 4;
+  animation: st-in 0.9s 1.05s var(--ease) both;
+}
+.ty-mag {
+  display: block;
+}
+.ty kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font: 600 12px/1 'Roboto Mono', monospace;
+  opacity: 0.75;
+}
+.ty button {
+  -webkit-tap-highlight-color: transparent;
+}
+.ty button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+/* =====================================================================
+   1 · LIGHTS OUT — Archivo Expanded; START is the five-light gantry
+   ===================================================================== */
+.ty--1 {
+  --f-disp: 'Archivo', sans-serif;
+  --f-ui: 'Archivo', sans-serif;
+  --f-body: 'Archivo', sans-serif;
+}
+.ty--1 .ty-lbl,
+.ty--1 .ty-role,
+.ty--1 .ty-tag {
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: 0.2em;
+}
+.ty--1 .ty-what {
+  font: 600 clamp(20px, 2.9vh, 25px) / 1.18 'Archivo', sans-serif;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.01em;
+}
+.ty--1 .ty-first,
+.ty--1 .ty-last {
+  font: 900 min(6.6vw, 11.4vh) / 0.92 'Archivo', sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.01em;
+}
+/* first name in outline, surname solid */
+.ty--1 .ty-first {
+  color: transparent;
+  -webkit-text-stroke: 1.6px #fff;
+}
+
+.g1 {
+  display: grid;
+  width: clamp(330px, 25vw, 370px);
+  padding: 12px 12px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #18181b, #0b0b0d);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 28px 50px -22px #000;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.g1:hover,
+.g1:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 34px 56px -22px #000;
+}
+.g1:active {
+  transform: translateY(0) scale(0.98);
+}
+.g1-rig {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: 5px;
+  background: #050506;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+.g1-pod {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 9px 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1d1d21, #121215);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.g1-pod i {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3c3c41, #1b1b1e 70%);
+}
+/* the lit lamp sits on top and fades in, so hover can light them one pod at a time */
+.g1-pod i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3a8, #ff1a0a 42%, #a80000 100%);
+  box-shadow: 0 0 14px rgba(255, 26, 10, 0.75);
+  opacity: 0;
+  transition: opacity 0.08s;
+  animation: g1-test calc(800ms - var(--i) * 110ms) calc(1.9s + var(--i) * 110ms) steps(1);
+}
+@keyframes g1-test {
+  0%, 100% { opacity: 1; }
+}
+.g1:hover .g1-pod i::after,
+.g1:focus-visible .g1-pod i::after {
+  opacity: 1;
+  transition-delay: calc(var(--i) * 120ms);
+}
+.g1.is-running .g1-pod i::after {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.g1.is-running .g1-pod.on i::after {
+  opacity: 1;
+}
+.g1-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 6px 0;
+}
+.g1-foot b {
+  font: italic 900 clamp(30px, 4.4vh, 38px) / 1 'Archivo', sans-serif;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+}
+.g1-foot small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 10px/1 'Archivo', sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* =====================================================================
+   2 · LAUNCH CONTROL — Teko + Rajdhani; START is the steering-wheel display
+   ===================================================================== */
+.ty--2 {
+  --f-disp: 'Teko', sans-serif;
+  --f-ui: 'Rajdhani', sans-serif;
+  --f-body: 'Rajdhani', sans-serif;
+}
+.ty--2 .ty-lbl,
+.ty--2 .ty-tag,
+.ty--2 .ty-role {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+.ty--2 .ty-what {
+  font: 600 clamp(21px, 3vh, 26px) / 1.18 'Rajdhani', sans-serif;
+}
+.ty--2 .ty-status,
+.ty--2 .ty-base {
+  font: 600 16px/1.3 'Rajdhani', sans-serif;
+}
+.ty--2 .ty-name h1 {
+  transform: skewX(-7deg);
+  transform-origin: 0 100%;
+}
+.ty--2 .ty-first,
+.ty--2 .ty-last {
+  font: 600 min(9.6vw, 16.8vh) / 0.76 'Teko', sans-serif;
+  letter-spacing: 0.005em;
+}
+.ty--2 .ty-first {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+.ty--2 .ty-tag b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  font: 600 18px/1 'Teko', sans-serif;
+  padding-top: 3px;
+}
+
+.g2 {
+  display: grid;
+  width: clamp(340px, 26vw, 380px);
+  padding: 14px 18px 16px;
+  border: 0;
+  border-radius: 18px 18px 30px 30px;
+  background: linear-gradient(180deg, #1a1a1d, #0a0a0b);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 -12px 22px rgba(0, 0, 0, 0.5), 0 28px 50px -22px #000;
+  transition: transform 0.25s var(--ease);
+}
+.g2:hover,
+.g2:focus-visible {
+  transform: translateY(-3px);
+}
+.g2:active {
+  transform: scale(0.98);
+}
+.g2-leds {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 5px;
+  padding: 0 2px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.g2-leds i {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #26262b;
+}
+.g2-leds i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.06s;
+}
+.g2-leds .g::after { background: #2ee66b; box-shadow: 0 0 8px rgba(46, 230, 107, 0.8); }
+.g2-leds .r::after { background: #ff2a1a; box-shadow: 0 0 8px rgba(255, 42, 26, 0.8); }
+.g2-leds .b::after { background: #4b8dff; box-shadow: 0 0 8px rgba(75, 141, 255, 0.85); }
+/* hover revs it: the lights sweep across, then the blues flash at the limiter */
+.g2:hover .g2-leds i::after,
+.g2:focus-visible .g2-leds i::after {
+  opacity: 1;
+  transition-delay: calc(var(--i) * 38ms);
+}
+.g2:hover .g2-leds .b::after,
+.g2:focus-visible .g2-leds .b::after {
+  animation: g2-limit 0.24s calc(15 * 38ms) steps(2) infinite;
+}
+@keyframes g2-limit {
+  50% { opacity: 0.15; }
+}
+.g2.is-running .g2-leds i::after {
+  opacity: 0;
+  animation: none;
+  transition-delay: 0s;
+}
+.g2.is-running .g2-leds i.on::after {
+  opacity: 1;
+}
+.g2-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+}
+.g2-gear {
+  display: grid;
+  justify-items: center;
+  width: 58px;
+  padding: 6px 0 2px;
+  border-radius: 9px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.g2-gear small {
+  font: 700 9px/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.g2-gear b {
+  position: relative;
+  height: 40px;
+  overflow: hidden;
+  font: 600 46px/1 'Teko', sans-serif;
+}
+.g2-gear b span {
+  display: block;
+  height: 40px;
+  padding-top: 4px;
+  transition: transform 0.3s var(--ease);
+}
+.g2-gear .one {
+  color: #2ee66b;
+}
+.g2:hover .g2-gear b span,
+.g2:focus-visible .g2-gear b span,
+.g2.is-running .g2-gear b span {
+  transform: translateY(-100%);
+}
+.g2-word {
+  flex: 1;
+  display: grid;
+  text-align: left;
+}
+.g2-word small {
+  font: 700 11px/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #2ee66b;
+}
+.g2-word b {
+  margin-top: 2px;
+  font: 600 clamp(46px, 6.4vh, 58px) / 0.78 'Teko', sans-serif;
+  text-transform: uppercase;
+  padding-top: 6px;
+}
+
+/* =====================================================================
+   3 · PRESS START — Chakra Petch; START is the title-screen prompt
+   ===================================================================== */
+.ty--3 {
+  --f-disp: 'Chakra Petch', sans-serif;
+  --f-ui: 'Chakra Petch', sans-serif;
+  --f-body: 'Chakra Petch', sans-serif;
+}
+.ty--3 .ty-lbl,
+.ty--3 .ty-tag,
+.ty--3 .ty-role {
+  letter-spacing: 0.22em;
+}
+.ty--3 .ty-what {
+  font: 500 clamp(19px, 2.8vh, 23px) / 1.3 'Chakra Petch', sans-serif;
+}
+.ty--3 .ty-first,
+.ty--3 .ty-last {
+  font: italic 700 min(6.6vw, 11.4vh) / 0.94 'Chakra Petch', sans-serif;
+  letter-spacing: -0.01em;
+}
+.ty--3 .ty-first {
+  font-weight: 600;
+  opacity: 0.9;
+}
+/* HUD corner brackets around the name */
+.ty--3 .ty-name::before,
+.ty--3 .ty-name::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid rgba(255, 255, 255, 0.7);
+  animation: st-fade 0.6s 1.2s both;
+}
+.ty--3 .ty-name::before {
+  left: -16px;
+  top: -14px;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+.ty--3 .ty-name::after {
+  right: -18px;
+  bottom: -10px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.g3 {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+  padding: 22px 26px 20px 40px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.g3-br {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 0 solid #fff;
+  transition: transform 0.35s var(--ease), border-color 0.2s;
+}
+.g3-br--a {
+  left: 0;
+  top: 0;
+  border-left-width: 2px;
+  border-top-width: 2px;
+  transform: translate(-10px, -10px);
+}
+.g3-br--b {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  transform: translate(10px, 10px);
+}
+.g3:hover .g3-br,
+.g3:focus-visible .g3-br {
+  transform: none;
+  border-color: #fff;
+}
+/* a real keycap: it presses down on hover */
+.g3-key kbd {
+  height: auto;
+  min-width: 0;
+  padding: 9px 16px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, #dcdcdc);
+  color: #111;
+  font: 700 13px/1 'Chakra Petch', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 1;
+  box-shadow: 0 5px 0 #8f8f8f, 0 10px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.g3:hover .g3-key kbd,
+.g3:focus-visible .g3-key kbd {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #8f8f8f, 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+.g3-word {
+  white-space: nowrap;
+  font: italic 500 clamp(36px, 5.6vh, 50px) / 1 'Chakra Petch', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  animation: g3-pulse 1.8s 2.2s ease-in-out infinite;
+}
+.g3-word b {
+  font-weight: 700;
+}
+@keyframes g3-pulse {
+  50% { opacity: 0.38; }
+}
+.g3:hover .g3-word,
+.g3:focus-visible .g3-word,
+.g3.is-running .g3-word {
+  animation: none;
+  opacity: 1;
+}
+.g3-dots {
+  display: flex;
+  gap: 7px;
+}
+.g3-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.1s;
+}
+.g3-dots i.on {
+  background: #ff1a0d;
+  box-shadow: 0 0 8px rgba(255, 26, 13, 0.8);
+}
+
+/* =====================================================================
+   4 · PIT EXIT — Saira + signature; START is the pit-lane exit light
+   ===================================================================== */
+.ty--4 .ty-what {
+  font: 700 clamp(20px, 2.9vh, 25px) / 1.15 Saira, sans-serif;
+  font-variation-settings: 'wdth' 100;
+}
+/* the first name signed, like a driver card; the surname wide and heavy */
+.ty--4 .ty-first {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 -0.42em 0.1em;
+  font: 400 min(7.4vw, 12.8vh) / 1 'Mrs Saint Delafield', cursive;
+  text-transform: none;
+  clip-path: inset(-40% 100% -40% -10%);
+  animation-name: ty-sign;
+  animation-duration: 1.3s;
+}
+@keyframes ty-sign {
+  to { clip-path: inset(-40% -10% -40% -10%); }
+}
+.ty--4 .ty-last {
+  font: 800 min(7.2vw, 12.6vh) / 0.9 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.01em;
+}
+
+.g4 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: clamp(330px, 25vw, 370px);
+  padding: 12px 20px 12px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #18181b, #0b0b0d);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 28px 50px -22px #000;
+  transition: transform 0.25s var(--ease);
+}
+.g4:hover,
+.g4:focus-visible {
+  transform: translateY(-3px);
+}
+.g4:active {
+  transform: scale(0.98);
+}
+.g4-light {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #030304;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.g4-light i {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #34343a, #18181b 70%);
+}
+.g4-light i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.g4-light .red::after {
+  background: radial-gradient(circle at 35% 30%, #ffb3a8, #ff1a0a 45%, #a00000 100%);
+  box-shadow: 0 0 14px rgba(255, 26, 10, 0.7);
+  opacity: 1;
+}
+.g4-light .green::after {
+  background: radial-gradient(circle at 35% 30%, #c9ffd9, #22e06b 45%, #0b7a33 100%);
+  box-shadow: 0 0 16px rgba(34, 224, 107, 0.75);
+}
+.g4:hover .g4-light .red::after,
+.g4:focus-visible .g4-light .red::after,
+.g4.is-running .g4-light .red::after {
+  opacity: 0;
+}
+.g4:hover .g4-light .green::after,
+.g4:focus-visible .g4-light .green::after {
+  opacity: 1;
+}
+.g4.is-running .g4-light .green::after {
+  opacity: 1;
+  animation: g4-go 0.18s steps(2) infinite;
+}
+@keyframes g4-go {
+  50% { opacity: 0.3; }
+}
+.g4-word {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+.g4-word small {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+.g4-word .closed { color: #ff5a4a; }
+.g4-word .open { display: none; color: #2ee66b; }
+.g4:hover .g4-word .closed,
+.g4:focus-visible .g4-word .closed,
+.g4.is-running .g4-word .closed { display: none; }
+.g4:hover .g4-word .open,
+.g4:focus-visible .g4-word .open,
+.g4.is-running .g4-word .open { display: inline; }
+.g4-word b {
+  font: italic 900 clamp(38px, 5.6vh, 48px) / 0.9 Saira, sans-serif;
+  font-variation-settings: 'wdth' 100;
+  text-transform: uppercase;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  .ty-head,
+  .ty-right,
+  .ty-switch,
+  .ty-role,
+  .ty-left .ty-lbl {
+    display: none;
+  }
+  .ty-left {
+    top: 20px;
+    right: var(--edge);
+    width: auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ty-what {
+    font-size: 18px !important;
+  }
+  .ty-name {
+    bottom: 150px;
+  }
+  .ty--1 .ty-first,
+  .ty--1 .ty-last { font-size: 40px; }
+  .ty--2 .ty-first,
+  .ty--2 .ty-last { font-size: 64px; }
+  .ty--3 .ty-first,
+  .ty--3 .ty-last { font-size: 40px; }
+  .ty--4 .ty-first { font-size: 56px; }
+  .ty--4 .ty-last { font-size: 44px; }
+  .ty-go {
+    left: var(--edge);
+    right: var(--edge);
+    bottom: 16px;
+  }
+  .g1,
+  .g2,
+  .g4 {
+    width: 100%;
+  }
+  .g1 {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .g1-rig {
+    gap: 5px;
+    padding: 6px;
+  }
+  .g1-pod {
+    padding: 5px 0;
+    gap: 4px;
+  }
+  .g1-pod i {
+    width: 12px;
+    height: 12px;
+  }
+  .g1-foot {
+    padding: 0 6px 0 4px;
+  }
+  .g1-foot small {
+    display: none;
+  }
+  .g2 {
+    padding: 10px 14px 12px;
+  }
+  .g2-word b {
+    font-size: 44px;
+  }
+  .g3 {
+    width: 100%;
+    justify-items: center;
+    padding: 14px 20px;
+  }
+  .g3-key {
+    display: none;
+  }
+  .g3-word {
+    font-size: 32px;
+  }
+  .ty--2 .ty-name {
+    bottom: 168px;
+  }
+  .ty--3 .ty-name {
+    bottom: 132px;
+  }
+  .ty .lx-driver {
+    height: 64%;
+    bottom: 110px;
+  }
+}

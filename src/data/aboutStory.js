@@ -12,7 +12,7 @@ export const skills = [
 */
 export const glance = [
   { k: 'Team led', v: '140+', s: 'Alumni & outreach council' },
-  { k: 'On LinkedIn', v: '1.5M+', s: 'UX breakdown impressions' },
+  { k: 'On LinkedIn', v: '2M+', s: 'UX breakdown impressions' },
   { k: 'On Instagram', v: '2.8M+', s: 'Design & AI reel views' },
   { k: 'Education', v: 'B.Tech ’26', s: 'Computer Science, VIIT' },
 ]

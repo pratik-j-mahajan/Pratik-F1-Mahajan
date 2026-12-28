@@ -67,7 +67,8 @@ export function CardStack({ items, label = 'Case studies', fade = 'veil' }) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <section ref={section} className="sk" style={{ height: `${N * 100}svh` }} aria-label={label}>
+    <section ref={section} className="sk" style={{ height: `${N * 100}svh` }} aria-labelledby="sk-title">
+      <h1 id="sk-title" className="sr-only">{label}</h1>
       <div className="sk-stage">
         <Backdrop />
         <BigPos pos={pos} N={N} />

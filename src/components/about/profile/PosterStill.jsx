@@ -99,7 +99,7 @@ export default function PosterStill() {
         <Link to="/contact">Contact</Link>
       </nav>
       <p className="ps-t ps-proof">
-        <Lines of={['1.5M+ LinkedIn', 'impressions']} />
+        <Lines of={['2M+ LinkedIn', 'impressions']} />
       </p>
       <p className="ps-t ps-into">
         <Lines of={poster.into} />

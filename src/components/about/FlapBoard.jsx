@@ -14,7 +14,7 @@ const PAGES = [
     ['Focus', 'UX · UI · Visual'],
   ],
   [
-    ['Reach', '1M+ impressions'],
+    ['Reach', '2M+ impressions'],
     ['Status', 'Gate open'],
   ],
 ]

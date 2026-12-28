@@ -7,6 +7,8 @@ export default function Navbar() {
   // only home, the map and projects use this bar; every other page (About, Case study, Content,
   // Contact, Resume, the 404) is full-screen with its own header
   if (!['/', '/map'].includes(pathname)) return null
+  // the Darkroom trial (?home=darkroom) carries its own nav
+  if (pathname === '/' && new URLSearchParams(window.location.search).get('home') === 'darkroom') return null
 
   const home = pathname === '/'
   // The map keeps only the white strip — its logo lives in the sidebar

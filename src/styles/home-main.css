@@ -1,0 +1,1073 @@
+/* ?home=m1 … m3 — three upgrades of the Game menu home (?home=r3, kept as the reference).
+   m1 Lights out (broadcast)  · m2 Title screen  · m3 Pit wall */
+
+/* ---------- the room: brighter red that still falls into shadow ---------- */
+.mx .mx-bg {
+  background: radial-gradient(82% 96% at 50% 16%, #ff3a1c 0%, #f31400 20%, #dc0900 42%, #a80400 66%, #520000 88%, #260000 100%);
+}
+.mx--3 .mx-bg {
+  background: radial-gradient(86% 100% at 50% 12%, #ff5532 0%, #ff1d05 18%, #e60b00 40%, #b20500 64%, #560000 88%, #260000 100%);
+}
+.mx .lx-spot {
+  opacity: 0.85;
+}
+.mx .lx-num {
+  color: rgba(70, 0, 0, 0.2);
+}
+.mx .mx-fade {
+  height: 40%;
+  background: linear-gradient(180deg, transparent 0%, rgba(40, 0, 0, 0.55) 36%, rgba(20, 0, 0, 0.92) 72%, #120000 100%);
+}
+.mx .lx-vignette {
+  background: radial-gradient(140% 110% at 50% 30%, transparent 60%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+.mx-open {
+  display: inline-block;
+  padding: 3px 7px 2px;
+  border-radius: 3px;
+  background: #2ee66b;
+  color: #04140a;
+  font: 700 10.5px/1.2 'Titillium Web', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* the legend bar loads like a game screen before its keys appear */
+.mx-legend {
+  overflow: visible;
+}
+.mx-load {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: #ff1a0a;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: mx-load 1.2s 0.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes mx-load {
+  80% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* words of "what I do", revealed one after another */
+.mx-w {
+  display: inline-block;
+  animation: mx-word 0.55s var(--d, 0ms) var(--ease) both;
+}
+@keyframes mx-word {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+}
+
+/* scramble: the real word holds the space, the shuffling copy sits on top */
+.mx-scr {
+  position: relative;
+  display: block;
+  width: max-content;
+}
+.mx-scr-size {
+  visibility: hidden;
+}
+.mx-scr-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.mx-name {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--low);
+  z-index: 4;
+}
+.mx-name h1 {
+  margin: 0;
+}
+
+/* =====================================================================
+   1 · LIGHTS OUT — broadcast graphics: big outlined number, team radio, timing tower
+   ===================================================================== */
+.mx-name--1 {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.mx-06 {
+  flex: none;
+  width: min(10.6vw, 18.6vh);
+  margin-bottom: 0.4vh;
+  overflow: visible;
+  transform: skewX(-10deg);
+}
+.mx-06 text {
+  font: 900 150px Saira, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  fill: rgba(255, 255, 255, 0);
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+  animation: mx-draw 1.6s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards, mx-fill 0.6s 1.9s forwards;
+}
+@keyframes mx-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mx-fill {
+  to { fill: rgba(255, 255, 255, 0.14); }
+}
+.mx-name--1 h1 {
+  display: grid;
+  transform: skewX(-8deg);
+  transform-origin: 0 100%;
+}
+.mx-name--1 .mx-first {
+  font: 600 min(2.4vw, 4.2vh) / 1.1 'Titillium Web', sans-serif;
+  letter-spacing: 0.34em;
+}
+.mx-name--1 .mx-last {
+  font: 900 min(7.2vw, 12.4vh) / 0.88 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.01em;
+}
+
+/* team radio: what he does, in his own words, over the radio */
+.mx-radio {
+  position: absolute;
+  left: var(--edge);
+  top: calc(clamp(18px, 3vh, 28px) + 78px);
+  z-index: 3;
+  width: clamp(300px, 24vw, 360px);
+  margin: 0;
+  animation: st-in 0.7s 1.05s var(--ease) both;
+}
+.mx-radio figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #0e0e11;
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.mx-radio-tag {
+  padding: 4px 7px 3px;
+  background: #ff1a0a;
+  color: #fff;
+}
+.mx-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  margin-left: auto;
+}
+.mx-wave i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+  transform-origin: 50% 50%;
+  animation: mx-wave 0.9s calc(var(--i) * -71ms) ease-in-out infinite alternate;
+}
+@keyframes mx-wave {
+  from { transform: scaleY(0.18); }
+  to { transform: scaleY(1); }
+}
+/* the radio goes quiet once the message is through */
+.mx-radio .mx-wave i {
+  animation-iteration-count: 6;
+}
+.mx-radio blockquote {
+  margin: 0;
+  padding: 16px 18px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #111;
+  font: 600 clamp(19px, 2.7vh, 23px) / 1.3 'Titillium Web', sans-serif;
+  text-wrap: pretty;
+}
+.mx-radio .mx-w.is-mark {
+  padding: 0 4px;
+  background: #ff1a0a;
+  color: #fff;
+}
+
+/* timing tower */
+.mx-tower {
+  position: absolute;
+  right: var(--edge);
+  top: 15%;
+  z-index: 3;
+  width: clamp(330px, 25vw, 360px);
+}
+.mx-tower-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 3px;
+  padding: 11px 14px;
+  background: #0e0e11;
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  border-bottom: 3px solid #ff1a0a;
+  animation: st-in 0.6s 0.9s var(--ease) both;
+}
+.mx-tower-h img {
+  height: 13px;
+}
+.mx-tower ol {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-tower ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 74px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 14px 0 8px;
+  overflow: hidden;
+  background: rgba(12, 0, 0, 0.74);
+  animation: mx-row 0.55s calc(1s + var(--i) * 90ms) var(--ease) both;
+}
+/* each row flashes as it lands, like the tower updating */
+.mx-tower ol > li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: mx-flash 0.6s calc(1.15s + var(--i) * 90ms) ease-out;
+}
+@keyframes mx-row {
+  from { opacity: 0; transform: translateX(28px); }
+}
+@keyframes mx-flash {
+  0% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+.mx-pos {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  background: #fff;
+  color: #0e0e11;
+  font: 700 13px/1 'Titillium Web', sans-serif;
+}
+.mx-k {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.mx-v {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  font: 600 14.5px/1.2 'Titillium Web', sans-serif;
+  text-align: right;
+}
+.mx-v .st-mono {
+  font: 500 13px/1 'Roboto Mono', monospace;
+}
+.mx-v .lx-tools {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.mx-v .lx-tools img {
+  width: 16px;
+  height: 16px;
+}
+
+/* START · the gantry, with the F1 plate on the beam */
+.sg {
+  display: grid;
+  width: clamp(340px, 26vw, 380px);
+  padding: 0 0 14px;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #17171a, #0a0a0c);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 50px -22px #000;
+  transition: transform 0.25s var(--ease);
+}
+.sg:hover,
+.sg:focus-visible {
+  transform: translateY(-3px);
+}
+.sg:active {
+  transform: scale(0.98);
+}
+.sg-beam {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sg-beam img {
+  height: 12px;
+  opacity: 0.95;
+}
+.sg-rig {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 12px 12px 0;
+}
+.sg-pod {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 9px 0;
+  border-radius: 6px;
+  background: #050506;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.sg-pod i {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a3a3f, #18181b 70%);
+}
+.sg-pod i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3a8, #ff1a0a 42%, #a80000 100%);
+  box-shadow: 0 0 12px rgba(255, 26, 10, 0.7);
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+.sg:hover .sg-pod i::after,
+.sg:focus-visible .sg-pod i::after {
+  opacity: 1;
+  transition-delay: calc(var(--i) * 120ms);
+}
+.sg.is-running .sg-pod i::after {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.sg.is-running .sg-pod.on i::after {
+  opacity: 1;
+}
+.sg-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px 0;
+}
+.sg-foot b {
+  font: italic 900 clamp(30px, 4.4vh, 38px) / 1 Saira, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  text-transform: uppercase;
+}
+.sg-foot small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* =====================================================================
+   2 · TITLE SCREEN — the driver nameplate, a typed bio, tabbed info, PRESS START
+   ===================================================================== */
+.mx-name--2 h1 {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.mx-name--2 .mx-first {
+  font: 600 min(2.4vw, 4.2vh) / 1 'Titillium Web', sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  animation: st-fade 0.6s 0.65s both;
+}
+.mx-plate {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  color: #0e0e11;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+  font-size: min(6.4vw, 11vh);
+  animation: mx-plate 0.8s 0.7s var(--snap) both;
+}
+@keyframes mx-plate {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+}
+.mx-plate b {
+  display: grid;
+  place-items: center;
+  padding: 0 0.22em;
+  background: #e10600;
+  color: #fff;
+  font: italic 900 0.42em/1 Saira, sans-serif;
+}
+.mx-plate .mx-last {
+  padding: 0.06em 0.7em 0.02em 0.22em;
+  font: italic 900 1em/0.92 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  animation: mx-up 0.7s 1s var(--ease) both;
+}
+@keyframes mx-up {
+  from { opacity: 0; transform: translateY(30%); }
+}
+.mx-bio {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 38ch;
+  margin: 18px 0 0;
+  font: 600 clamp(17px, 2.4vh, 20px) / 1.4 'Titillium Web', sans-serif;
+  text-wrap: pretty;
+}
+.mx-bio-tag {
+  flex: none;
+  padding: 4px 7px 3px;
+  background: #0e0e11;
+  font: 700 10px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  translate: 0 -2px;
+}
+.mx-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin: 0 1px -0.14em;
+  background: #fff;
+  animation: mx-blink 0.9s steps(2) infinite;
+}
+.mx-caret.is-done {
+  animation: mx-blink 0.9s steps(2) 4 forwards;
+}
+@keyframes mx-blink {
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+.mx-ghost {
+  color: transparent;
+}
+
+/* tabbed driver info: Q / E switch like a game menu */
+.mx-tabbox {
+  position: absolute;
+  right: var(--edge);
+  top: 15%;
+  z-index: 3;
+  width: clamp(310px, 25vw, 360px);
+  background: rgba(12, 0, 0, 0.7);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  animation: st-in 0.8s 1s var(--ease) both;
+}
+.mx-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px repeat(3, 1fr) 38px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.mx-tabs kbd {
+  justify-self: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #0e0e11;
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  opacity: 1;
+}
+.mx-tabs button {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.55);
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.mx-tabs button[aria-selected='true'],
+.mx-tabs button:hover {
+  color: #fff;
+}
+.mx-tabs-bar {
+  position: absolute;
+  left: 38px;
+  bottom: -1px;
+  width: calc((100% - 76px) / 3);
+  height: 3px;
+  background: #ff1a0a;
+  transform: translateX(calc(var(--t) * 100%));
+  transition: transform 0.32s var(--snap);
+}
+.mx-panel {
+  min-height: 236px;
+  padding: 6px 16px 14px;
+  animation: mx-panel 0.32s var(--ease) both;
+}
+@keyframes mx-panel {
+  from { opacity: 0; transform: translateX(10px); }
+}
+.mx-panel dl {
+  margin: 0;
+}
+.mx-panel dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.mx-panel dl > div:last-child {
+  border-bottom: 0;
+}
+.mx-panel dt {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.mx-panel dd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font: 600 15px/1.2 'Titillium Web', sans-serif;
+  text-align: right;
+}
+.mx-panel dd .st-mono {
+  font: 500 13px/1 'Roboto Mono', monospace;
+}
+.mx-toolgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-toolgrid li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  font: 600 14px/1 'Titillium Web', sans-serif;
+}
+.mx-toolgrid img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.mx-toolgrid li:last-child img {
+  filter: brightness(0) invert(1);
+}
+.mx-contact {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+}
+.mx-contact p {
+  margin: 0 0 6px;
+  font: 600 15px/1.3 'Titillium Web', sans-serif;
+}
+.mx-contact a {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 700 15px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.mx-contact a:hover {
+  background: #fff;
+  color: #0e0e11;
+}
+.mx-tabs button:focus-visible,
+.mx-contact a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* START · title screen lockup */
+.sx {
+  display: grid;
+  gap: 14px;
+  width: clamp(330px, 25vw, 370px);
+  padding: 18px 22px 18px;
+  border: 0;
+  background: rgba(10, 0, 0, 0.72);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  box-shadow: inset 3px 0 0 #ff1a0a;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.sx-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sx-top img {
+  height: clamp(26px, 3.8vh, 32px);
+  transition: filter 0.2s;
+}
+.sx-lights {
+  display: flex;
+  gap: 6px;
+}
+.sx-lights i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 0.08s;
+}
+.sx-press {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: italic 900 clamp(22px, 3.2vh, 27px) / 1 Saira, sans-serif;
+  font-variation-settings: 'wdth' 110;
+  text-transform: uppercase;
+  animation: mx-press 1.8s 2.4s ease-in-out infinite;
+}
+.sx-press kbd {
+  height: 26px;
+  min-width: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: #fff;
+  color: #0e0e11;
+  font: 700 14px/1 'Titillium Web', sans-serif;
+  font-style: normal;
+  opacity: 1;
+}
+@keyframes mx-press {
+  50% { opacity: 0.4; }
+}
+.sx:hover,
+.sx:focus-visible,
+.sx.is-running {
+  background: #fff;
+  color: #0e0e11;
+}
+.sx:hover .sx-top img,
+.sx:focus-visible .sx-top img,
+.sx.is-running .sx-top img {
+  filter: brightness(0);
+}
+.sx:hover .sx-press,
+.sx:focus-visible .sx-press,
+.sx.is-running .sx-press {
+  animation: none;
+}
+.sx:hover .sx-press kbd,
+.sx:focus-visible .sx-press kbd {
+  background: #e10600;
+  color: #fff;
+}
+.sx:hover .sx-lights i,
+.sx:focus-visible .sx-lights i {
+  background: #ff1a0a;
+  transition-delay: calc(var(--i) * 110ms);
+}
+.sx.is-running .sx-lights i {
+  background: #ddd8d0;
+  transition-delay: 0s;
+}
+.sx.is-running .sx-lights i.on {
+  background: #ff1a0a;
+}
+.sx:active {
+  transform: scale(0.98);
+}
+
+/* =====================================================================
+   3 · PIT WALL — the line said out loud, a name that drops in letter by letter, the pit board
+   ===================================================================== */
+.mx-say {
+  max-width: 25ch;
+  margin: 0 0 22px;
+  font: 500 clamp(20px, 3vh, 26px) / 1.28 Poppins, sans-serif;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.78);
+  text-wrap: pretty;
+}
+.mx-say .is-mark {
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(transparent 62%, rgba(255, 26, 10, 0.95) 62%, rgba(255, 26, 10, 0.95) 92%, transparent 92%);
+}
+.mx-name--3 h1 {
+  display: grid;
+  transform: skewX(-8deg);
+  transform-origin: 0 100%;
+}
+.mx-name--3 .mx-first {
+  font: 600 min(2.4vw, 4.2vh) / 1.1 'Titillium Web', sans-serif;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  animation: st-fade 0.6s 0.6s both;
+}
+.mx-name--3 .mx-last {
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  font: 900 min(7.4vw, 12.6vh) / 0.9 Saira, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.01em;
+}
+.mx-name--3 .mx-last span {
+  display: block;
+  animation: mx-drop 0.75s calc(700ms + var(--i) * 55ms) var(--snap) both;
+}
+@keyframes mx-drop {
+  from { transform: translateY(105%); }
+}
+.mx-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  min-width: 100%;
+  margin: 12px 0 0;
+  padding: 7px 14px 6px 0;
+  background: linear-gradient(90deg, #e10600, #e10600 70%, transparent);
+  font: 700 11px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transform-origin: 0 50%;
+  animation: mx-grow 0.8s 1.15s var(--snap) both;
+}
+.mx-bar b {
+  padding: 5px 8px 4px;
+  background: #fff;
+  color: #e10600;
+  font: italic 900 12px/1 Saira, sans-serif;
+  letter-spacing: 0.02em;
+}
+.mx-bar i {
+  width: 14px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+}
+@keyframes mx-grow {
+  from { transform: scaleX(0); }
+}
+
+/* the pit board: lines slot in one by one */
+.mx-pit {
+  position: absolute;
+  right: var(--edge);
+  top: 15%;
+  z-index: 3;
+  width: clamp(300px, 24vw, 350px);
+  padding: 14px 16px 16px;
+  border-radius: 6px;
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 0 0 6px #18181b, 0 30px 60px -30px #000;
+  animation: st-in 0.7s 0.9s var(--ease) both;
+}
+.mx-pit-h {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  padding: 4px 4px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.mx-pit-h .st-mono {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.mx-pit ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 600px;
+}
+.mx-pit > ul > li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font: 800 clamp(19px, 2.7vh, 23px) / 1 Saira, sans-serif;
+  font-variation-settings: 'wdth' 100;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  transform-origin: 50% 0;
+  animation: mx-flip 0.55s calc(1.05s + var(--i) * 110ms) var(--ease) both;
+}
+.mx-pit > ul > li:last-child {
+  border-bottom: 0;
+}
+@keyframes mx-flip {
+  from { opacity: 0; transform: rotateX(-90deg); }
+}
+.mx-pit small {
+  font: 700 9.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.mx-pit > ul > li.is-go {
+  color: #2ee66b;
+}
+.mx-pit-tools .lx-tools {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+.mx-pit-tools .lx-tools img {
+  width: 18px;
+  height: 18px;
+}
+
+/* START · a pad button: F1 logo, START, the A button */
+.sp3 {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 12px;
+  width: clamp(340px, 26vw, 380px);
+  padding: 16px 20px 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0e0e11;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.9);
+  transition: color 0.25s, transform 0.16s ease-out;
+}
+.sp3-fill {
+  position: absolute;
+  inset: 0;
+  background: #e10600;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.45s var(--snap);
+}
+.sp3 > :not(.sp3-fill) {
+  position: relative;
+}
+.sp3-logo {
+  height: 22px;
+  transition: filter 0.25s;
+}
+.sp3-word {
+  display: grid;
+  gap: 6px;
+}
+.sp3-word small {
+  font: 700 10.5px/1 'Titillium Web', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e10600;
+  transition: color 0.25s;
+}
+.sp3-word b {
+  font: italic 900 clamp(36px, 5.4vh, 46px) / 0.86 Saira, sans-serif;
+  font-variation-settings: 'wdth' 112;
+  text-transform: uppercase;
+}
+.sp3-a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0e0e11;
+  color: #fff;
+  font: 700 18px/1 'Titillium Web', sans-serif;
+  transition: background 0.25s, color 0.25s;
+}
+.sp3-lights {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.sp3-lights i {
+  height: 5px;
+  border-radius: 3px;
+  background: #e6e1d9;
+  transition: background 0.08s;
+}
+.sp3:hover .sp3-fill,
+.sp3:focus-visible .sp3-fill,
+.sp3.is-running .sp3-fill {
+  transform: none;
+}
+.sp3:hover,
+.sp3:focus-visible,
+.sp3.is-running {
+  color: #fff;
+}
+.sp3:hover .sp3-logo,
+.sp3:focus-visible .sp3-logo,
+.sp3.is-running .sp3-logo {
+  filter: brightness(0) invert(1);
+}
+.sp3:hover .sp3-word small,
+.sp3:focus-visible .sp3-word small {
+  color: rgba(255, 255, 255, 0.85);
+}
+.sp3:hover .sp3-a,
+.sp3:focus-visible .sp3-a {
+  background: #fff;
+  color: #e10600;
+}
+.sp3:hover .sp3-lights i,
+.sp3:focus-visible .sp3-lights i {
+  background: #fff;
+  transition-delay: calc(0.2s + var(--i) * 110ms);
+}
+.sp3.is-running .sp3-lights i {
+  background: rgba(255, 255, 255, 0.3);
+  transition-delay: 0s;
+}
+.sp3.is-running .sp3-lights i.on {
+  background: #fff;
+}
+.sp3:active {
+  transform: scale(0.98);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  .mx .rf-crumb,
+  .mx-tower,
+  .mx-tabbox,
+  .mx-pit,
+  .mx .rf-season,
+  .mx .lx-num {
+    display: none;
+  }
+  .mx .mx-name {
+    bottom: calc(var(--legend) + 128px);
+    right: var(--edge);
+  }
+  .mx-name--1 .mx-last,
+  .mx-name--3 .mx-last {
+    font-size: 48px;
+  }
+  .mx-name--1 .mx-first,
+  .mx-name--2 .mx-first,
+  .mx-name--3 .mx-first {
+    font-size: 16px;
+  }
+  .mx-06 {
+    width: 74px;
+  }
+  .mx-plate {
+    font-size: 40px;
+  }
+  .mx-radio {
+    top: 16px;
+    right: var(--edge);
+    width: auto;
+  }
+  .mx-radio blockquote {
+    padding: 12px 14px;
+    font-size: 17px;
+  }
+  .mx-bio {
+    display: block;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .mx-bio-tag {
+    display: none;
+  }
+  .mx-say {
+    margin-bottom: auto;
+    font-size: 19px;
+  }
+  .mx .mx-name--3 {
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .mx .mx-name--1 {
+    bottom: calc(var(--legend) + 190px);
+  }
+  .mx .lx-driver {
+    height: 62%;
+    bottom: calc(var(--legend) + 96px);
+  }
+  .sg,
+  .sx,
+  .sp3 {
+    width: 100%;
+  }
+  .sg-rig {
+    gap: 5px;
+    padding: 8px 8px 0;
+  }
+  .sg-pod {
+    padding: 5px 0;
+    gap: 4px;
+  }
+  .sg-pod i {
+    width: 12px;
+    height: 12px;
+  }
+  .sg-foot {
+    padding: 8px 12px 0;
+  }
+  .sg-foot b {
+    font-size: 28px;
+  }
+  .sp3 {
+    padding: 12px 16px;
+  }
+  .sp3-word b {
+    font-size: 34px;
+  }
+  .sp3-lights {
+    display: none;
+  }
+}

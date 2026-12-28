@@ -8,7 +8,7 @@ import { Rise } from '../../reveal.jsx'
   About, first section — three takes, each built on one real F1 moment (trial: ?about=new&top=1..3,
   or &top=all to see them in a row). Calm pages, white space, one red; every fact is real.
     1 · Pit board    — the board the team holds over the pit wall, in its shorthand, with a plain
-                       translation under it (MAH P06 DSGN · PUNE IST · +1.5M IMPR · BOX BOX OPEN)
+                       translation under it (MAH P06 DSGN · PUNE IST · +2M IMPR · BOX BOX OPEN)
     2 · The signing  — an official driver-signing announcement with a blank slot for the visitor's
                        team, the terms, and a signature
     3 · Photo finish — the real photo crossing the line, stretched like a photo-finish frame,
@@ -78,7 +78,7 @@ function usePitBoard() {
   const boards = [
     { rows: ['MAH', 'P06', 'DSGN'], say: 'Mahajan, car 06 — product designer.' },
     { rows: ['PUNE', 'IST', time.replace(':', '.')], say: `Based in Pune, India. It’s ${time} there right now.` },
-    { rows: ['+1.5M', 'IMPR', 'LNKD'], say: 'His UX breakdowns have passed 1.5M impressions on LinkedIn.' },
+    { rows: ['+2M', 'IMPR', 'LNKD'], say: 'His UX breakdowns have passed 2M impressions on LinkedIn.' },
     { rows: ['BOX', 'BOX', 'OPEN'], say: 'Box, box: he’s open to product design roles. Come in.' },
   ]
   const [i, setI] = useState(0)

@@ -1,0 +1,48 @@
+/* ?home=v2 — the live home with the name wall behind the driver (replaces the 06).
+   Same wall as the white studio page (?home=sb): Saira Black, wide, bleeding off both
+   edges near the top, wiping up into view. Here in a deep red shade of the stage. */
+.home--v2 .hero-wall-wrap {
+  position: absolute;
+  /* inside the page margins: the left text edge to the right panel edge */
+  left: calc(72 * var(--u));
+  right: calc(75 * var(--u));
+  top: calc(26 * var(--u));
+  will-change: transform;
+  pointer-events: none;
+}
+.home--v2 .hero-wall {
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  font-family: 'Saira', sans-serif;
+  font-weight: 900;
+  /* the whole word fills the space between the margins (it is 5.42em wide) */
+  font-size: calc((100vw - 147 * var(--u)) / 5.42);
+  line-height: 0.8;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  /* one flat tone, a step deeper than the stage red: no gradient, no glow */
+  color: rgba(120, 0, 0, 0.16);
+  animation: v2-wall 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+@keyframes v2-wall {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the name stays in the sporty face, but upright */
+.home--v2 .hero-name span {
+  transform: none;
+}
+
+/* phone: sized to sit whole behind the head, where the 06 was */
+@media (max-width: 760px) {
+  .home--v2 .hero-wall-wrap { left: 16px; right: 16px; top: 34%; }
+  .home--v2 .hero-wall { font-size: calc((100vw - 32px) / 5.42); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home--v2 .hero-wall { animation: none; }
+}

@@ -4,11 +4,18 @@ import { Link, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
 import useParallax from '../hooks/useParallax.js'
 import { LiveHud, LiveTower } from '../components/home/Live.jsx'
+import { NameBehind, NameHeroUI } from '../components/home/NameHero.jsx'
 import AuraBackdrop from '../components/home/AuraBackdrop.jsx'
 import GarageBackdrop from '../components/home/GarageBackdrop.jsx'
 import HyperBackdrop from '../components/home/HyperBackdrop.jsx'
 import StyleBackdrop from '../components/home/StyleBackdrop.jsx'
 import '../styles/home-start.css'
+import '../styles/home-v2.css'
+import '../styles/home-font.css'
+import '../styles/home-car.css'
+import HeroCar from '../components/home/studio/HeroCar.jsx'
+import { NewName, NewInfo, NewDock, NewIntro, NewRadio } from '../components/home/NewHero.jsx'
+import GarageSet from '../components/home/GarageSet.jsx'
 
 // which background the hero uses: 'hyper' (night tunnel at race speed — floors it on START),
 // 'aura' (glowing colour fields), 'garage' (pit garage drawn in code) or 'photo' (the
@@ -84,12 +91,27 @@ const rise = (delay) => ({
   transition: { duration: 0.9, delay, ease },
 })
 
-export default function Home() {
+// variant: undefined = the main home; 'name' = trial with one big name across the bottom (?home=name)
+export default function Home({ variant }) {
+  const v2 = variant === 'v2'
+  // trial ?home=font: one upright font (Titillium Web) for the whole page and nav, the name in
+  // upright Saira at the live size and place, START unchanged. The name font loads only on this trial.
+  const carDemo = variant === 'car' // trial ?home=car: the font demo with the RB22 turning behind the driver in place of the 06
+  const fontDemo = variant === 'font' || carDemo
+  const bigName = variant === 'name'
+  const garage = variant === 'garage' // trial ?home=garage: ?home=new inside a minimal F1 garage
+  const fresh = variant === 'new' || garage // trial ?home=new: the stage cleared, name behind the head
   const parallax = useParallax(BG_SHIFT)
   const race = useRaceStart()
   // depth: the driver drifts less than the background, so he stands in front of it
   const driverX = useTransform(parallax.x, (v) => v * 0.45)
   const driverY = useTransform(parallax.y, (v) => v * 0.45)
+
+  useEffect(() => {
+    if (!fontDemo) return
+    document.documentElement.classList.add('hf')
+    return () => document.documentElement.classList.remove('hf')
+  }, [fontDemo])
 
   // the map is the next stop: fetch its full-quality image quietly once home has settled,
   // and again (high priority) the moment someone points at START — so it's cached by the time it opens
@@ -101,16 +123,16 @@ export default function Home() {
   // Enter starts the race (the page itself doesn't scroll, so this is the way in)
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key !== 'Enter' || e.target.closest?.('a, button, input, textarea')) return
+      if (bigName || e.key !== 'Enter' || e.target.closest?.('a, button, input, textarea')) return
       e.preventDefault()
       race.start()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [race])
+  }, [race, bigName])
 
   return (
-    <div className="home">
+    <div className={`home${v2 ? ' home--v2' : ''}${fontDemo ? ' home--font' : ''}${carDemo ? ' home--car' : ''}${bigName ? ' home--name' : ''}${fresh ? ' home--new' : ''}${garage ? ' home--garage' : ''}`}>
       <section className="hero" onMouseMove={parallax.onMouseMove} onMouseLeave={parallax.onMouseLeave}>
         {/* a light stream HUD over the stage: corner brackets and a REC timer */}
         <div className="hero-hud" aria-hidden="true">
@@ -148,6 +170,27 @@ export default function Home() {
             </motion.div>
           )}
 
+          {garage && (
+            <motion.div className="hero-bg nh-garage" aria-hidden="true" style={{ x: parallax.x, y: parallax.y }}>
+              <GarageSet />
+            </motion.div>
+          )}
+
+          {v2 && (
+            <motion.div className="hero-wall-wrap" aria-hidden="true" style={{ x: parallax.x, y: parallax.y }}>
+              {/* the same name wall as the white studio page (?home=sb), in a red shade */}
+              <p className="hero-wall">Mahajan</p>
+            </motion.div>
+          )}
+
+          {carDemo && <motion.div className="hero-studio" aria-hidden="true" style={{ x: parallax.x, y: parallax.y }} />}
+          {carDemo && (
+            <motion.div className="hero-car-wrap" aria-hidden="true" style={{ x: parallax.x, y: parallax.y }}>
+              <HeroCar />
+            </motion.div>
+          )}
+
+          {!v2 && !carDemo && (
           <motion.p
             className="hero-number"
             aria-hidden="true"
@@ -158,6 +201,10 @@ export default function Home() {
           >
             06
           </motion.p>
+          )}
+
+          {bigName && <NameBehind />}
+          {fresh && <NewName />}
 
           <motion.div className="hero-driver" style={{ x: driverX, y: driverY }} {...rise(0.2)}>
             <img src="/images/driver.webp" alt="Pratik Mahajan" fetchPriority="high" />
@@ -166,6 +213,10 @@ export default function Home() {
           {/* the floor: the background's own red rises across the full width over the photo's base */}
           <span className="hero-floor" aria-hidden="true" />
 
+          {fresh && <NewInfo />}
+          {fresh && <NewRadio />}
+
+          {!bigName && !fresh && (
           <motion.div className="hero-role" {...rise(0.35)}>
             <span className="hero-kerb" aria-hidden="true" />
             <p className="hero-country">
@@ -191,30 +242,38 @@ export default function Home() {
               </span>
             </p>
           </motion.div>
+          )}
 
           {/* a race quietly running: onboard readout on the left, timing tower on the right */}
-          <motion.div className="hero-live-hud" {...rise(0.55)}>
-            <LiveHud />
-          </motion.div>
-          <motion.div className="hero-live-tower" {...rise(0.6)}>
-            <LiveTower />
-          </motion.div>
+          {!bigName && !fresh && (
+            <>
+              <motion.div className="hero-live-hud" {...rise(0.55)}>
+                <LiveHud />
+              </motion.div>
+              <motion.div className="hero-live-tower" {...rise(0.6)}>
+                <LiveTower />
+              </motion.div>
 
-          <motion.h1 className="hero-name" {...rise(0.5)}>
-            <span>Pratik</span>
-            <span>Mahajan</span>
-          </motion.h1>
+              <motion.h1 className="hero-name" {...rise(0.5)}>
+                <span>Pratik</span>{' '}
+                <span>Mahajan</span>
+              </motion.h1>
 
-          {/* driver spec, in timing-screen type */}
-          <motion.dl className="hero-spec" {...rise(0.45)}>
-            {SPEC.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </motion.dl>
+              {/* driver spec, in timing-screen type */}
+              <motion.dl className="hero-spec" {...rise(0.45)}>
+                {SPEC.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </motion.dl>
+            </>
+          )}
 
+          {bigName && <NameHeroUI />}
+
+          {!bigName && (
           <motion.div className={`hero-card hero-card--pad${race.running ? ' is-starting' : ''}`} {...rise(0.65)}>
             {/* START: the white pad. Hover turns it carbon and the five start bars light one by one;
                 clicking runs the real start (five lights, lights out, go) */}
@@ -253,8 +312,13 @@ export default function Home() {
               )}
             </p>
           </motion.div>
+          )}
+          {/* after START in the page, so hovering START can colour the bump (sibling rule) */}
+          {fresh && <NewDock />}
         </div>
+        {fresh && <NewIntro />}
       </section>
     </div>
   )
 }
+

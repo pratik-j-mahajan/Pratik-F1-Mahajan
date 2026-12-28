@@ -129,7 +129,7 @@ export function Facts({ items: given }) {
   const items = given || [
     { k: 'Education', v: 'B.Tech, Computer Science', s: `${profile.education.school.replace(', Pune', '')} · ’${profile.education.batch.slice(2)}` },
     { k: 'Based in', v: profile.base, s: 'Happy to work remote or on\u2011site' },
-    { k: 'On LinkedIn', v: '1M+ impressions', s: 'UX breakdowns of everyday apps' },
+    { k: 'On LinkedIn', v: '2M+ impressions', s: 'UX breakdowns of everyday apps' },
     { k: 'Currently', v: 'Designing', s: profile.now },
   ]
   return (

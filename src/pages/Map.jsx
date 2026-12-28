@@ -124,6 +124,8 @@ export default function Map() {
           ))}
       </motion.div>
 
+      <h1 className="sr-only">Circuit map: choose a section of Pratik Mahajan's portfolio</h1>
+
       {/* Left sidebar */}
       <aside className="map-sidebar">
         <div className="side-head">
