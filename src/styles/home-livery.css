@@ -775,3 +775,8 @@
 @media (prefers-reduced-motion: reduce) {
   .lv.lv--g7 .lv-start .hp, .lv.lv--g7 .lv-start .lv-pad::after { animation: none !important; }
 }
+
+/* g7 small text, matched to the rest of the site (Poppins for text, Saira for small numbers); headlines and
+   the big name keep their own faces */
+.lv--g7 .lv-co-l { font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 11.5px; letter-spacing: -0.005em; }
+.lv--g7 .lv-g-now, .lv--g7 .lv-g-val { font-family: 'Saira', sans-serif; font-weight: 800; font-variation-settings: 'wdth' 75; }
