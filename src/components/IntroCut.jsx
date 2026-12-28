@@ -3,8 +3,8 @@ import { useEffect, useRef } from 'react'
 /*
   Trial intros, picked with ?intro=a / b / c / d, drawn on one canvas.
   A black & white and B red: 3 s, laid out below. C (rapid fire) and D (slices) are black & white
-  variations on A with faster, harder edits that run behind the words for the full 3 s; then the
-  frame softly dissolves straight onto the landing page by 3.8 s. F (slices, in colour) is the site's intro.
+  variations on A with faster, harder edits that run behind the words until 1.9 s; then the
+  frame softly dissolves straight onto the landing page, 2.5 s in all. F (slices, in colour) is the site's intro.
   Fan-edit material only: free Pexels F1 photos (credits in design-concepts/intro-footage/CREDITS.md),
   graded black & white offline; nothing from the rest of the site.
   0.00–1.00  the intense part: hard cuts of F1 photos on a quickening beat, each one pushing and
@@ -30,10 +30,10 @@ const END = 3, SETTLE = 1, OUT = 2.45
 const TIME = {
   mono: { settle: SETTLE, site: 2.3, out: OUT, end: END },
   red: { settle: SETTLE, site: 2.3, out: OUT, end: END },
-  // C and D never settle on a still poster: the cuts run behind the words for the full 3 s, then the frame
-  // softly dissolves onto the site (mounted at 2.9 s) by 3.8 s
-  rapid: { settle: Infinity, site: 2.9, out: 3, end: 3.8 },
-  slice: { settle: Infinity, site: 2.9, out: 3, end: 3.8 },
+  // C and D never settle on a still poster: the cuts run behind the words until 1.9 s, then the frame
+  // softly dissolves onto the site (mounted at 1.8 s); 2.5 s in all
+  rapid: { settle: Infinity, site: 1.8, out: 1.9, end: 2.5 },
+  slice: { settle: Infinity, site: 1.8, out: 1.9, end: 2.5 },
 }
 const STRIPS = { rapid: true, slice: true } // these end with the site intro's strips instead of a split or a whip
 const PAPER = '#f1f0ec', INK = '#121212', NIGHT = '#0b0b0c', RED = '#e10600', CREAM = '#f6efe6'
@@ -609,7 +609,7 @@ const calm = (p) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p))
 
 // 7 soft dissolve: the frame melts into the site with a slight push in
 function dissolve(ctx, still, u) {
-  const w = still.width, h = still.height, p = calm(u / 0.8), k = 1 + 0.04 * p
+  const w = still.width, h = still.height, p = calm(u / 0.6), k = 1 + 0.04 * p
   ctx.globalAlpha = 1 - p
   ctx.drawImage(still, (w - w * k) / 2, (h - h * k) / 2, w * k, h * k)
   ctx.globalAlpha = 1
