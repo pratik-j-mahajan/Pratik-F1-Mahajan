@@ -780,3 +780,19 @@
    the big name keep their own faces */
 .lv--g7 .lv-co-l { font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 11.5px; letter-spacing: -0.005em; }
 .lv--g7 .lv-g-now, .lv--g7 .lv-g-val { font-family: 'Saira', sans-serif; font-weight: 800; font-variation-settings: 'wdth' 75; }
+
+/* g7 callouts, lighter and a touch smaller: a thinner frost, and each box scaled to 92% around the point
+   where its leader line meets it, so the lines stay attached */
+.lv--g7 .lv-co { --frost: rgba(255, 255, 255, 0.42); scale: 0.92;
+  background:
+    linear-gradient(var(--br), var(--br)) 0 0 / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 0 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--br), var(--br)) 100% 0 / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 100% 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--br), var(--br)) 0 100% / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 0 100% / 1.5px 12px no-repeat,
+    linear-gradient(var(--br), var(--br)) 100% 100% / 12px 1.5px no-repeat, linear-gradient(var(--br), var(--br)) 100% 100% / 1.5px 12px no-repeat,
+    var(--frost);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.lv--g7 .lv-co--1 { transform-origin: 126px 100%; }
+.lv--g7 .lv-co--2 { transform-origin: 72px 100%; }
+.lv--g7 .lv-co--3 { transform-origin: 0 40px; }
+.lv--g7 .lv-co--4 { transform-origin: 160px 100%; }
+.lv--g7 .lv-co--5 { transform-origin: 150px 100%; }
