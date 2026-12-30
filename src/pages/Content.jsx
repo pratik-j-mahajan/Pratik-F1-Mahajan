@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LINKEDIN_PROFILE, author, posts, season } from '../data/content.js'
 import BackButton from '../components/BackButton.jsx'
+import useFontsIn from '../hooks/useFontsIn.js'
 import '../styles/cases.css'
 import '../styles/content.css'
 import '../styles/content-gridtimes.css'
@@ -43,8 +44,9 @@ function countUp(el) {
 }
 
 // marks each section / post with .is-in as it scrolls into view, so the effects play where the reader is
-function useInView() {
+function useInView(on) {
   useEffect(() => {
+    if (!on) return
     const els = [...document.querySelectorAll('.gt, .gtf-fold, .gtf-hd, .gtf-post, .gtf-end')]
     els.forEach((el) => el.classList.remove('is-in'))
     const io = new IntersectionObserver(
@@ -66,15 +68,17 @@ function useInView() {
       io.disconnect()
       mo.disconnect()
     }
-  }, [])
+  }, [on])
 }
 
 export default function Content() {
   const [scrolled, setScrolled] = useState(false)
-  useInView()
+  // the page shows once its fonts are in (at most 0.8 s), so the headline and columns never jump
+  const fonts = useFontsIn()
+  useInView(fonts)
 
   return (
-    <div className="cw lk np">
+    <div className={`cw lk np${fonts ? ' is-fonts' : ''}`}>
       <header className={`cw-nav${scrolled ? ' is-scrolled' : ''}`}>
         <div className="cw-nav-left">
           <BackButton />
@@ -90,7 +94,7 @@ export default function Content() {
         </nav>
       </header>
 
-      <Hero />
+      <Hero on={fonts} />
       <Feed />
       <BackPage />
     </div>
@@ -106,10 +110,10 @@ const num = (v) => parseFloat(v.replace(/[^\d.]/g, '')) * (/K/.test(v) ? 1e3 : 1
 // the headline figure counts up from 0.0 to 2 million+ when the page opens (the box is sized to the
 // widest count, "0.0 million+", while it runs, then settles on the final figure)
 const HEADLINE_TO = parseFloat(HEADLINE_FIGURE)
-function HeadlineCount() {
+function HeadlineCount({ on }) {
   const [n, setN] = useState(() => (reduced() ? HEADLINE_TO : 0))
   useEffect(() => {
-    if (reduced()) return
+    if (reduced() || !on) return
     let raf
     const t0 = performance.now() + 300
     const step = (now) => {
@@ -119,7 +123,7 @@ function HeadlineCount() {
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [])
+  }, [on])
   const done = n >= HEADLINE_TO
   return (
     <i className={`gt-count${done ? ' is-done' : ''}`} aria-hidden="true">
@@ -182,7 +186,7 @@ function InBadge() {
   return <img className="gt-in" src="/images/content/linkedin-badge.svg" alt="" />
 }
 
-function Hero() {
+function Hero({ on }) {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   const peak = Math.max(...season.weekly)
   const peakAt = season.weekly.indexOf(peak)
@@ -231,7 +235,7 @@ function Hero() {
         <article className="gt-front">
           <div className="gt-story">
             <h1 id="gt-title" aria-label={`${author.name} crosses ${HEADLINE_FIGURE} million impressions on LinkedIn`}>
-              {author.name} crosses <HeadlineCount /> impressions on LinkedIn
+              {author.name} crosses <HeadlineCount on={on} /> impressions on LinkedIn
             </h1>
             <p className="gt-deck">The Pune product designer’s short posts on everyday UX problems keep climbing — and he is only getting started.</p>
             <p className="gt-by gt-lbl">

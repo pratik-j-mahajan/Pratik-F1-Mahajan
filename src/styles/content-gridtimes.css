@@ -256,3 +256,9 @@
 .gtb-clock b, .gt-count-run { font-variant-numeric: tabular-nums; }
 .gtb-clock b { font-weight: 800; color: var(--red); }
 .gtf-pg .gt-dl-live { width: 6px; height: 6px; background: #ff3b30; }
+
+/* Content and Instagram wait for their fonts (at most 0.8 s, see useFontsIn) so the type never jumps
+   when the real fonts arrive; then the page fades in */
+.cw.np:not(.is-fonts) > *, .cw.igt-page:not(.is-fonts) > * { visibility: hidden; }
+.cw.np.is-fonts > *, .cw.igt-page.is-fonts > * { animation: gt-fonts-in 0.3s ease-out; }
+@keyframes gt-fonts-in { from { opacity: 0; } }

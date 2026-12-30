@@ -142,6 +142,8 @@ const VIEWS = {
   d2: { ...L1, view: { pos: [0, 0.74, 9.45], look: [0, 0.5, 0] } },
 }
 const STILL = { l2: 'l2', e3: 'l2', l1a: 'l1a', l1c: 'l1c', d2: 'd2' }
+// phones keep the still: the car is small there, and the 3D would cost ~6 MB and a long set-up freeze
+const NO_3D = window.matchMedia('(max-width: 760px)').matches
 let modelBytes
 const loadModel = () => (modelBytes ||= fetch('/models/rb22/rb22-hero.glb').then((r) => r.arrayBuffer()))
 
@@ -164,8 +166,10 @@ if (KINDS.includes(BOOT)) {
   const still = new Image()
   still.fetchPriority = 'high'
   still.src = `/images/livery/rb22-${STILL[BOOT] || 'l1'}.webp`
-  loadModel()
-  import('../components/home/studio/rb22.js')
+  if (!NO_3D) {
+    loadModel()
+    import('../components/home/studio/rb22.js')
+  }
   if (BOOT !== 'l2') loadFont()
 }
 
@@ -188,6 +192,7 @@ function Car({ kind }) {
   const v = STILL[kind] || 'l1'
   useEffect(() => {
     if (img.current?.complete) setReady(true)
+    if (NO_3D) return
     let alive = true
     let stage
     const bytes = loadModel()

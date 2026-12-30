@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profile, insights, reels, latestPosts, nowPosts, featured, reelUrl, postUrl, compact, floorCompact } from '../data/instagram.js'
 import { author } from '../data/content.js'
 import BackButton from '../components/BackButton.jsx'
+import useFontsIn from '../hooks/useFontsIn.js'
 import '../styles/cases.css'
 import '../styles/content.css'
 import '../styles/content-gridtimes.css'
@@ -800,8 +801,10 @@ function PortalB() {
 }
 
 export default function InstagramTimes() {
+  // the page shows once its fonts are in (at most 0.8 s), so the lead story never jumps
+  const fonts = useFontsIn()
   return (
-    <div className={`cw lk${UI === 'a' ? ' igt-white' : ''}`}>
+    <div className={`cw lk igt-page${UI === 'a' ? ' igt-white' : ''}${fonts ? ' is-fonts' : ''}`}>
       <header className="cw-nav">
         <div className="cw-nav-left">
           <BackButton />
