@@ -200,9 +200,9 @@ function Car({ kind }) {
     whenIntroGone()
       .then(() => import('../components/home/studio/rb22.js'))
       // the camera leans a touch with the pointer, so the car reads as a real object (off with reduced motion);
-      // on g7 the car turns a little further with the pointer, rises on its springs (with the camera tipping
-      // slightly over it) when the pointer goes up, and squats a touch on its springs when it goes down
-      .then(({ mount }) => mount(host.current, { drag: false, exposure: 1.05, parallax: true, buffer: bytes, ...VIEWS[v], ...(kind === 'g7' && { leanTurn: 0.12, leanTilt: 0.04, leanSquat: 0.025, leanRise: 0.03 }) }))
+      // on g7 the car turns a little further with the pointer, the camera tips a touch over or under it with the
+      // pointer's height, and the body rides on its springs over the wheels: up lets them out, down presses them in
+      .then(({ mount }) => mount(host.current, { drag: false, exposure: 1.05, parallax: true, buffer: bytes, ...VIEWS[v], ...(kind === 'g7' && { leanTurn: 0.12, leanTilt: 0.04, leanRide: 0.032 }) }))
       .then((s) => {
         if (!alive) return s.dispose()
         stage = s

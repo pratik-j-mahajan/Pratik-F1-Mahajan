@@ -107,8 +107,23 @@ export async function mount(el, opts = {}) {
   const pivot = new THREE.Group()
   scene.add(pivot)
   pivot.add(car)
-  if (opts.reflect) pivot.add(mirror(car, opts.reflect, opts.reflectFade))
+  const ghost = opts.reflect ? mirror(car, opts.reflect, opts.reflectFade) : null
+  if (ghost) pivot.add(ghost)
   pivot.rotation.y = opts.turn || 0
+  // opts.leanRide: the body rides on its springs with the pointer's height, over wheels that stay on the floor.
+  // Everything but the wheels (discs, hubs, tyre walls) moves into its own group, kept where it was.
+  const WHEEL = /disc|wheel_hub|sidewall|tyre|tire/i
+  const rig = (src) => {
+    const g = new THREE.Group()
+    pivot.add(g)
+    pivot.updateMatrixWorld(true)
+    const parts = []
+    src.traverse((o) => o.isMesh && !WHEEL.test(o.material?.name || '') && parts.push(o))
+    parts.forEach((o) => g.attach(o))
+    return g
+  }
+  const body = opts.leanRide ? rig(car) : null
+  const bodyGhost = body && ghost ? rig(ghost) : null
 
   const cam = new THREE.PerspectiveCamera(opts.fov || 28, w / h, 0.1, 100)
   cam.position.set(...v.pos)
@@ -127,14 +142,10 @@ export async function mount(el, opts = {}) {
     // k: 0 at the start of the intro, 1 when settled
     const d = 1 + 0.3 * (1 - k)
     const p = base.clone().multiplyScalar(d).applyAxisAngle(new THREE.Vector3(0, 1, 0), lean.x * (opts.leanTurn ?? 0.07))
-    // opts.leanSquat: the pointer's upper half tips the camera a touch over the car; its lower half presses the car
-    // down on its springs instead (a small squash from the floor), so it reads like the suspension loading up
-    const up = opts.leanSquat ? Math.min(0, lean.y) : lean.y
-    p.y += 0.18 * (1 - k) + up * 0.14
+    // the camera rises and dips a touch with the pointer's height
+    p.y += 0.18 * (1 - k) + lean.y * 0.14
     // opts.leanTilt: the camera also tips a touch over or under the car with the pointer's height (radians)
-    if (opts.leanTilt) p.applyAxisAngle(new THREE.Vector3().crossVectors(p, cam.up).normalize(), up * opts.leanTilt)
-    // opts.leanRise: the upper half also lifts the car on its springs (a small stretch from the floor)
-    if (opts.leanSquat) pivot.scale.y = 1 - Math.max(0, lean.y) * opts.leanSquat - up * (opts.leanRise || 0)
+    if (opts.leanTilt) p.applyAxisAngle(new THREE.Vector3().crossVectors(p, cam.up).normalize(), lean.y * opts.leanTilt)
     cam.position.copy(look).add(p)
     cam.lookAt(look)
     if (intro) {
@@ -147,6 +158,18 @@ export async function mount(el, opts = {}) {
   pose(intro ? 0 : 1)
   let dirRaf = 0
   let k = intro ? 0 : 1
+  // the suspension: pointer up lets the springs out (the body rises), pointer down presses them in (it dips);
+  // a damped spring, so the body overshoots a touch and settles like a car on its dampers
+  const ride = { h: 0, v: 0, t: 0, to: 0 }
+  const suspend = (now) => {
+    const dt = ride.t ? Math.min(0.05, (now - ride.t) / 1000) : 1 / 60
+    ride.t = now
+    ride.to = -lean.ty * opts.leanRide * (lean.ty < 0 ? 1 : 0.7)
+    ride.v += (70 * (ride.to - ride.h) - 9 * ride.v) * dt
+    ride.h += ride.v * dt
+    body.position.y = ride.h
+    if (bodyGhost) bodyGhost.position.y = -ride.h
+  }
   const tick = (now) => {
     if (intro && k < 1) {
       if (!intro.t0) intro.t0 = now
@@ -154,10 +177,13 @@ export async function mount(el, opts = {}) {
     }
     lean.x += (lean.tx - lean.x) * 0.06
     lean.y += (lean.ty - lean.y) * 0.06
+    if (body) suspend(now)
     pose(k)
     renderer.render(scene, cam)
-    const moving = k < 1 || Math.abs(lean.tx - lean.x) > 0.0005 || Math.abs(lean.ty - lean.y) > 0.0005
+    const riding = body && (Math.abs(ride.v) > 0.0002 || Math.abs(ride.to - ride.h) > 0.00005)
+    const moving = k < 1 || riding || Math.abs(lean.tx - lean.x) > 0.0005 || Math.abs(lean.ty - lean.y) > 0.0005
     dirRaf = moving ? requestAnimationFrame(tick) : 0
+    if (!dirRaf) ride.t = 0
   }
   const wake = () => { if (!dirRaf) dirRaf = requestAnimationFrame(tick) }
   const dirAc = new AbortController()
