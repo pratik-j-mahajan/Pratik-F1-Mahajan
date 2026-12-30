@@ -22,7 +22,7 @@ const PICK = Q.get('intro')
 const LIVE = !['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'old'].includes(PICK)
 // endings: the live intro washes to white (12); the trials C–K dissolve (7); &out=1…12 picks another (&out=0: the strips)
 const EXIT = Q.has('out') ? +Q.get('out') : LIVE ? 12 : 7
-const WORD = LIVE ? '#ff2b1c' : '#f6f5f0'
+const WORD = '#f6f5f0' // the words stay white
 // the site's intro is F; ?intro=a…e show the other trials, ?intro=g…j four more edits on F's timing, ?intro=old the earlier red F1 intro
 export const INTRO_CUT = PICK === 'old' ? null
   : { a: 'mono', b: 'red', c: 'rapid', d: 'slice', e: 'rapid', f: 'slice', g: 'tri', h: 'window', i: 'mosaic', j: 'flash', k: 'epic' }[PICK] || 'slice'
