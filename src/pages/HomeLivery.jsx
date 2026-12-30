@@ -202,7 +202,7 @@ function Car({ kind }) {
       // the camera leans a touch with the pointer, so the car reads as a real object (off with reduced motion);
       // on g7 the car turns a little further with the pointer, the camera tips a touch over or under it with the
       // pointer's height, and the body rides on its springs over the wheels: up lets them out, down presses them in
-      .then(({ mount }) => mount(host.current, { drag: false, exposure: 1.05, parallax: true, buffer: bytes, ...VIEWS[v], ...(kind === 'g7' && { leanTurn: 0.12, leanTilt: 0.028, leanLift: 0.1, leanRide: 0.044 }) }))
+      .then(({ mount }) => mount(host.current, { drag: false, exposure: 1.05, parallax: true, buffer: bytes, ...VIEWS[v], ...(kind === 'g7' && { leanTurn: 0.12, leanTilt: 0.04, leanRide: 0.032 }) }))
       .then((s) => {
         if (!alive) return s.dispose()
         stage = s
