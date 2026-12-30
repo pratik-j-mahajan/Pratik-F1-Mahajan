@@ -5,61 +5,12 @@ import Intro from './components/Intro.jsx'
 import IntroCut, { INTRO_CUT } from './components/IntroCut.jsx'
 import Navbar from './components/Navbar.jsx'
 import { SectionTransitionProvider } from './components/SectionTransition.jsx'
-import HomeOriginal from './pages/Home.jsx'
-import HomePoster from './pages/HomePoster.jsx'
-import HomeTitle from './pages/HomeTitle.jsx'
-import HomeName from './pages/HomeName.jsx'
-import HomeDarkroom from './pages/HomeDarkroom.jsx'
-import HomeClash from './pages/HomeClash.jsx'
-import HomeNew from './pages/HomeNew.jsx'
-import HomeGarage from './pages/HomeGarage.jsx'
-import HomePole from './pages/HomePole.jsx'
-import HomeStage from './pages/HomeStage.jsx'
-import HomeStudio from './pages/HomeStudio.jsx'
-import HomePlayer from './pages/HomePlayer.jsx'
-import HomePro from './pages/HomePro.jsx'
 import HomeLivery from './pages/HomeLivery.jsx'
 
-// home pages while we compare: ?home=poster, ?home=title, ?home=name, ?home=darkroom or ?home=clash in the address; anything else shows the original
-const HOME_PICK = new URLSearchParams(window.location.search).get('home')
-// white-studio trials with the 3D RB22: ?home=sb (car launch), ?home=sd (driver select)
-// player-select trials: ?home=p1 (lock-in), ?home=p2 (grid walk), ?home=p3 (driver card)
-function HomePlayerPick() {
-  return <HomePlayer variant={HOME_PICK} />
-}
-// ?home=v2: the live home with MAHAJAN behind the driver in place of the 06
-function HomeV2Pick() {
-  return <HomeOriginal variant="v2" />
-}
-// ?home=font: the live home in one upright font, with a new name font
-// ?home=car: ?home=font with the RB22 turning behind the driver in place of the 06
-// ?home=l1 / ?home=l2: livery posters, the RB22 in front of a giant name on white
-// ?home=l1a / l1b / l1c: l1 with the driver photo in front (driver select, launch poster, race day red)
-// ?home=d1 / d2 / d3: l1 with the driver centred in focus and a rare low-signal glitch on the photo
-// ?home=e1 / e2 / e3: as d, no blur, the driver at the live home's size and place
-// ?home=g1: e1 made epic and a little game-like (driver-select HUD, name plate, depth on the pointer)
-// ?home=g2 / g3 / g4: g1 copies with more game feel (title screen, garage, start-light grid)
-// ?home=g7: g1 as a garage (car parts = skills, tools fitted, broadcast name banner)
-function HomeFontPick() {
-  return <HomeOriginal variant="font" />
-}
-function HomeCarPick() {
-  return <HomeOriginal variant="car" />
-}
-function HomeLiveryPick() {
-  return <HomeLivery variant={HOME_PICK} />
-}
-// the live home is g7 (the garage); ?home=old shows the earlier home
-function HomeLive() {
+// the home is the g7 garage (the trial homes picked with ?home= are no longer part of the site)
+function Home() {
   return <HomeLivery variant="g7" />
 }
-function HomeStudioPick() {
-  return <HomeStudio variant={HOME_PICK} />
-}
-function HomeStagePick() {
-  return <HomeStage variant={HOME_PICK} />
-}
-const Home = HOME_PICK === 'v2' ? HomeV2Pick : HOME_PICK === 'font' ? HomeFontPick : HOME_PICK === 'car' ? HomeCarPick : ['l1', 'l2', 'l1a', 'l1b', 'l1c', 'd1', 'd2', 'd3', 'e1', 'e2', 'e3', 'g1', 'g2', 'g3', 'g4', 'g7'].includes(HOME_PICK) ? HomeLiveryPick : ['p1', 'p2', 'p3'].includes(HOME_PICK) ? HomePlayerPick : ['sb', 'sbr', 'sd'].includes(HOME_PICK) ? HomeStudioPick : HOME_PICK === 'poster' ? HomePoster : HOME_PICK === 'title' ? HomeTitle : HOME_PICK === 'name' ? HomeName : HOME_PICK === 'darkroom' ? HomeDarkroom : HOME_PICK === 'clash' ? HomeClash : HOME_PICK === 'new' ? HomeNew : HOME_PICK === 'garage' ? HomeGarage : HOME_PICK === 'pole' ? HomePole : HOME_PICK === 'pro' ? HomePro : ['select', 'hud', 'studio', 'cutscene', 't1', 't2', 't3', 't4', 'r1', 'r2', 'r3', 'r4', 'm1', 'm2', 'm3'].includes(HOME_PICK) ? HomeStagePick : HOME_PICK === 'old' ? HomeOriginal : HomeLive
 
 // Home loads with the app; every other page is its own download, fetched quietly in the
 // background once home is up — so the first screen is light and later pages still open instantly.
