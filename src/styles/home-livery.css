@@ -796,17 +796,3 @@
 .lv--g7 .lv-co--3 { transform-origin: 0 40px; }
 .lv--g7 .lv-co--4 { transform-origin: 160px 100%; }
 .lv--g7 .lv-co--5 { transform-origin: 150px 100%; }
-
-/* ---------- g7: the callouts come in after the intro ---------- */
-/* callouts: no fade on their wrapper (a fading parent switches off the frost blur, which then pops in);
-   the lines fade, and each box rises in on its own, one after another */
-.lv--g7 .lv-parts, .lv.lv--g7.is-in .lv-parts { opacity: 1; transition: none; }
-.lv--g7 .lv-lines { opacity: 0; }
-.lv--g7.is-go .lv-lines { opacity: 1; transition: opacity 0.6s ease 0.3s; }
-.lv--g7 .lv-co { visibility: hidden; }
-.lv--g7.is-go .lv-co { visibility: visible; animation: lv-co-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.35s + var(--i) * 80ms) backwards; }
-@keyframes lv-co-in { from { opacity: 0; translate: 0 8px; } }
-@media (prefers-reduced-motion: reduce) {
-  .lv--g7.is-go .lv-co { animation: lv-co-fade 0.4s ease 0.3s backwards; }
-  @keyframes lv-co-fade { from { opacity: 0; } }
-}

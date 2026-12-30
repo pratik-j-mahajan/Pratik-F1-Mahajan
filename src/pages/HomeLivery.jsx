@@ -295,7 +295,7 @@ function GarageParts() {
         </svg>
         <ul className="lv-cos" aria-label="Skills, shown as parts of the car">
           {PARTS.map((p) => (
-            <li key={p.n} className={`lv-co lv-co--${p.n}`} style={{ left: p.box[0], top: p.box[1], width: p.box[2], '--i': p.n - 1 }}>
+            <li key={p.n} className={`lv-co lv-co--${p.n}`} style={{ left: p.box[0], top: p.box[1], width: p.box[2] }}>
               <p className="lv-co-k"><span aria-hidden="true">{p.n}</span>{p.part}</p>
               <p className="lv-co-s">{p.skill}</p>
               <p className="lv-co-l">{p.line}</p>
@@ -488,13 +488,6 @@ export default function HomeLivery({ variant }) {
   const [box, k, gap] = useFit()
   useDepth(box, epic)
   const [shown, setShown] = useState(false)
-  // g7: the callouts come in only once the intro has gone
-  const [go, setGo] = useState(false)
-  useEffect(() => {
-    let alive = true
-    whenIntroGone().then(() => alive && requestAnimationFrame(() => alive && setGo(true)))
-    return () => { alive = false }
-  }, [])
 
   useEffect(() => {
     const t = setTimeout(() => setShown(true), 1500)
@@ -517,7 +510,7 @@ export default function HomeLivery({ variant }) {
   }, [race])
 
   return (
-    <main className={`hero lv lv--${drv ? 'drv' : kind}${ctr ? ' lv--ctr' : ''}${live ? ' lv--live' : ''}${epic ? ' lv--epic' : ''}${duo ? ' lv--duo' : ''} lv--${kind}${glitch ? ' is-glitch' : ''}${shown ? ' is-in' : ''}${go ? ' is-go' : ''}`} ref={box} style={{ '--k': k, '--gap': `${gap}px` }}>
+    <main className={`hero lv lv--${drv ? 'drv' : kind}${ctr ? ' lv--ctr' : ''}${live ? ' lv--live' : ''}${epic ? ' lv--epic' : ''}${duo ? ' lv--duo' : ''} lv--${kind}${glitch ? ' is-glitch' : ''}${shown ? ' is-in' : ''}`} ref={box} style={{ '--k': k, '--gap': `${gap}px` }}>
       <div className="lv-art">
         <div className="lv-gloss" aria-hidden="true" />
         {/* g7: a deep white garage behind the scene (ceiling lights and floor running back behind the driver) */}
