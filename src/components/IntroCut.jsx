@@ -35,9 +35,11 @@ const TIME = {
   mono: { settle: SETTLE, site: 2.3, out: OUT, end: END },
   red: { settle: SETTLE, site: 2.3, out: OUT, end: END },
   // C and D never settle on a still poster: the cuts run behind the words until 1.9 s, then the frame
-  // softly dissolves onto the site (mounted at 1.8 s) over 0.9 s; 2.8 s in all
+  // softly dissolves onto the site (mounted at 1.8 s) over 0.9 s; 2.8 s in all. The site's intro washes to
+  // white and only starts to clear at 2.26 s, so the site mounts at 2.15 s there: the car slides in and the
+  // home comes in as the white clears, as on the first garage home
   rapid: { settle: Infinity, site: 1.8, out: 1.9, end: 2.8 },
-  slice: { settle: Infinity, site: 1.8, out: 1.9, end: 2.8 },
+  slice: { settle: Infinity, site: LIVE ? 2.15 : 1.8, out: 1.9, end: 2.8 },
 }
 for (const k of ['tri', 'window', 'mosaic', 'flash', 'epic']) TIME[k] = TIME.slice
 const STRIPS = { rapid: true, slice: true, tri: true, window: true, mosaic: true, flash: true, epic: true } // these end with the site intro's strips instead of a split or a whip
