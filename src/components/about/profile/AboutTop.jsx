@@ -93,6 +93,97 @@ function usePitBoard() {
 
 function BoardFace({ pit, className = '' }) {
   const { b, i, setHold } = pit
+  const hover = { onMouseEnter: () => setHold(true), onMouseLeave: () => setHold(false), 'aria-hidden': 'true' }
+  const look = (className.match(/bd--(\d+)/) || [])[1]
+  // 9 · pit-wall notification, like a phone alert
+  if (look === '9') return (
+    <div className={`bx bx--nt ${className}`} {...hover}>
+      <span className="bx-app"><img src="/images/f1-logo-white.svg" alt="" /></span>
+      <span className="bx-body" key={i}><span className="bx-top"><b>Pit wall</b><span>now</span></span><span className="bx-txt">{b.say}</span></span>
+    </div>
+  )
+  // 10 · die-cut sticker
+  if (look === '10') return (
+    <div className={`bx bx--st ${className}`} {...hover}>
+      <span className="bx-stk" key={i}><small>06 · Mahajan</small>{b.rows.map((r) => <b key={r}>{r}</b>)}</span>
+    </div>
+  )
+  // 13 · paddock pass ticket: red band, barcode stub
+  if (look === '13') return (
+    <div className={`bx bx--tk bx--t13 ${className}`} {...hover}>
+      <span className="bx-tr" key={i}><span className="t-band">Paddock pass · 2026</span>{b.rows.map((r, ri) => <b key={r} className={ri === 1 ? 'is-red' : ''}>{r}</b>)}</span>
+      <span className="bx-tl"><span className="t-bar" /><small>No. 06</small></span>
+    </div>
+  )
+  // 14 · upright ticket: admit-one stub on top
+  if (look === '14') return (
+    <div className={`bx bx--t14 ${className}`} {...hover}>
+      <span className="t-top"><small>Admit one</small><b>Car 06</b></span>
+      <span className="t-main" key={i}>{b.rows.map((r, ri) => <b key={r} className={ri === 1 ? 'is-red' : ''}>{r}</b>)}<small>Grand Prix · Pune</small></span>
+    </div>
+  )
+  // 15 · navy ticket with a red stub
+  if (look === '15') return (
+    <div className={`bx bx--tk bx--t15 ${className}`} {...hover}>
+      <span className="bx-tl"><small>Car</small><b>06</b></span>
+      <span className="bx-tr" key={i}><small>Pit board · Mahajan</small>{b.rows.map((r, ri) => <b key={r} className={ri === 1 ? 'is-red' : ''}>{r}</b>)}</span>
+    </div>
+  )
+  // 16 · boarding-pass ticket
+  if (look === '16') return (
+    <div className={`bx bx--t16 ${className}`} {...hover}>
+      <span className="t-hd"><b>06</b> Race pass</span>
+      <span className="t-route" key={i}><span><small>From</small><b>PNQ</b><i>Pune</i></span><em>→</em><span><small>To</small><b>{b.rows[2]}</b><i>{b.rows[0]} · {b.rows[1]}</i></span></span>
+      <span className="t-foot"><span><small>Driver</small>Mahajan</span><span><small>Seat</small>Product design</span></span>
+    </div>
+  )
+  // 11 · race ticket stub
+  if (look === '11') return (
+    <div className={`bx bx--tk ${className}`} {...hover}>
+      <span className="bx-tl"><small>Car</small><b>06</b></span>
+      <span className="bx-tr" key={i}><small>Pit board</small>{b.rows.map((r, ri) => <b key={r} className={ri === 1 ? 'is-red' : ''}>{r}</b>)}</span>
+    </div>
+  )
+  // 12 · mini sectors
+  if (look === '12') return (
+    <div className={`bx bx--ms ${className}`} {...hover}>
+      <span className="bx-hd"><b>06</b> Mahajan</span>
+      <span className="bx-secs">{b.rows.map((r, ri) => <span key={`${i}-${ri}`} style={{ '--d': `${ri * 0.1}s` }}><i>S{ri + 1}</i><b>{r}</b></span>)}</span>
+    </div>
+  )
+  // 5 · broadcast lower third: one horizontal bar
+  if (look === '5') return (
+    <div className={`bx bx--lt ${className}`} {...hover}>
+      <span className="bx-no">06</span>
+      <span className="bx-main" key={i}><b>{b.rows[0]}</b><span>{b.rows.slice(1).map((r) => <em key={r}>{r}</em>)}</span></span>
+    </div>
+  )
+  // 6 · timing tower: three rows with positions
+  if (look === '6') return (
+    <div className={`bx bx--tw ${className}`} {...hover}>
+      <span className="bx-hd"><b>06</b> Mahajan · live</span>
+      {b.rows.map((r, ri) => (
+        <span key={`${i}-${ri}`} className="bx-row" style={{ '--d': `${ri * 0.08}s` }}><i>{ri + 1}</i><u />{r}</span>
+      ))}
+    </div>
+  )
+  // 7 · team radio: waveform + the message
+  if (look === '7') return (
+    <div className={`bx bx--rd ${className}`} {...hover}>
+      <span className="bx-hd"><span className="bx-wave">{Array.from({ length: 9 }, (_, k) => <i key={k} style={{ '--k': k }} />)}</span>Team radio · car 06</span>
+      <span className="bx-msg" key={i}>“{b.rows.join(' · ')}”</span>
+    </div>
+  )
+  // 8 · split-flap: every letter on its own flap
+  if (look === '8') return (
+    <div className={`bx bx--sf ${className}`} {...hover}>
+      {b.rows.map((r, ri) => (
+        <span key={`${i}-${ri}`} className={`bx-line${ri === 1 ? ' is-red' : ''}`}>
+          {[...r.padEnd(4, ' ')].slice(0, 4).map((ch, ci) => <i key={ci} style={{ '--d': `${ri * 0.1 + ci * 0.06}s` }}>{ch}</i>)}
+        </span>
+      ))}
+    </div>
+  )
   return (
     <div className={`at-pit-board ${className}`} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} aria-hidden="true">
       <span className="at-pit-plate">
@@ -577,12 +668,197 @@ const UX_TERMS = [
   ['Available', 'Now'],
 ]
 
+
+// trial switches (?card, ?right, ?board, ?left) only work on localhost; the live site always shows the final design
+const trial = (k) => (import.meta.env.DEV ? new URLSearchParams(window.location.search).get(k) : null)
+
+// trial card designs for the light driver card: /about?card=1..6 (local exploration only)
+const CARD = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18'].includes(trial('card'))
+  ? trial('card') : null
+function CardDecor({ c }) {
+  if (c === '13') return (<>
+    <span className="cm-no">06</span>
+    <span className="cm-strip"><b>Pratik Mahajan</b><i>Product designer</i></span>
+  </>)
+  if (c === '14') return (<>
+    <span className="cm-big">06</span>
+    <span className="cm-cap"><b>Pratik Mahajan</b><i>Product designer · Pune, India</i></span>
+  </>)
+  if (c === '15') return (<>
+    <span className="cm-band" />
+    <span className="cm-strip"><b>Pratik Mahajan</b><i>No. 06 · Product designer</i></span>
+  </>)
+  if (c === '16') return (<>
+    <span className="cm-halo" />
+    <span className="cm-strip"><b><em>06</em> Pratik Mahajan</b><i>Product designer</i></span>
+  </>)
+  if (c === '17') return (<>
+    <span className="cm-ok">Verified driver</span>
+    <span className="cm-facts"><span><i>Role</i><b>Product designer</b></span><span><i>Studied</i><b>B.Tech CSE ’26</b></span><span><i>Status</i><b><u />Open to roles</b></span></span>
+  </>)
+  if (c === '18') return (<>
+    <span className="cm-mat" />
+    <span className="cm-under"><i>Pratik Mahajan · No. 06</i><i>Pune · 2026</i></span>
+  </>)
+  if (c === '7') return (<>
+    <svg className="cd-helmet" viewBox="0 0 100 112" preserveAspectRatio="none"><path className="r" d="M-5 70 C 25 50, 55 95, 105 52 L 105 74 C 60 110, 30 66, -5 90 Z" /><path className="n" d="M-5 94 C 30 72, 60 112, 105 80 L 105 86 C 60 116, 30 78, -5 100 Z" /></svg>
+    <span className="cd-hno">06</span>
+    <span className="cd-hname">P. Mahajan</span>
+  </>)
+  if (c === '8') return (<>
+    <span className="cd-nose" />
+    <span className="cd-noseno">06</span>
+    <span className="cd-spons"><i>Product design</i><i>UX · UI · Visual</i></span>
+  </>)
+  if (c === '9') return (<>
+    <span className="cd-stitch" />
+    <span className="cd-patch cd-patch--no"><b>06</b></span>
+    <span className="cd-patch cd-patch--flag"><i /><i /><i /></span>
+    <span className="cd-belt"><b>Pratik</b> Mahajan</span>
+  </>)
+  if (c === '10') return (<>
+    <span className="cd-step"><b>1</b></span>
+    <span className="cd-step cd-step--2"><b>2</b></span>
+    <span className="cd-step cd-step--3"><b>3</b></span>
+    <span className="cd-p1"><i>Classified</i><b>P1</b></span>
+  </>)
+  if (c === '11') return (<>
+    <span className="cd-mast"><b>Grand Prix</b><i>Official programme · No. 06 · 2026</i></span>
+    <span className="cd-lines"><i>Inside</i><b>The designer who fixes where people get stuck</b></span>
+    <span className="cd-price">Pune · India</span>
+  </>)
+  if (c === '12') return (<>
+    <span className="cd-check" />
+    <span className="cd-fin"><i>Finish</i><b>Pratik Mahajan</b><em>06</em></span>
+  </>)
+  if (c === '1') return (<>
+    <span className="cd-dots" />
+    <span className="cd-flag">IND</span>
+    <span className="cd-plate"><b>Pratik</b><b>Mahajan</b><i>Product designer · 2026</i></span>
+  </>)
+  if (c === '2') return (<>
+    <span className="cd-word">MAHAJAN</span>
+    <span className="cd-no">06</span>
+    <span className="cd-side">Pratik Mahajan · Pune, India</span>
+  </>)
+  if (c === '3') return (<>
+    <span className="cd-frame" />
+    <span className="cd-badge"><b>06</b><i>No.</i></span>
+    <span className="cd-slant"><b>Pratik Mahajan</b><i>Product designer</i></span>
+    <span className="cd-chrome" />
+  </>)
+  if (c === '4') return (<>
+    <span className="cd-hole" />
+    <span className="cd-head"><b>Paddock</b><i>All access · 2026</i></span>
+    <span className="cd-pass"><span><i>Name</i><b>Pratik Mahajan</b></span><span><i>Role</i><b>Product designer</b></span><span className="cd-bar" /></span>
+  </>)
+  if (c === '5') return (<>
+    <span className="cd-grid" />
+    <svg className="cd-line" viewBox="0 0 100 112" preserveAspectRatio="none"><path d="M-5 92 C 20 92, 22 60, 40 58 S 70 70, 74 40 S 90 12, 105 14" /></svg>
+    <span className="cd-tel"><span><i>Sector</i><b>S1 · UX</b></span><span><i>Sector</i><b>S2 · UI</b></span><span><i>Sector</i><b>S3 · Visual</b></span></span>
+    <span className="cd-tag">Live · car 06</span>
+  </>)
+  return (<>
+    <span className="cd-ring" />
+    <span className="cd-ring cd-ring--2" />
+    <span className="cd-arc">Product design · UX · UI · Visual · Product design · UX · UI · Visual ·</span>
+    <span className="cd-name6"><b>06</b> Pratik Mahajan</span>
+  </>)
+}
+
+// trial right sides (local exploration only): /about?right=1..4
+const RIGHT = ['1', '2', '3', '4'].includes(trial('right'))
+  ? trial('right') : null
+const CUT = '/images/content/pratik-blue-cut-clean.webp'
+function RightAlt({ r }) {
+  if (r === '1') return (
+    <div className="rt rt--arch">
+      <div className="rt-arch"><img src={CUT} alt="Pratik Mahajan" width="1190" height="1497" /></div>
+      <div className="rt-cap"><span><i className="rt-dot" />Open to product design roles</span><span>2026 season</span></div>
+    </div>
+  )
+  if (r === '2') return (
+    <div className="rt rt--entry">
+      <div className="rt-doc">
+        <div className="rt-dh"><div><b>Entry form · 2026 season</b><span>Product design championship</span></div><em>06</em></div>
+        <img className="rt-ph" src="/images/about/pratik-blue-garden.jpg" alt="Pratik Mahajan" width="960" height="1286" />
+        <dl className="rt-f">
+          <div><dt>Driver</dt><dd>Pratik Mahajan</dd></div>
+          <div><dt>Discipline</dt><dd>UX · UI · Visual</dd></div>
+          <div><dt>Base</dt><dd>Pune, India</dd></div>
+          <div><dt>Licence</dt><dd>B.Tech CSE ’26, VIIT</dd></div>
+          <div><dt>Available from</dt><dd>Now</dd></div>
+        </dl>
+        <div className="rt-st"><span>Entry no. 06 · page 1 of 1</span><span className="rt-stamp">Accepted<small>Open to roles</small></span></div>
+      </div>
+    </div>
+  )
+  if (r === '3') return (
+    <div className="rt rt--bento">
+      <div className="rt-t rt-me"><img src={CUT} alt="Pratik Mahajan" width="1190" height="1497" /><span className="rt-cap1"><i className="rt-dot" />Open to roles</span></div>
+      <div className="rt-t rt-06"><span>Car number</span><b>06</b></div>
+      <div className="rt-t rt-fx"><div><span>Focus</span><b>UX · UI · Visual</b></div><div><span>Studied</span><b>B.Tech CSE ’26</b></div><div><span>Works</span><b>Remote or on‑site</b></div></div>
+    </div>
+  )
+  return (
+    <div className="rt rt--weekend">
+      <div className="rt-arch rt-arch--sm"><img src={CUT} alt="Pratik Mahajan" width="1190" height="1497" /></div>
+      <ol className="rt-wk">
+        <li><span><b>Fri</b> · Practice</span><strong>Watch</strong><p>Find where real users stop.</p></li>
+        <li><span><b>Sat</b> · Qualifying</span><strong>Design</strong><p>Test and cut to one simple fix.</p></li>
+        <li><span><b>Sun</b> · Race</span><strong>Ship</strong><p>Clean screens, ready to build.</p></li>
+      </ol>
+    </div>
+  )
+}
+
+// trial pit-board looks (local only): /about?board=1..4
+const BOARD = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16'].includes(trial('board')) ? trial('board') : null
+
+// trial left sides that match the ticket card (local only): /about?left=1..3
+const LEFT = ['1', '2', '3'].includes(trial('left')) ? trial('left') : '2'
+const RESUME_DL = (
+  <a className="prx-btn prx-btn--solid lf-res" href={RESUME} download="Pratik-Mahajan-Resume.pdf">
+    Download résumé
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10" /></svg>
+  </a>
+)
+const FACTS = [['Base', 'Pune, India'], ['Education', 'B.Tech CSE ’26'], ['Available', 'Now']]
+function LeftAlt({ l }) {
+  if (l === '1') return (<>
+    <Rise className="lf-act" play delay={0.22}>
+      {RESUME_DL}
+      <Link className="lf-tkbtn" to="/contact"><span className="lf-tkbtn-s">Pit lane</span><span className="lf-tkbtn-m">Say hello →</span></Link>
+    </Rise>
+    <Rise as="dl" className="lf-facts" play delay={0.3}>
+      {FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+    </Rise>
+    <Rise className="lf-open" play delay={0.34}><Open /></Rise>
+  </>)
+  if (l === '2') return (<>
+    <Rise className="lf-act" play delay={0.22}>{RESUME_DL}<Open /></Rise>
+    <Rise className="lf-sigtk" play delay={0.3}>
+      <span className="lf-sigtk-a"><small>Signed · No. 06</small><span className="at-sig" aria-hidden="true">Pratik</span><i>Pratik Mahajan</i></span>
+      <Link className="lf-sigtk-b" to="/contact" aria-label="Countersign: say hello on the contact page"><small>Countersign</small><span className="lf-you">Your signature here</span><i>Say hello →</i></Link>
+    </Rise>
+  </>)
+  return (<>
+    <Rise as="dl" className="lf-facts lf-facts--list" play delay={0.22}>
+      {FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+    </Rise>
+    <Rise className="lf-act" play delay={0.3}>
+      {RESUME_DL}
+      <Link className="lf-link" to="/contact">Say hello <span aria-hidden="true">→</span></Link>
+    </Rise>
+    <Rise className="lf-open" play delay={0.34}><Open /></Rise>
+  </>)
+}
+
 function SignedCardUx() {
   const pit = usePitBoard()
   const { b, i } = pit
-  const tilt = useTilt()
   return (
-    <section className="at at--sc at--ux" aria-label="About Pratik">
+    <section className={`at at--sc at--ux${LEFT ? ` lf lf--${LEFT}` : ''}`} aria-label="About Pratik">
       <div className="at-sc-copy">
         <Rise as="p" className="at-kicker at-lbl ux-kick" play delay={0.05}>
           <Tag /> From the pit wall
@@ -596,6 +872,7 @@ function SignedCardUx() {
         <Rise as="p" className="at-lead ux-lead" play delay={0.18}>
           I find where people get stuck in everyday apps, then design the simple fix.
         </Rise>
+        {LEFT ? <LeftAlt l={LEFT} /> : (<>
         <Rise className="ux-act" play delay={0.22}>
           <Actions noHello />
           <Open />
@@ -618,20 +895,23 @@ function SignedCardUx() {
             </span>
           </Link>
         </Rise>
+        </>)}
       </div>
 
+      {RIGHT ? <div className="ux-stage rt-stage"><RightAlt r={RIGHT} /></div> : (
       <div className="at-sc-stage ux-stage">
-        <div className="at-sc-tilt" ref={tilt}>
-          <div className="at-sc-card">
+        <div className="at-sc-tilt">
+          <div className={`at-sc-card ux-card${CARD ? ` ux-card--c${CARD}` : ''}`}>
             <span className="at-sc-clip" aria-hidden="true">
+              {CARD && <CardDecor c={CARD} />}
               <span className="at-sc-num">06</span>
             </span>
-            <img className="at-sc-me" src="/images/about/pratik-dark.webp" alt="Pratik Mahajan" width="1214" height="1521" />
+            <img className="at-sc-me" src="/images/content/pratik-blue-cut-clean.webp" alt="Pratik Mahajan" width="1190" height="1497" />
             <span className="at-sc-autograph" aria-hidden="true">
               Pratik
             </span>
           </div>
-          <BoardFace pit={pit} className="at-sc-board" />
+          <BoardFace pit={pit} className={`at-sc-board bd bd--${BOARD || '14'}`} />
         </div>
         <div className="at-pit-say at-sc-say" aria-live="off">
           <span className="at-lbl">Pit board, in plain words</span>
@@ -639,6 +919,7 @@ function SignedCardUx() {
           <BoardDots pit={pit} />
         </div>
       </div>
+      )}
     </section>
   )
 }
