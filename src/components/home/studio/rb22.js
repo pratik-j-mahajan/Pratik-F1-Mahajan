@@ -142,8 +142,8 @@ export async function mount(el, opts = {}) {
     // k: 0 at the start of the intro, 1 when settled
     const d = 1 + 0.3 * (1 - k)
     const p = base.clone().multiplyScalar(d).applyAxisAngle(new THREE.Vector3(0, 1, 0), lean.x * (opts.leanTurn ?? 0.07))
-    // the camera rises and dips a touch with the pointer's height
-    p.y += 0.18 * (1 - k) + lean.y * 0.14
+    // the camera rises and dips a touch with the pointer's height (opts.leanLift, in metres)
+    p.y += 0.18 * (1 - k) + lean.y * (opts.leanLift ?? 0.14)
     // opts.leanTilt: the camera also tips a touch over or under the car with the pointer's height (radians)
     if (opts.leanTilt) p.applyAxisAngle(new THREE.Vector3().crossVectors(p, cam.up).normalize(), lean.y * opts.leanTilt)
     cam.position.copy(look).add(p)
