@@ -18,12 +18,16 @@ import { useEffect, useRef } from 'react'
 */
 const Q = new URLSearchParams(window.location.search)
 const PICK = Q.get('intro')
-// endings for C–F: the soft dissolve (7) unless another trial is picked with &out=1…12 (&out=0: the strips)
-const EXIT = Q.has('out') ? +Q.get('out') : 7
-// the site's intro is F; ?intro=a…e show the other trials, ?intro=old the earlier red F1 intro
-export const INTRO_CUT = PICK === 'old' ? null : { a: 'mono', b: 'red', c: 'rapid', d: 'slice', e: 'rapid', f: 'slice' }[PICK] || 'slice'
-// E and F are C and D in colour: the same edits on colour grades of the same photos
-const COLOR = PICK === 'e' || PICK === 'f' || !PICK || !['a', 'b', 'c', 'd'].includes(PICK)
+// the site's intro (no ?intro): D's black-and-white slices, the words in red, ending in the white wash
+const LIVE = !['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'old'].includes(PICK)
+// endings: the live intro washes to white (12); the trials C–K dissolve (7); &out=1…12 picks another (&out=0: the strips)
+const EXIT = Q.has('out') ? +Q.get('out') : LIVE ? 12 : 7
+const WORD = LIVE ? '#ff2b1c' : '#f6f5f0'
+// the site's intro is F; ?intro=a…e show the other trials, ?intro=g…j four more edits on F's timing, ?intro=old the earlier red F1 intro
+export const INTRO_CUT = PICK === 'old' ? null
+  : { a: 'mono', b: 'red', c: 'rapid', d: 'slice', e: 'rapid', f: 'slice', g: 'tri', h: 'window', i: 'mosaic', j: 'flash', k: 'epic' }[PICK] || 'slice'
+// E–K are in colour: the same edits on colour grades of the same photos
+const COLOR = !LIVE && !['a', 'b', 'c', 'd'].includes(PICK)
 
 const END = 3, SETTLE = 1, OUT = 2.45
 // per look: when the intense part settles, when the site mounts, when the exit starts and when it ends
@@ -35,7 +39,8 @@ const TIME = {
   rapid: { settle: Infinity, site: 1.8, out: 1.9, end: 2.8 },
   slice: { settle: Infinity, site: 1.8, out: 1.9, end: 2.8 },
 }
-const STRIPS = { rapid: true, slice: true } // these end with the site intro's strips instead of a split or a whip
+for (const k of ['tri', 'window', 'mosaic', 'flash', 'epic']) TIME[k] = TIME.slice
+const STRIPS = { rapid: true, slice: true, tri: true, window: true, mosaic: true, flash: true, epic: true } // these end with the site intro's strips instead of a split or a whip
 const PAPER = '#f1f0ec', INK = '#121212', NIGHT = '#0b0b0c', RED = '#e10600', CREAM = '#f6efe6'
 const CUTS = { mono: [0, 0.22, 0.34, 0.46, 0.56, 0.66, 0.75, 0.84, 0.92, 1], red: [0, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.9, 1] }
 // one shot per cut: photo, focal point (0–1) and a pan speed (screen widths per second; the smear trails it)
@@ -86,7 +91,7 @@ export default function IntroCut({ look, onSite, onDone }) {
     window.addEventListener('resize', size)
     const grain = makeGrain(ctx)
     // first paint straight away, so nothing flashes while the photos and font load
-    ctx.fillStyle = look === 'red' ? RED : NIGHT
+    ctx.fillStyle = look === 'red' ? RED : look === 'window' ? PAPER : NIGHT
     ctx.fillRect(0, 0, cv.width, cv.height)
 
     const img = {}
@@ -101,7 +106,7 @@ export default function IntroCut({ look, onSite, onDone }) {
     })
 
     const T = TIME[look]
-    const draw = { mono: drawMono, red: drawRed, rapid: drawRapid, slice: drawSlice }[look]
+    const draw = { mono: drawMono, red: drawRed, rapid: drawRapid, slice: drawSlice, tri: drawTri, window: drawWindow, mosaic: drawMosaic, flash: drawFlash, epic: drawEpic }[look]
     const paint = (t) => {
       if (!lay) lay = layout(ctx, W, H, STRIPS[look] ? 0.8 : 1) // C–F set the words a little smaller
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -365,7 +370,12 @@ function photo(ctx, im, W, H, id, o = {}) {
   const x = Math.min(0, Math.max(W - iw, W / 2 - fx * iw)) + (o.dx || 0), y = Math.min(0, Math.max(H - ih, H / 2 - fy * ih)) + (o.dy || 0)
   ctx.save()
   if (o.rot) { ctx.translate(W / 2, H / 2); ctx.rotate(o.rot); ctx.translate(-W / 2, -H / 2) }
-  ctx.drawImage(im, x, y, iw, ih)
+  if (o.chroma) {
+    // RGB split: the red channel and the cyan channels drawn apart, added back together
+    ctx.fillStyle = '#000'; ctx.fillRect(x, y, iw, ih)
+    ctx.globalCompositeOperation = 'lighter'
+    ctx.drawImage(tint(im, 'r'), x + o.chroma, y, iw, ih); ctx.drawImage(tint(im, 'c'), x - o.chroma, y, iw, ih)
+  } else ctx.drawImage(im, x, y, iw, ih)
   ctx.globalCompositeOperation = 'screen'
   for (let k = 1; k <= (o.ghosts || 0); k++) { ctx.globalAlpha = Math.max(0.03, 0.22 - k * 0.03); ctx.drawImage(im, x - o.gdx * k, y - (o.gdy || 0) * k, iw, ih) }
   for (let k = 1; o.zoomBlur && k <= 5; k++) {
@@ -484,7 +494,7 @@ function drawSlice(ctx, t, W, H, L, img) {
     const e = outExpo(clamp((t - at) / 0.16)), sc = 1 + 0.7 * (1 - e)
     for (let g = e < 0.98 ? 3 : 0; g >= 0; g--) {
       const sg = sc * (1 + g * 0.06 * (1 - e)), cx = W / 2, cy = wd.y - L.cap / 2
-      ctx.save(); ctx.globalAlpha = g ? 0.22 : 1; ctx.fillStyle = '#f6f5f0'
+      ctx.save(); ctx.globalAlpha = g ? 0.22 : 1; ctx.fillStyle = WORD
       ctx.translate(cx, cy + jolt); ctx.scale(sg, sg); ctx.translate(-cx, -cy)
       ctx.fillText(wd.w, wd.x0, wd.y)
       ctx.restore()
@@ -661,7 +671,7 @@ function focus(ctx, still, u) {
 
 // 12 white wash: it eases into soft white, and the white dissolves onto the landing page
 function wash(ctx, still, u) {
-  const w = still.width, h = still.height, a = calm(u / 0.6), b = calm((u - 0.55) / 0.7)
+  const w = still.width, h = still.height, a = calm(u / 0.42), b = calm((u - 0.36) / 0.54) // done in 0.9 s
   ctx.globalAlpha = 1 - b
   ctx.drawImage(still, 0, 0)
   ctx.globalAlpha = a * (1 - b); ctx.fillStyle = '#f6f5f0'; ctx.fillRect(0, 0, w, h)
@@ -669,3 +679,221 @@ function wash(ctx, still, u) {
 }
 
 const EXITS = { 1: stinger, 2: lightsOut, 3: chequer, 4: whip, 5: shutter, 6: slices, 7: dissolve, 8: feather, 9: lift, 10: panels, 11: focus, 12: wash }
+
+/* ---------- G–J: four more edits, on F's timing (cuts until 1.9 s, then the soft dissolve) ---------- */
+
+const pickAt = (n) => SLICE_SEQ[((n % SLICE_SEQ.length) + SLICE_SEQ.length) % SLICE_SEQ.length]
+const lerp = (a, b, p) => a + (b - a) * p
+
+// a photo framed in a box, its focal point centred there; m = 1 slides it back to the full-frame framing,
+// so boxes that show the same photo at m = 1 join up into one picture
+function boxed(ctx, img, W, H, id, x, y, w, h, o = {}, m = 0) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip()
+  ctx.translate((x + w / 2 - W / 2) * (1 - m), (y + h / 2 - H / 2) * (1 - m))
+  photo(ctx, img[`cut-${id}`], W, H, id, o)
+  ctx.restore()
+}
+
+// the two words slam in with a burst of echoes and jolt on the beat (as in F)
+function slam(ctx, L, t, W, atA, atB, amp = 0.7) {
+  font(ctx, L.fs); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'
+  ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 26
+  const jolt = Math.floor(t / 0.07) % 2 ? 2 : -2
+  for (const [wd, at] of [[L.a, atA], [L.b, atB]]) {
+    if (t < at) continue
+    const e = outExpo(clamp((t - at) / 0.16)), sc = 1 + amp * (1 - e)
+    for (let g = e < 0.98 ? 3 : 0; g >= 0; g--) {
+      const sg = sc * (1 + g * 0.06 * (1 - e)), cx = W / 2, cy = wd.y - L.cap / 2
+      ctx.save(); ctx.globalAlpha = g ? 0.22 : 1; ctx.fillStyle = '#f6f5f0'
+      ctx.translate(cx, cy + jolt); ctx.scale(sg, sg); ctx.translate(-cx, -cy)
+      ctx.fillText(wd.w, wd.x0, wd.y)
+      ctx.restore()
+    }
+  }
+  ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'
+}
+
+// letter by letter, each rising a little as it fades in; at = [times for SIMPLY, times for LOVELY]
+function letters(ctx, L, t, color, at, shadow) {
+  font(ctx, L.fs); ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'
+  if (shadow) { ctx.shadowColor = shadow; ctx.shadowBlur = 24 }
+  ;[L.a, L.b].forEach((wd, n) => wd.xs.forEach((x, i) => {
+    const a = at[n][i]
+    if (t < a) return
+    const p = outCubic(clamp((t - a) / 0.16))
+    ctx.globalAlpha = p
+    ctx.fillText(wd.w[i], x, wd.y + (1 - p) * L.cap * 0.16)
+  }))
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'
+}
+
+// G, triptych: three panels cutting out of step, the wide one changing on every beat; at 1.25 s they cut to
+// one photo and slide together into a single frame (on a phone the panels are rows)
+function drawTri(ctx, t, W, H, L, img) {
+  ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H)
+  const tall = H > W, A = tall ? H : W, beat = 0.3
+  const b = Math.floor(t / beat), e = calm((t - b * beat) / 0.18)
+  const wt = (k, j) => (((k % 3) + 3) % 3 === j ? 1.8 : 0.6)
+  const m = calm((t - 1.25) / 0.3), merged = t >= 1.25, km = Math.floor(t / 0.11)
+  const ws = [0, 1, 2].map((j) => lerp(wt(b - 1, j) * (1 - e) + wt(b, j) * e, 1, m))
+  const sum = ws[0] + ws[1] + ws[2], gap = 8 * (1 - m)
+  ctx.save(); handheld(ctx, W, H, t, 0.7)
+  let p = 0
+  for (let j = 0; j < 3; j++) {
+    const len = (ws[j] / sum) * A, a0 = p + (j ? gap / 2 : 0), a1 = p + len - (j < 2 ? gap / 2 : 0)
+    p += len
+    const off = j * 0.05, k = Math.floor((t + off) / 0.16)
+    const u = merged ? t - km * 0.11 : t + off - k * 0.16
+    const id = merged ? pickAt(km + 2) : pickAt(k * 3 + j)
+    const o = { z: 1.1 + 0.16 * (1 - outCubic(clamp(u / 0.07))) }
+    if (tall) boxed(ctx, img, W, H, id, -20, a0, W + 40, a1 - a0, o, m)
+    else boxed(ctx, img, W, H, id, a0, -20, a1 - a0, H + 40, o, m)
+  }
+  ctx.restore()
+  vignette(ctx, W, H, 0.55)
+  slam(ctx, L, t, W, 0.3, 0.6)
+}
+
+// H, window: an editorial page; the cuts play in a window that opens from a slit, steps bigger on the beat and
+// opens to the full frame at 1.2 s; the words are ink on the paper and cream where they cross the window
+function drawWindow(ctx, t, W, H, L, img) {
+  const tall = H > W
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H)
+  const b1 = tall ? [0.78, 0.22] : [0.44, 0.34], b2 = tall ? [0.9, 0.34] : [0.64, 0.5]
+  const o1 = outExpo(clamp((t - 0.06) / 0.34)), step = calm((t - 0.64) / 0.22), full = calm((t - 1.2) / 0.38)
+  const fw = lerp(lerp(lerp(0.004, b1[0], o1), b2[0], step), 1, full), fh = lerp(lerp(b1[1], b2[1], step), 1, full)
+  const w = fw * W, h = fh * H, x = (W - w) / 2, y = (H - h) / 2
+  const k = Math.floor(t / 0.1), u = t - k * 0.1, id = pickAt(k + 3)
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip()
+  ctx.fillStyle = NIGHT; ctx.fillRect(x, y, w, h)
+  ctx.save(); handheld(ctx, W, H, t, 0.6)
+  photo(ctx, img[`cut-${id}`], W, H, id, { z: 1.12 + 0.16 * (1 - outCubic(clamp(u / 0.07))) })
+  ctx.restore()
+  ctx.fillStyle = `rgba(0,0,0,${0.2 + 0.15 * full})`; ctx.fillRect(x, y, w, h)
+  ctx.restore()
+  if (full < 1) { ctx.strokeStyle = `rgba(18,18,18,${0.55 * (1 - full)})`; ctx.lineWidth = 1; ctx.strokeRect(x - 6.5, y - 6.5, w + 13, h + 13) }
+  const at = [L.a.xs.map((_, i) => 0.18 + i * 0.045), L.b.xs.map((_, i) => 0.5 + i * 0.045)]
+  letters(ctx, L, t, INK, at)
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip()
+  letters(ctx, L, t, '#f6f5f0', at, 'rgba(0,0,0,0.35)')
+  ctx.restore()
+}
+
+// I, mosaic: a contact sheet of tiles, each cutting on its own; from 0.95 s they flip, one by one, to their piece
+// of one photo, then the gaps close and the cuts run full frame
+const MOS = (() => { const r = rng(11); return Array.from({ length: 20 }, () => r()) })()
+function drawMosaic(ctx, t, W, H, L, img) {
+  ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H)
+  const tall = H > W, C = tall ? 3 : 4, R = tall ? 5 : 3
+  const close = calm((t - 1.32) / 0.25), gap = 6 * (1 - close), km = Math.floor(t / 0.1)
+  ctx.save(); handheld(ctx, W, H, t, 0.5)
+  for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) {
+    const n = j * C + i, sd = MOS[n], x = (i * W) / C, y = (j * H) / R, w = W / C, h = H / R
+    const inAt = 0.02 + sd * 0.24
+    if (t < inAt) continue
+    const pIn = outCubic(clamp((t - inAt) / 0.14)), flipAt = 0.95 + sd * 0.3, q = clamp((t - flipAt) / 0.12)
+    const after = q >= 0.5, sx = t < flipAt ? 1 : q < 0.5 ? 1 - 2 * q : 2 * q - 1
+    let id, o
+    if (!after) {
+      const k = Math.floor((t + sd * 0.18) / 0.18), u = t + sd * 0.18 - k * 0.18
+      id = pickAt(k * 5 + n); o = { z: 1.15 + 0.12 * (1 - outCubic(clamp(u / 0.07))) }
+    } else if (t < 1.32) { id = '10'; o = { z: 1.1 } }
+    else { id = pickAt(km + 4); o = { z: 1.08 + 0.16 * (1 - outCubic(clamp((t - km * 0.1) / 0.07))) } }
+    const sc = 0.86 + 0.14 * pIn, cx = x + w / 2, cy = y + h / 2
+    ctx.save(); ctx.globalAlpha = pIn
+    ctx.translate(cx, cy); ctx.scale(Math.max(0.001, sx) * sc, sc); ctx.translate(-cx, -cy)
+    boxed(ctx, img, W, H, id, x + gap / 2, y + gap / 2, w - gap, h - gap, o, after ? 1 : 0)
+    ctx.restore()
+  }
+  ctx.restore()
+  ctx.fillStyle = `rgba(0,0,0,${0.28 * (1 - close)})`; ctx.fillRect(0, 0, W, H)
+  vignette(ctx, W, H, 0.55)
+  slam(ctx, L, t, W, 0.42, 0.72)
+}
+
+// J, speed ramp: each shot pushes in slowly, then snaps into the next cut, the cuts getting quicker; white flash
+// frames and one negative frame on the first cuts, and letterbox bars that open to the full frame at 1.15 s
+const FLASH_CUTS = (() => { const c = [0]; let d = 0.34; while (c[c.length - 1] < 3) { c.push(c[c.length - 1] + d); d = Math.max(0.075, d * 0.8) } return c })()
+function drawFlash(ctx, t, W, H, L, img) {
+  const k = Math.max(0, FLASH_CUTS.findIndex((v, i) => t >= v && t < FLASH_CUTS[i + 1])), u = t - FLASH_CUTS[k], d = FLASH_CUTS[k + 1] - FLASH_CUTS[k]
+  const id = pickAt(k * 2 + 1), r = u / d, snap = clamp((r - 0.72) / 0.28)
+  ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H)
+  ctx.save(); handheld(ctx, W, H, t, 0.9)
+  photo(ctx, img[`cut-${id}`], W, H, id, { z: 1.06 + 0.08 * r + 0.3 * snap * snap, zoomBlur: snap > 0 ? 0.03 * snap : 0 })
+  ctx.restore()
+  vignette(ctx, W, H, 0.6)
+  if (k >= 1 && k <= 6 && u < 0.04) {
+    if (k === 4) { ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over' }
+    else { ctx.fillStyle = `rgba(255,255,255,${0.85 * (1 - u / 0.04)})`; ctx.fillRect(0, 0, W, H) }
+  }
+  const band = H > W ? W * 1.1 : W / 2.39, bars = (1 - calm((t - 1.15) / 0.4)) * Math.max(0, (H - band) / 2)
+  if (bars > 0.5) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bars); ctx.fillRect(0, H - bars, W, bars) }
+  slam(ctx, L, t, W, FLASH_CUTS[1], FLASH_CUTS[2], 0.4)
+}
+
+// one channel of a photo, made once and kept: 'r' keeps red, 'c' keeps green and blue
+function tint(im, ch) {
+  const key = '_' + ch
+  if (im[key]) return im[key]
+  const c = document.createElement('canvas'), s = Math.min(1, 1600 / im.naturalWidth)
+  c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s)
+  const g = c.getContext('2d')
+  g.drawImage(im, 0, 0, c.width, c.height)
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = ch === 'r' ? '#ff0000' : '#00ffff'; g.fillRect(0, 0, c.width, c.height)
+  return (im[key] = c)
+}
+
+// K, epic: a slow-motion open in letterbox, then each word lands on an impact (shake, flash, RGB split), the cuts
+// speed up with whips and zoom-throughs, and the last impact at 1.5 s opens the letterbox
+const EPIC_HITS = [0.36, 0.76, 1.12, 1.5]
+const EPIC_CUTS = (() => {
+  const c = [0, 0.36]; let t = 0.36, d = 0.2
+  while (t < 3) { t += d; c.push(t); d = Math.max(0.07, d * 0.8) }
+  return [...new Set([...c, ...EPIC_HITS].map((v) => Math.round(v * 1000) / 1000))].sort((a, b) => a - b)
+})()
+const EPIC_MOVES = ['push', 'whipR', 'zoom', 'whipL', 'roll', 'zoom']
+function drawEpic(ctx, t, W, H, L, img) {
+  const k = Math.max(0, EPIC_CUTS.findIndex((v, i) => t >= v && t < EPIC_CUTS[i + 1])), u = t - EPIC_CUTS[k]
+  const hit = EPIC_HITS.filter((h) => t >= h).pop(), sinceHit = hit == null ? 9 : t - hit
+  const big = hit === EPIC_HITS[3] ? 1.5 : 1
+  const shake = 16 * big * Math.exp(-sinceHit / 0.09), chroma = 12 * big * Math.exp(-sinceHit / 0.07)
+  const id = k === 0 ? '07' : pickAt(k * 3 + 2)
+  const o = {}
+  if (k === 0) o.z = 1.22 + 0.06 * (t / 0.36) // slow motion: a long, slow push
+  else {
+    const mv = EPIC_HITS.includes(EPIC_CUTS[k]) ? 'zoom' : EPIC_MOVES[k % EPIC_MOVES.length]
+    o.z = 1.1 + u * 0.35
+    if (mv === 'push') o.z = 1.06 + 0.2 * (1 - outCubic(clamp(u / 0.08)))
+    if (mv === 'zoom') { o.z = 1.08 + 0.24 * (1 - outExpo(clamp(u / 0.12))); o.zoomBlur = 0.04 * (1 - clamp(u / 0.1)) + 0.004 }
+    if (mv === 'whipR' || mv === 'whipL') {
+      const e = outCubic(clamp(u / 0.06)), dir = mv === 'whipR' ? 1 : -1
+      o.dx = dir * (1 - e) * W * 0.6; o.ghosts = 7; o.gdx = dir * ((1 - e) * W * 0.06 + 4)
+    }
+    if (mv === 'roll') { o.rot = (k % 2 ? 1 : -1) * 0.1 * (1 - outCubic(clamp(u / 0.09))); o.z = 1.22 }
+  }
+  if (chroma > 0.8) o.chroma = chroma
+  const sx = shake * Math.sin(t * 173), sy = shake * Math.cos(t * 131)
+  ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H)
+  ctx.save(); ctx.translate(sx, sy); handheld(ctx, W, H, t, 0.8)
+  photo(ctx, img[`cut-${id}`], W, H, id, o)
+  ctx.restore()
+  if (k === 0) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(0, 0, W, H) }
+  vignette(ctx, W, H, 0.62)
+  if (sinceHit < 0.06) { ctx.fillStyle = `rgba(255,255,255,${(big > 1 ? 1 : 0.85) * (1 - sinceHit / 0.06)})`; ctx.fillRect(0, 0, W, H) }
+  // letterbox, opened by the last impact
+  const band = H > W ? W * 1.1 : W / 2.39, bars = (1 - calm((t - 1.5) / 0.28)) * Math.max(0, (H - band) / 2)
+  if (bars > 0.5) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bars); ctx.fillRect(0, H - bars, W, bars) }
+  // the words shake with the impacts and split red and cyan as they land
+  ctx.save(); ctx.translate(sx * 0.6, sy * 0.6)
+  if (chroma > 1.5) {
+    font(ctx, L.fs); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.globalCompositeOperation = 'lighter'
+    for (const [wd, at] of [[L.a, EPIC_HITS[0]], [L.b, EPIC_HITS[1]]]) {
+      if (t < at) continue
+      ctx.fillStyle = 'rgba(255,40,30,0.7)'; ctx.fillText(wd.w, wd.x0 + chroma, wd.y)
+      ctx.fillStyle = 'rgba(0,220,255,0.7)'; ctx.fillText(wd.w, wd.x0 - chroma, wd.y)
+    }
+    ctx.globalCompositeOperation = 'source-over'
+  }
+  slam(ctx, L, t, W, EPIC_HITS[0], EPIC_HITS[1], 0.9)
+  ctx.restore()
+}
