@@ -35,6 +35,7 @@ const readTheme = () => {
 const PASS_KEY = 'about-pass'
 // someone who has scanned (or skipped) once doesn't have to again on later visits
 const SEEN_KEY = 'about-pass-seen'
+const GATE = false
 const hasPass = () => {
   try {
     return sessionStorage.getItem(PASS_KEY) === '1' || localStorage.getItem(SEEN_KEY) === '1'
@@ -46,7 +47,8 @@ const hasPass = () => {
 export default function About() {
   const navType = useNavigationType()
   const [theme, setTheme] = useState(readTheme)
-  const [entered, setEntered] = useState(() => navType === 'POP' && hasPass())
+  // the pass gate is off for now: About opens straight onto the profile (set GATE = true to bring it back)
+  const [entered, setEntered] = useState(() => !GATE || (navType === 'POP' && hasPass()))
   const [viaGate, setViaGate] = useState(false)
   const [photoFrom, setPhotoFrom] = useState(null)
 
