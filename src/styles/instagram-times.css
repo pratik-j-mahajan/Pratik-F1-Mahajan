@@ -495,6 +495,12 @@
 .igv-l-wall span { font: 700 13px var(--timing); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.13); white-space: nowrap; text-align: center; }
 .igv-l-wall span:nth-child(8n + 5), .igv-l-wall span:nth-child(8n + 6), .igv-l-wall span:nth-child(8n + 7), .igv-l-wall span:nth-child(8n + 8) { translate: 12% 0; }
 .igv-l-wall span:nth-child(odd) { font: italic 600 16px var(--gt-serif); letter-spacing: 0; text-transform: none; }
+/* press, graphite blue: a cool charcoal with a soft lighter patch behind his head; the fade ends in the same tone */
+.igp-lead[data-lead='press'] .igv-stage { background: radial-gradient(62% 56% at 55% 34%, #38414f 0%, #222833 58%, #13161c 100%); }
+.igp-lead[data-lead='press'] .igv-l-wall span { color: rgba(255, 255, 255, 0.07); }
+.igp-lead[data-lead='press'] .igv-stage::after { background: linear-gradient(to top, rgba(19, 22, 28, 0.98) 0%, rgba(19, 22, 28, 0.62) 26%, rgba(19, 22, 28, 0) 52%); }
+.igv .igp-lead[data-lead='press'] .igp-lead-t i { color: #b9c6dc; opacity: 1; }
+.igv .igp-lead[data-lead='press'] .igp-by { color: #b3b8c2; border-top-color: rgba(255, 255, 255, 0.18); }
 
 /* timing: the live timing tower, faint, behind him */
 .igp-lead[data-lead='timing'] .igv-stage { background: linear-gradient(#141414, #0b0b0a); }
