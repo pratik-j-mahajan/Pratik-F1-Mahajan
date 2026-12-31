@@ -16,6 +16,8 @@ import {
   SunIcon,
 } from '../components/MapIcons.jsx'
 import '../styles/map.css'
+import caseStudies from '../data/caseStudies.js'
+import projects from '../data/projects.js'
 
 // How far (px) the map drifts at the screen edges.
 const MAP_SHIFT = 14
@@ -34,6 +36,34 @@ export default function Map() {
   // the section card keeps showing the last section you pointed at
   const [cardId, setCardId] = useState(sections[0].id)
   const navigate = useNavigate()
+
+  // Get every section ready while the visitor looks at the map: the intro videos download one by
+  // one in the background (phones can't hover, so they used to wait on a black screen), and the
+  // card images and the progress-bar car are decoded ahead, so the pages open without a hitch.
+  useEffect(() => {
+    const c = navigator.connection
+    if (c?.saveData || /(^|-)2g/.test(c?.effectiveType || '')) return
+    let stop = false
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 800))
+    const id = idle(async () => {
+      const imgs = ['/images/cases/rb22-bar.png', ...[...caseStudies, ...projects].map((x) => x.cover).filter(Boolean)]
+      imgs.forEach((src) => {
+        const im = new Image()
+        im.decoding = 'async'
+        im.src = src
+        im.decode?.().catch(() => {})
+      })
+      const order = ['case-study', 'projects', ...sections.map((x) => x.id)]
+      for (const sid of [...new Set(order)]) {
+        if (stop) return
+        await prefetchSectionVideo(sections.find((x) => x.id === sid)?.video)
+      }
+    })
+    return () => {
+      stop = true
+      ;(window.cancelIdleCallback || clearTimeout)(id)
+    }
+  }, [])
 
   // Load the night image only when the visitor asks for it.
   const [nightLoaded, setNightLoaded] = useState(false)

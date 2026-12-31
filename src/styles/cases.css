@@ -1366,9 +1366,18 @@
 }
 
 /* the real RB22, side on, nose toward the finish */
+.sk-car-run {
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: calc(100% - var(--car));
+  will-change: transform;
+}
+
 .sk-car {
   position: absolute;
-  bottom: 1px;
+  left: 0;
+  bottom: 0;
   width: var(--car);
 }
 

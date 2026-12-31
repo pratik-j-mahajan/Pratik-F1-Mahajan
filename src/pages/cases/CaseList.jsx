@@ -200,13 +200,15 @@ function Progress({ progress, items }) {
   const N = items.length
   const [i, setI] = useState(0)
   useMotionValueEvent(progress, 'change', (p) => setI(Math.min(N - 1, Math.max(0, Math.round(p * (N - 1))))))
-  const left = useTransform(progress, (p) => `calc(${p} * (100% - var(--car)))`)
+  // moved with a transform (not `left`), so the car glides without re-laying out the page each frame
+  const run = useTransform(progress, (p) => `translateX(${p * 100}%)`)
   const fill = useTransform(progress, (p) => `scaleX(${p})`)
   return (
     <div className="sk-progress" aria-hidden="true">
       <span className="sk-line" />
       <motion.span className="sk-line-fill" style={{ transform: fill }} />
-      <motion.span className="sk-car" style={{ left }}>
+      <motion.span className="sk-car-run" style={{ transform: run }}>
+      <span className="sk-car">
         <span className="sk-tag">
           <i />
           <b>P{i + 1}</b>
@@ -217,6 +219,7 @@ function Progress({ progress, items }) {
           </AnimatePresence>
         </span>
         <img src="/images/cases/rb22-bar.png" alt="" width="420" height="106" draggable="false" />
+      </span>
       </motion.span>
       <span className="sk-flag" />
     </div>
