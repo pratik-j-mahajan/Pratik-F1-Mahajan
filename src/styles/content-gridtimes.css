@@ -259,8 +259,8 @@
 
 /* Content and Instagram wait for their fonts (at most 0.8 s, see useFontsIn) so the type never jumps
    when the real fonts arrive; then the page fades in */
-/* Content and Instagram: 100px more room at the end of the last page sheet (inside its side rules), so the page doesn't end cropped */
-.cw.np > .gtb > .gtb-paper::after, .cw.igt-page > .igv > .gt-paper::after { content: ''; display: block; height: 100px; }
+/* Content and Instagram: 50px more room at the end of the last page sheet (inside its side rules), so the page doesn't end cropped */
+.cw.np > .gtb > .gtb-paper::after, .cw.igt-page > .igv > .gt-paper::after { content: ''; display: block; height: 50px; }
 .cw.np:not(.is-fonts) > *, .cw.igt-page:not(.is-fonts) > * { visibility: hidden; }
 .cw.np.is-fonts > *, .cw.igt-page.is-fonts > * { animation: gt-fonts-in 0.3s ease-out; }
 @keyframes gt-fonts-in { from { opacity: 0; } }
