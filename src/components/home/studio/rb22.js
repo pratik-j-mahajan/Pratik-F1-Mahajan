@@ -187,8 +187,10 @@ export async function mount(el, opts = {}) {
   }
   const wake = () => { if (!dirRaf) dirRaf = requestAnimationFrame(tick) }
   const dirAc = new AbortController()
+  let paused = false
   if (opts.parallax && !calm) {
     window.addEventListener('pointermove', (e) => {
+      if (paused) return
       lean.tx = (e.clientX / innerWidth) * 2 - 1
       lean.ty = (e.clientY / innerHeight) * 2 - 1
       wake()
@@ -268,7 +270,26 @@ export async function mount(el, opts = {}) {
     renderer.dispose()
     renderer.domElement.remove()
   }
-  return { renderer, scene, cam, car, pivot, toScreen, dispose }
+  // park the stage without throwing it away (the page left), then put it back into a new element later:
+  // no re-parse, no shader compile, no new WebGL context, so returning to the page is instant
+  const detach = () => {
+    paused = true
+    ro.disconnect()
+    cancelAnimationFrame(dirRaf)
+    dirRaf = 0
+    ride.t = 0
+    renderer.domElement.remove()
+  }
+  const attach = (next) => {
+    el = next
+    el.appendChild(renderer.domElement)
+    el.dataset.ready = '1'
+    paused = false
+    ro.observe(el)
+    resize()
+    renderer.render(scene, cam)
+  }
+  return { renderer, scene, cam, car, pivot, toScreen, dispose, detach, attach }
 }
 
 // the studio the car reflects: a dim grey room with big white softboxes (overhead, two side strips, a back wall)

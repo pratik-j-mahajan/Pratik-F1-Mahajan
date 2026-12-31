@@ -186,15 +186,25 @@ const whenIntroGone = () =>
     mo.observe(document.body, { childList: true, subtree: true })
   })
 
+// the built 3D stage is kept when the visitor leaves home, and put straight back when they return
+let kept = null // { v, stage }
+
 function Car({ kind }) {
   const img = useRef(null)
   const host = useRef(null)
-  const [ready, setReady] = useState(false)
-  const [live, setLive] = useState(false)
   const v = STILL[kind] || 'l1'
-  useEffect(() => {
+  const reuse = kept?.v === v
+  const [ready, setReady] = useState(reuse)
+  const [live, setLive] = useState(reuse)
+  useLayoutEffect(() => {
     if (img.current?.complete) setReady(true)
     if (NO_3D) return
+    if (kept?.v === v) {
+      const { stage } = kept
+      stage.attach(host.current)
+      setLive(true)
+      return () => stage.detach()
+    }
     let alive = true
     let stage
     const bytes = loadModel()
@@ -206,14 +216,22 @@ function Car({ kind }) {
       // pointer's height, and the body rides on its springs over the wheels: up lets them out, down presses them in
       .then(({ mount }) => mount(host.current, { drag: false, exposure: 1.05, parallax: true, buffer: bytes, ...VIEWS[v], ...(kind === 'g7' && { leanTurn: 0.12, leanTilt: 0.04, leanRide: 0.032 }) }))
       .then((s) => {
-        if (!alive) return s.dispose()
+        if (!alive) {
+          // left before it finished: keep it for the next visit instead of wasting the work
+          s.detach()
+          if (kept) kept.stage.dispose()
+          kept = { v, stage: s }
+          return
+        }
         stage = s
+        if (kept && kept.stage !== s) kept.stage.dispose()
+        kept = { v, stage: s }
         setLive(true)
       })
       .catch(() => {})
     return () => {
       alive = false
-      stage?.dispose()
+      stage?.detach()
     }
   }, [v])
   return (
