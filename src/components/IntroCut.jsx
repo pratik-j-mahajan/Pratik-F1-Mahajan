@@ -18,9 +18,9 @@ import { useEffect, useRef } from 'react'
 */
 const Q = new URLSearchParams(window.location.search)
 const PICK = Q.get('intro')
-// the site's intro (no ?intro): D's black-and-white slices, the words in red, ending in the black wash
+// the site's intro (no ?intro): D's black-and-white slices, the words in red, ending in the white wash
 const LIVE = !['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'old'].includes(PICK)
-// endings: the live intro washes to black (12); the trials C–K dissolve (7); &out=1…12 picks another (&out=0: the strips)
+// endings: the live intro washes to white (12); the trials C–K dissolve (7); &out=1…12 picks another (&out=0: the strips)
 const EXIT = Q.has('out') ? +Q.get('out') : LIVE ? 12 : 7
 const WORD = '#f6f5f0' // the words stay white
 // the site's intro is F; ?intro=a…e show the other trials, ?intro=g…j four more edits on F's timing, ?intro=old the earlier red F1 intro
@@ -671,12 +671,12 @@ function focus(ctx, still, u) {
   ctx.globalAlpha = 1
 }
 
-// 12 black wash: it eases into near-black, and the black dissolves onto the landing page
+// 12 white wash: it eases into soft white, and the white dissolves onto the landing page
 function wash(ctx, still, u) {
-  const w = still.width, h = still.height, a = calm(u / 0.36), b = calm((u - 0.4) / 0.5) // fully black for a beat, then clears; done in 0.9 s
+  const w = still.width, h = still.height, a = calm(u / 0.42), b = calm((u - 0.36) / 0.54) // done in 0.9 s
   ctx.globalAlpha = 1 - b
   ctx.drawImage(still, 0, 0)
-  ctx.globalAlpha = a * (1 - b); ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, w, h)
+  ctx.globalAlpha = a * (1 - b); ctx.fillStyle = '#f6f5f0'; ctx.fillRect(0, 0, w, h)
   ctx.globalAlpha = 1
 }
 
