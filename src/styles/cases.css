@@ -1339,6 +1339,7 @@
 }
 
 .sk-progress {
+  --car: 132px;
   position: absolute;
   z-index: 21;
   left: var(--pad);
@@ -1358,45 +1359,58 @@
 }
 
 .sk-line-fill {
-  height: 2px;
+  bottom: 3px;
+  height: 3px;
   background: var(--red);
   transform-origin: left;
 }
 
+/* the real RB22, side on, nose toward the finish */
 .sk-car {
   position: absolute;
-  bottom: 2px;
-  width: 88px;
+  bottom: 1px;
+  width: var(--car);
 }
 
-.sk-car svg {
+.sk-car img {
   display: block;
   width: 100%;
-  overflow: visible;
+  height: auto;
+  filter: drop-shadow(0 6px 6px rgba(60, 0, 0, 0.35));
+  user-select: none;
 }
 
-.sk-car-body {
-  fill: var(--ink);
+/* the tag riding above the car: red tick, position, the name of the card in front */
+.sk-tag {
+  position: absolute;
+  left: 2px;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #141518;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
-.sk-car-stripe {
-  fill: var(--red);
+.sk-tag i {
+  width: 3px;
+  height: 12px;
+  border-radius: 1px;
+  background: #e10600;
 }
 
-.sk-car-halo {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.5;
+.sk-tag b {
+  font: 700 11px/1 var(--timing);
+  letter-spacing: 0.1em;
 }
 
-.sk-car-tyre {
-  fill: #1a1a1c;
-  stroke: #fff;
-  stroke-width: 2;
-}
-
-.sk-car-hub {
-  fill: #c9c9cc;
+.sk-tag span {
+  display: block;
+  font: 600 12px/1 Poppins, sans-serif;
 }
 
 /* chequered finish at the end of the line */
@@ -1496,8 +1510,12 @@
     right: 56px;
     bottom: 18px;
   }
-  .sk-car {
-    width: 68px;
+  .sk-progress {
+    --car: 96px;
+  }
+  .sk-tag {
+    bottom: calc(100% + 7px);
+    padding: 5px 8px;
   }
 }
 
@@ -1773,17 +1791,8 @@
   background: #fff;
 }
 
-.pj .sk-car-body {
-  fill: #fff;
-}
 
-.pj .sk-car-stripe {
-  fill: #111214;
-}
 
-.pj .sk-car-halo {
-  stroke: #fff;
-}
 
 /* ---- Projects polish: no red haze over the cards ---- */
 /* cards behind fade toward their own dark colour (not a red film) */
@@ -2035,13 +2044,7 @@
   background: #e10600;
 }
 
-.csn .sk-car-body {
-  fill: #fff;
-}
 
-.csn .sk-car-halo {
-  stroke: #fff;
-}
 
 .csn .sk-flag {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);

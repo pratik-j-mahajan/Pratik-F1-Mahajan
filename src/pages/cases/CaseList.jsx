@@ -79,7 +79,7 @@ export function CardStack({ items, label = 'Case studies', fade = 'veil' }) {
           ))}
         </div>
 
-        <Progress progress={progress} />
+        <Progress progress={progress} items={items} />
       </div>
     </section>
   )
@@ -194,25 +194,29 @@ function Backdrop() {
   )
 }
 
-// thin line along the bottom with a small F1 car driving it
-function Progress({ progress }) {
-  const left = useTransform(progress, (p) => `calc(${p} * (100% - 88px))`)
+// the progress bar: the real RB22 drives a thin line toward a chequered finish, carrying a small
+// black tag with the name of the card in front (like a TV car tracker); the line fills behind it
+function Progress({ progress, items }) {
+  const N = items.length
+  const [i, setI] = useState(0)
+  useMotionValueEvent(progress, 'change', (p) => setI(Math.min(N - 1, Math.max(0, Math.round(p * (N - 1))))))
+  const left = useTransform(progress, (p) => `calc(${p} * (100% - var(--car)))`)
   const fill = useTransform(progress, (p) => `scaleX(${p})`)
   return (
     <div className="sk-progress" aria-hidden="true">
       <span className="sk-line" />
       <motion.span className="sk-line-fill" style={{ transform: fill }} />
       <motion.span className="sk-car" style={{ left }}>
-        <svg viewBox="0 0 176 40">
-          {/* side view, nose to the right: rear wing, engine cover, halo, long nose, front wing */}
-          <path className="sk-car-body" d="M4 6h22v5h-8l3 15h22l12-9h26l8-6h14l6 6 46 4 12 6v6l-6 2H8l-4-2z" />
-          <path className="sk-car-stripe" d="M60 23h78l14 4H54z" />
-          <path className="sk-car-halo" d="M80 14c6-8 18-8 24 0" />
-          <circle cx="38" cy="30" r="9" className="sk-car-tyre" />
-          <circle cx="38" cy="30" r="3.5" className="sk-car-hub" />
-          <circle cx="140" cy="30" r="9" className="sk-car-tyre" />
-          <circle cx="140" cy="30" r="3.5" className="sk-car-hub" />
-        </svg>
+        <span className="sk-tag">
+          <i />
+          <b>P{i + 1}</b>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span key={i} initial={{ y: '110%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-110%', opacity: 0 }} transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}>
+              {items[i]?.name}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+        <img src="/images/cases/rb22-bar.png" alt="" width="420" height="106" draggable="false" />
       </motion.span>
       <span className="sk-flag" />
     </div>
