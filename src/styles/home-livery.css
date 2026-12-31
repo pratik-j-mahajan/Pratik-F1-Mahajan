@@ -648,8 +648,9 @@
   .lv--g7 .lv-start { right: calc(50px - var(--gap)); }
 }
 
-/* g7: no model credit on the landing itself */
-.lv--g7 .lv-credit { display: none; }
+/* g7: the fan-project line and the model credit, small and quiet, centred at the foot of the landing */
+.lv--g7 .lv-credit { left: 0; right: 0; bottom: 10px; z-index: 5; text-align: center; font-size: 10px; letter-spacing: 0.02em; color: #66676d; }
+@media (max-width: 760px) { .lv--g7 .lv-credit { padding: 0 18px; bottom: 8px; line-height: 1.35; } }
 
 /* g7: START keeps its size and place, with square corners */
 .lv--g7 .hp { border-radius: 0; }

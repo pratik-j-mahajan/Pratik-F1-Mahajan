@@ -26,6 +26,8 @@ import '../styles/home-start-fx.css'
 // White studio, no logos: just the name, the car, the role and START.
 
 const CREDIT = '3D model: “2026 Redbull RB22” by Dave Love, Sketchfab · CC BY'
+// the fan-site disclaimer, shown with the model credit at the foot of the landing
+const FAN = 'Unofficial fan project, not associated with Formula 1 or any team'
 const FONT = 'https://fonts.googleapis.com/css2?family=Antonio:wght@700&display=swap'
 
 // the 1440 × 808 artboard scales to fit the space under the header (desktop and tablet)
@@ -541,7 +543,7 @@ export default function HomeLivery({ variant }) {
         )}
         <Car kind={kind} />
         {drv && <DriverSet kind={kind} race={race} />}
-        <small className="lv-credit">{CREDIT}</small>
+        <small className="lv-credit">{FAN} · {CREDIT}</small>
         <Start race={race} kind={kind} />
       </div>
     </main>
