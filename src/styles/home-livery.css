@@ -609,9 +609,12 @@
 .lv-bn-sub { display: inline-flex; align-items: center; gap: 12px; height: 30px; padding: 0 14px; background: var(--ink); color: #fff; font: 700 10.5px/1 'Titillium Web', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
 
 /* entrance */
-.lv-parts { opacity: 0; }
+/* the boxes and lines fade in one by one rather than as a group: a fading parent would stop the boxes'
+   frost from seeing the page behind them, so they'd show clear glass and then snap to frosted (a flicker) */
+.lv:not(.is-in) .lv-co, .lv:not(.is-in) .lv-lines { opacity: 0; }
+.lv.is-in .lv-co, .lv.is-in .lv-lines { animation: lv-parts-in 0.5s var(--ease) 0.55s backwards; }
+@keyframes lv-parts-in { from { opacity: 0; } }
 .lv-bn { opacity: 0; translate: -28px 0; }
-.lv.is-in .lv-parts { opacity: 1; transition: opacity 0.5s var(--ease) 0.55s; }
 .lv.is-in .lv-bn { opacity: 1; translate: 0 0; transition: opacity 0.5s var(--ease) 0.45s, translate 0.7s var(--ease) 0.45s; }
 
 @media (max-width: 760px) {
